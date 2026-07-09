@@ -2,7 +2,7 @@
 
 @using System.Globalization
 @{
-    ViewData["Title"] = messageslocalizer["DeclarationHonneurMI"];
+    ViewData["Title"] = messageslocalizer["DeclarationHonneurMI"].Value;
     // Récupère le nom de la culture (ex: "ar", "ar-SA", "en", "en-US")
     var currentLanguage = CultureInfo.CurrentCulture.Name;
 
@@ -568,21 +568,21 @@
 
 
     <div class="container">
-        <h2 class="text-center mb-4">@localizer["DeclarationHonneurTitre"]</h2>
+        <h2 class="text-center mb-4">@messageslocalizer["DeclarationHonneurTitre"]</h2>
 
         <!-- Stepper de progression -->
         <div class="d-flex justify-content-between align-items-center mb-5 step-container">
             <div class="d-flex flex-column align-items-center">
                 <div class="step active" data-step="1">1</div>
-                <small class="step-label">@localizer["InformationPersonnel"]</small>
+                <small class="step-label">@messageslocalizer["InformationPersonnel"]</small>
             </div>
             <div class="d-flex flex-column align-items-center">
                 <div class="step" data-step="2">2</div>
-                <small class="step-label">@localizer["InformationSociete"]</small>
+                <small class="step-label">@messageslocalizer["InformationSociete"]</small>
             </div>
             <div class="d-flex flex-column align-items-center">
                 <div class="step" data-step="3">3</div>
-                <small class="step-label">@localizer["responsabilite"]</small>
+                <small class="step-label">@messageslocalizer["responsabilite"]</small>
             </div>
             <div class="step-line">
                 <div class="step-line-fill"></div>
@@ -597,66 +597,66 @@
             <!-- Section 1 : Informations personnelles -->
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="form-section active fade-in" id="step1">
-                <h4 class="mb-3">@localizer["InformationPersonnel"]</h4>
+                <h4 class="mb-3">@messageslocalizer["InformationPersonnel"]</h4>
 
 
 
                 <div class="col-md-6 col-sm-12">
-                    <label asp-for="Registrant.NIN" class="form-label">@localizer["NIN1"] (NIN)*</label>
+                    <label asp-for="Registrant.NIN" class="form-label">@messageslocalizer["NIN1"] (NIN)*</label>
                     <input asp-for="Registrant.NIN" class="form-control custom-input"
                            pattern="\d*"
                            maxlength="18"
                            required
-                           title="18 @localizer["Nombre"]"
+                           title="18 @messageslocalizer["Nombre"]"
                            oninput="this.value=this.value.replace(/[^\d]/g,'')" />
                     <span asp-validation-for="Registrant.NIN" class="text-danger small"></span>
-                    <span style="color:red; display:none;" id="msg">@localizer["champObligatoir"]</span>
+                    <span style="color:red; display:none;" id="msg">@messageslocalizer["champObligatoir"]</span>
                 </div>
                 <div class="col-md-6 col-sm-12">
-                    <label asp-for="Registrant.FirstlName" class="form-label">@localizer["Prenom"] *</label>
+                    <label asp-for="Registrant.FirstlName" class="form-label">@messageslocalizer["Prenom"] *</label>
                     <input asp-for="Registrant.FirstlName" class="form-control custom-input"
                            required
                            inputmode="text"
                            autocomplete="off"
                            pattern="^[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF\u0660-\u0669\u06F0-\u06F9\s\-]+$"
-                           title=@localizer["ChampTitre"]
-                           placeholder=@localizer["Ecrire"] />
+                           title=@messageslocalizer["ChampTitre"]
+                           placeholder=@messageslocalizer["Ecrire"] />
                     <span asp-validation-for="Registrant.FirstlName" class="text-danger small"></span>
-                    <span style="color:red; display:none;" id="msg">@localizer["champObligatoir"]</span>
+                    <span style="color:red; display:none;" id="msg">@messageslocalizer["champObligatoir"]</span>
                 </div>
                 <div class="col-md-6 col-sm-12">
-                    <label asp-for="Registrant.LastName" class="form-label">@localizer["Nom"] *</label>
+                    <label asp-for="Registrant.LastName" class="form-label">@messageslocalizer["Nom"] *</label>
                     <input asp-for="Registrant.LastName" class="form-control custom-input"
                            required
                            inputmode="text"
                            autocomplete="off"
                            pattern="^[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF\u0660-\u0669\u06F0-\u06F9\s\-]+$"
-                           title=@localizer["ChampTitre"]
-                           placeholder=@localizer["Ecrire"] />
+                           title=@messageslocalizer["ChampTitre"]
+                           placeholder=@messageslocalizer["Ecrire"] />
                     <span asp-validation-for="Registrant.LastName" class="text-danger small"></span>
-                    <span style="color:red; display:none;" id="msg">@localizer["champObligatoir"]</span>
+                    <span style="color:red; display:none;" id="msg">@messageslocalizer["champObligatoir"]</span>
                 </div>
 
                 <div class="col-md-6 col-sm-12">
-                    <label asp-for="Registrant.DateOfBirth" class="form-label">@localizer["DateNaissance"] *</label>
+                    <label asp-for="Registrant.DateOfBirth" class="form-label">@messageslocalizer["DateNaissance"] *</label>
                     <input asp-for="Registrant.DateOfBirth" type="date" class="form-control custom-input" required />
                     <span asp-validation-for="Registrant.DateOfBirth" class="text-danger small"></span>
-                    <span style="color:red; display:none;" id="msg">@localizer["champObligatoir"]</span>
+                    <span style="color:red; display:none;" id="msg">@messageslocalizer["champObligatoir"]</span>
                 </div>
 
                 <div class="col-md-6 col-sm-12">
-                    <label asp-for="Registrant.GenderId" class="form-label">@localizer["Genre"] *</label>
+                    <label asp-for="Registrant.GenderId" class="form-label">@messageslocalizer["Genre"] *</label>
                     @if (isArabic)
                     {
                         <select asp-for="Registrant.GenderId" asp-items="ViewBag.genre" class="form-select select2" required>
-                            <option value="">@localizer["ChoisirGenre"]</option>
+                            <option value="">@messageslocalizer["ChoisirGenre"]</option>
 
                         </select>
                     }
                     else
                     {
                         <select asp-for="Registrant.GenderId" asp-items="ViewBag.genreEn" class="form-select select2" required>
-                            <option value="">@localizer["ChoisirGenre"]</option>
+                            <option value="">@messageslocalizer["ChoisirGenre"]</option>
 
                         </select>
                     }
@@ -666,18 +666,18 @@
 
 
                 <div class="col-md-6 col-sm-12">
-                    <label asp-for="Registrant.WilayaId" class="form-label">@localizer["Wilaya"] *</label>
+                    <label asp-for="Registrant.WilayaId" class="form-label">@messageslocalizer["Wilaya"] *</label>
                     @if (isArabic)
                     {
                         <select asp-for="Registrant.WilayaId" asp-items="ViewBag.wilayas" id="wilayaAR" class="form-select select2" required>
-                            <option value="">@localizer["ChoisirWilaya"]</option>
+                            <option value="">@messageslocalizer["ChoisirWilaya"]</option>
 
                         </select>
                     }
                     else
                     {
                         <select asp-for="Registrant.WilayaId" asp-items="ViewBag.wilayasEn" id="wilayaAR" class="form-select select2" required>
-                            <option value="">@localizer["ChoisirWilaya"]</option>
+                            <option value="">@messageslocalizer["ChoisirWilaya"]</option>
 
                         </select>
                     }
@@ -685,41 +685,41 @@
                     <span asp-validation-for="Registrant.WilayaId" class="text-danger small"></span>
                 </div>
                 <div class="col-md-6 col-sm-12">
-                    <label asp-for="Registrant.Adresse" class="form-label">@localizer["Adresse"]</label>
+                    <label asp-for="Registrant.Adresse" class="form-label">@messageslocalizer["Adresse"]</label>
                     <input asp-for="Registrant.Adresse" class="form-control custom-input"
                            inputmode="text"
                            autocomplete="off"
                            pattern="^[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF\u0660-\u0669\u06F0-\u06F9\s\-]+$"
-                           title=@localizer["ChampTitre"]
-                           placeholder=@localizer["Ecrire"]
+                           title=@messageslocalizer["ChampTitre"]
+                           placeholder=@messageslocalizer["Ecrire"]
                            required />
                     <span asp-validation-for="Registrant.Adresse" class="text-danger small"></span>
-                    <span style="color:red; display:none;" id="msg">@localizer["champObligatoir"]</span>
+                    <span style="color:red; display:none;" id="msg">@messageslocalizer["champObligatoir"]</span>
                 </div>
 
                 <div class="col-md-6 col-sm-12">
-                    <label asp-for="Registrant.Email" class="form-label">@localizer["Email"] *</label>
+                    <label asp-for="Registrant.Email" class="form-label">@messageslocalizer["Email"] *</label>
                     <input asp-for="Registrant.Email" type="email" class="form-control custom-input" required />
                     <span asp-validation-for="Registrant.Email" class="text-danger small"></span>
                 </div>
                 <div class="col-md-6 col-sm-12">
-                    <label asp-for="Registrant.Phone" class="form-label">@localizer["Phone"] *</label>
+                    <label asp-for="Registrant.Phone" class="form-label">@messageslocalizer["Phone"] *</label>
                     <input asp-for="Registrant.Phone" type="tel" class="form-control custom-input" required />
                     <span asp-validation-for="Registrant.Phone" class="text-danger small"></span>
                 </div>
                 <br />
 
                 <div class="d-flex justify-content-between">
-                    <button type="button" class="btn btn-primary next-step">@localizer["suivant"]</button>
+                    <button type="button" class="btn btn-primary next-step">@messageslocalizer["suivant"]</button>
                 </div>
             </div>
 
             <!-- Section 2 : Informations de contact -->
             <div class="form-section" id="step2">
-                <h4 class="mb-3">@localizer["InformationSociete"]</h4>
+                <h4 class="mb-3">@messageslocalizer["InformationSociete"]</h4>
 
                 <div class="col-md-6 col-sm-12">
-                    <label asp-for="Registrant.StructureManagerId" class="form-label">@localizer["AgenceDepot"] *</label>
+                    <label asp-for="Registrant.StructureManagerId" class="form-label">@messageslocalizer["AgenceDepot"] *</label>
                     @if (isArabic)
                     {
                         <select asp-for="Registrant.StructureManagerId" asp-items="ViewBag.structures" class="form-select select2" required>
@@ -734,85 +734,85 @@
 
                         </select>
                     }
-                    <span style="color:red; display:none;" id="msg">@localizer["champObligatoir"]</span>
+                    <span style="color:red; display:none;" id="msg">@messageslocalizer["champObligatoir"]</span>
                 </div>
 
                 <div class="col-md-6 col-sm-12">
-                    <label asp-for="Registrant.ProjectNumber" class="form-label">@localizer["NumDossier"] *</label>
+                    <label asp-for="Registrant.ProjectNumber" class="form-label">@messageslocalizer["NumDossier"] *</label>
                     <input asp-for="Registrant.ProjectNumber" class="form-control custom-input"
                            pattern="\d*"
                            maxlength="11"
                            required
-                           title="11 @localizer["Nombre"]"
+                           title="11 @messageslocalizer["Nombre"]"
                            oninput="this.value=this.value.replace(/[^\d]/g,'')" />
                     <span asp-validation-for="Registrant.ProjectNumber" class="text-danger small"></span>
-                    <span style="color:red; display:none;" id="msg">@localizer["champObligatoir"]</span>
+                    <span style="color:red; display:none;" id="msg">@messageslocalizer["champObligatoir"]</span>
                 </div>
 
                 <div class="col-md-6 col-sm-12">
-                    <label asp-for="Registrant.CompanyName" class="form-label">@localizer["NomSociete"]</label>
+                    <label asp-for="Registrant.CompanyName" class="form-label">@messageslocalizer["NomSociete"]</label>
                     <input asp-for="Registrant.CompanyName" class="form-control custom-input"
                            inputmode="text"
                            autocomplete="off"
                            pattern="^[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF\u0660-\u0669\u06F0-\u06F9\s\-]+$"
-                           title=@localizer["ChampTitre"]
-                           placeholder=@localizer["Ecrire"]
+                           title=@messageslocalizer["ChampTitre"]
+                           placeholder=@messageslocalizer["Ecrire"]
                            required />
                     <span asp-validation-for="Registrant.CompanyName" class="text-danger small"></span>
-                    <span style="color:red; display:none;" id="msg">@localizer["champObligatoir"]</span>
+                    <span style="color:red; display:none;" id="msg">@messageslocalizer["champObligatoir"]</span>
                 </div>
 
                 <div class="col-md-6 col-sm-12">
-                    <label asp-for="Registrant.LegalStatusId" class="form-label">@localizer["FormeJuridique"] *</label>
+                    <label asp-for="Registrant.LegalStatusId" class="form-label">@messageslocalizer["FormeJuridique"] *</label>
                     @if (isArabic)
                     {
                         <select asp-for="Registrant.LegalStatusId" asp-items="ViewBag.formesJuridique" class="form-select select2" required>
-                            <option value="">@localizer["Choisir"]</option>
+                            <option value="">@messageslocalizer["Choisir"]</option>
                         </select>
                     }
                     else
                     {
                         <select asp-for="Registrant.LegalStatusId" asp-items="ViewBag.formesJuridiqueEn" class="form-select select2" required>
-                            <option value="">@localizer["Choisir"]</option>
+                            <option value="">@messageslocalizer["Choisir"]</option>
                         </select>
                     }
 
                     <span asp-validation-for="Registrant.LegalStatusId" class="text-danger small"></span>
-                    <span style="color:red; display:none;" id="msg">@localizer["champObligatoir"]</span>
+                    <span style="color:red; display:none;" id="msg">@messageslocalizer["champObligatoir"]</span>
                 </div>
 
                 <div class="col-md-6 col-sm-12">
-                    <label asp-for="Registrant.NIF" class="form-label">(NIF)@localizer["NIF"] *</label>
+                    <label asp-for="Registrant.NIF" class="form-label">(NIF)@messageslocalizer["NIF"] *</label>
                     <input asp-for="Registrant.NIF" class="form-control custom-input" required />
                     <span asp-validation-for="Registrant.NIF" class="text-danger small"></span>
-                    <span style="color:red; display:none;" id="msg">@localizer["champObligatoir"]</span>
+                    <span style="color:red; display:none;" id="msg">@messageslocalizer["champObligatoir"]</span>
 
 
                 </div>
                 <br>
                 <div class="form-group">
-                    <label class="form-label">@localizer["CertificatNIF"]</label>
+                    <label class="form-label">@messageslocalizer["CertificatNIF"]</label>
                     <div class="file-input-wrapper">
                         <input asp-for="CertificateNifFile" type="file" id="file" class="form-control-file" required accept=".pdf, .jpg, .jpeg"/>
                         <label for="file" class="file-input-display" id="fileDisplay">
                             @messageslocalizer["Taille"]
                         </label>
                         <span asp-validation-for="CertificateNifFile" class="text-danger small"></span>
-                        <span style="color:red; display:none;" id="msg">@localizer["champObligatoir"]</span>
+                        <span style="color:red; display:none;" id="msg">@messageslocalizer["champObligatoir"]</span>
                         <span style="color:red;">@ViewBag.CertificateNifFileError</span>
                     </div>
                 </div>
                 <br>
 
                 <div class="col-md-6 col-sm-12">
-                    <label asp-for="Registrant.BusinessRegisterNumber" class="form-label">@localizer["NumRegistreCommerce"] *</label>
+                    <label asp-for="Registrant.BusinessRegisterNumber" class="form-label">@messageslocalizer["NumRegistreCommerce"] *</label>
                     <input asp-for="Registrant.BusinessRegisterNumber" class="form-control custom-input" required onchange="IsPDF(this.value)" accept=".pdf, .jpg, .jpeg" />
                     <span asp-validation-for="Registrant.BusinessRegisterNumber" class="text-danger small"></span>
-                    <span style="color:red; display:none;" id="msg">@localizer["champObligatoir"]</span>
+                    <span style="color:red; display:none;" id="msg">@messageslocalizer["champObligatoir"]</span>
                 </div>
                 <br>
                 <div class="form-group">
-                    <label class="form-label">@localizer["TelechargerRC"]</label>
+                    <label class="form-label">@messageslocalizer["TelechargerRC"]</label>
                     <div class="file-input-wrapper">
                         <input asp-for="BusinessRegisterFile" type="file" id="file" class="form-control-file" onchange="IsPDF(this.value)" required accept=".pdf, .jpg, .jpeg" />
                         <label for="file" class="file-input-display" id="fileDisplay">
@@ -820,79 +820,79 @@
                         </label>
                     </div>
                     <span asp-validation-for="BusinessRegisterFile" class="text-danger small"></span>
-                    <span style="color:red; display:none;" id="msg">@localizer["champObligatoir"]</span>
+                    <span style="color:red; display:none;" id="msg">@messageslocalizer["champObligatoir"]</span>
                     <span style="color:red;">@ViewBag.BusinessRegisteFileError</span>
                 </div>
                 <br>
 
                 <div class="col-md-6 col-sm-12">
-                    <label class="form-label">@localizer["SecteurActivite"] *</label>
+                    <label class="form-label">@messageslocalizer["SecteurActivite"] *</label>
                     @if (isArabic)
                     {
                         <select id="ActivitySectorId" name="ActivitySectorId" asp-items="ViewBag.secteurs" onchange="loadActivity(this.value)" class="form-select select2" required>
-                            <option value="">@localizer["ChoisirSA"]</option>
+                            <option value="">@messageslocalizer["ChoisirSA"]</option>
 
                         </select>
                     }
                     else
                     {
                         <select id="ActivitySectorId" name="ActivitySectorId" asp-items="ViewBag.secteursEn" onchange="loadActivity(this.value)" class="form-select select2" required>
-                            <option value="">@localizer["ChoisirSA"]</option>
+                            <option value="">@messageslocalizer["ChoisirSA"]</option>
 
                         </select>
                     }
 
-                    <span style="color:red; display:none;" id="msg">@localizer["champObligatoir"]</span>
+                    <span style="color:red; display:none;" id="msg">@messageslocalizer["champObligatoir"]</span>
                 </div>
 
 
                 <div class="col-md-6 col-sm-12">
-                    <label class="form-label">@localizer["Activite"] *</label>
+                    <label class="form-label">@messageslocalizer["Activite"] *</label>
                     <select asp-for="Registrant.ActivityId" class="form-select " required>
-                        <option value="">@localizer["ChoisirActivite"]</option>
+                        <option value="">@messageslocalizer["ChoisirActivite"]</option>
 
                     </select>
                     <span asp-validation-for="Registrant.ActivityId" class="text-danger small"></span>
-                    <span style="color:red; display:none;" id="msg">@localizer["champObligatoir"]</span>
+                    <span style="color:red; display:none;" id="msg">@messageslocalizer["champObligatoir"]</span>
                 </div>
 
 
 
                 <div class="col-md-6 col-sm-12">
-                    <label asp-for="Registrant.TypeOfNeedId" class="form-label">@localizer["TypeBesoin"] *</label>
+                    <label asp-for="Registrant.TypeOfNeedId" class="form-label">@messageslocalizer["TypeBesoin"] *</label>
                     @if (isArabic)
                     {
                         <select asp-for="Registrant.TypeOfNeedId" asp-items="ViewBag.typeOfNeed" class="form-select select2" required>
-                            <option value="">@localizer["ChoisirTypeBesoin"]</option>
+                            <option value="">@messageslocalizer["ChoisirTypeBesoin"]</option>
 
                         </select>
                     }
                     else
                     {
                         <select asp-for="Registrant.TypeOfNeedId" asp-items="ViewBag.typeOfNeedEn" class="form-select select2" required>
-                            <option value="">@localizer["ChoisirTypeBesoin"]</option>
+                            <option value="">@messageslocalizer["ChoisirTypeBesoin"]</option>
 
                         </select>
                     }
 
                     <span asp-validation-for="Registrant.TypeOfNeedId" class="text-danger small"></span>
-                    <span style="color:red; display:none;" id="msg">@localizer["champObligatoir"]</span>
+                    <span style="color:red; display:none;" id="msg">@messageslocalizer["champObligatoir"]</span>
                 </div>
                 <br>
 
                 <div class="d-flex justify-content-between">
-                    <button type="button" class="btn btn-secondary prev-step">@localizer["precedent"]</button>
-                    <button type="button" class="btn btn-primary next-step">@localizer["Suivant"]</button>
+                    <button type="button" class="btn btn-secondary prev-step">@messageslocalizer["precedent"]</button>
+                    <button type="button" class="btn btn-primary next-step">@messageslocalizer["Suivant"]</button>
                 </div>
 
             </div>
 
             <!-- Section 3 : Finalisation -->
             <div class="form-section" id="step3">
-                <h4 class="mb-3">@localizer["responsabilite"]</h4>
+                <h4 class="mb-3">@messageslocalizer["responsabilite"]</h4>
 
                 <div class="form-group">
-                    <label class="form-label">@localizer["TelechargerDH"]</label>
+                    <label class="form-label">@messageslocalizer["TelechargerDH"]</label>
                     <div class="file-input-wrapper">
                         <input asp-for="DeclarationHonorFile" type="file" id="file" class="form-control-file" onchange="IsPDF(this.value)" required accept=".pdf, .jpg, .jpeg" />
                         <label for="file" class="file-input-display" id="fileDisplay">
@@ -906,7 +906,7 @@
 
                 <br>
                 <div class="form-group">
-                    <label class="form-label">@localizer["TelechargeProgrammeDetection"]</label>
+                    <label class="form-label">@messageslocalizer["TelechargeProgrammeDetection"]</label>
                     <div class="file-input-wrapper">
                         <input asp-for="ForecastProgramFile" type="file" id="file" class="form-control-file" onchange="IsPDF(this.value)" required accept=".pdf, .jpg, .jpeg" />
                         <label for="file" class="file-input-display" id="fileDisplay">
@@ -930,8 +930,8 @@
 
 
                 <div class="d-flex justify-content-between">
-                    <button type="button" class="btn btn-secondary prev-step">@localizer["precedent"]</button>
-                    <button type="submit"  class="btn btn-success"> <span>@localizer["Envoyer"] </span></button>
+                    <button type="button" class="btn btn-secondary prev-step">@messageslocalizer["precedent"]</button>
+                    <button type="submit"  class="btn btn-success"> <span>@messageslocalizer["Envoyer"] </span></button>
                 </div>
             </div>
         </form>

@@ -14,7 +14,7 @@
         <div class="d-flex justify-content-between align-items-center">
             <h2 class="arabic-text">@ViewData["Title"]</h2>
             <ol>
-                <li><a asp-action="Index" asp-controller="Home"> @localizer["Home"]</a></li>
+                <li><a asp-action="Index" asp-controller="Home"> @messageslocalizer["Home"]</a></li>
                 <li>@ViewData["Title"]</li>
             </ol>
         </div>
@@ -62,8 +62,8 @@
 
             <form asp-action="Delete">
                 <input asp-for="Id" type="hidden" />
-                <input type="submit" value="@localizer["Delete"]" class="btn btn-outline-danger" />
-                <a asp-action="Index" class="btn btn-outline-dark">@localizer["Return"]</a>
+                <input type="submit" value="@messageslocalizer["Delete"]" class="btn btn-outline-danger" />
+                <a asp-action="Index" class="btn btn-outline-dark">@messageslocalizer["Return"]</a>
             </form>
 
 

@@ -1,0 +1,252 @@
+﻿/* ═══════════════════════════════════════════════
+   NESDA — Privacy & Cookie Policy
+   Depends on: variables.css, init.css
+   No local tokens — uses project variables only
+   ═══════════════════════════════════════════════ */
+
+.pv-page {
+    font-family: var(--font-sans);
+    color: var(--text-dim);
+    background: var(--gradient-bg);
+    min-height: 100vh;
+}
+
+/* ══════════════════════════════════════════
+   HERO COMPONENT BANNER
+══════════════════════════════════════════ */
+body {
+    background: rgba(6, 15, 30, 0.6);
+}
+
+.pv-hero {
+    position: relative;
+    padding: 5rem 0 3.5rem;
+    border-bottom: 1px solid var(--teal-border);
+    overflow: hidden;
+    background: rgba(6, 15, 30, 0.6);
+    width: 80%;
+    margin: 0 auto;
+}
+
+    .pv-hero::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background-image: linear-gradient(rgba(65, 193, 186, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(65, 193, 186, 0.03) 1px, transparent 1px);
+        background-size: 40px 40px;
+    }
+
+.last-updated {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--teal-bg);
+    border: 1px solid var(--teal-border);
+    color: var(--teal);
+    padding: 0.4rem 1rem;
+    border-radius: var(--radius-pill);
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.5px;
+}
+
+.pv-hero h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    color: var(--text-hi);
+    margin-bottom: 1.5rem;
+}
+
+.intro-text {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-dim);
+    max-width: 850px;
+}
+
+/* ══════════════════════════════════════════
+   CONTENT ARCHITECTURE
+══════════════════════════════════════════ */
+.pv-main-content {
+    padding: 4rem 0;
+    position: relative;
+    width: 80%;
+    margin: 0 auto;
+}
+
+.content-card-wrapper {
+    background: var(--teal-bg-card);
+    border: 1px solid var(--teal-border);
+    border-radius: var(--radius-xl);
+    padding: 3rem;
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    position: relative;
+}
+
+    .content-card-wrapper::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--teal-glow), transparent);
+    }
+
+.content-section {
+    margin-bottom: 3.5rem;
+}
+
+    .content-section:last-of-type {
+        margin-bottom: 0;
+    }
+
+    /* Typography inside content */
+    .content-section h2 {
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: var(--text-hi);
+        margin-bottom: 1.2rem;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+    }
+
+        .content-section h2::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 18px;
+            background: var(--teal);
+            border-radius: var(--radius-sm);
+        }
+
+    .content-section h3 {
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: var(--teal);
+        margin: 1.5rem 0 0.8rem;
+    }
+
+    .content-section p {
+        font-size: 14.5px;
+        line-height: 1.8;
+        margin-bottom: 1.2rem;
+    }
+
+/* Cyber list design */
+.pv-list {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 1.5rem;
+}
+
+    .pv-list li {
+        position: relative;
+        padding-left: 1.5rem;
+        margin-bottom: 0.8rem;
+        font-size: 14.5px;
+        line-height: 1.7;
+    }
+
+        .pv-list li::before {
+            content: "➔";
+            position: absolute;
+            left: 0;
+            color: var(--teal);
+            font-size: 12px;
+            transition: transform 0.2s;
+        }
+
+        .pv-list li:hover::before {
+            transform: translateX(3px);
+        }
+
+        .pv-list li strong {
+            color: var(--text-hi);
+            font-weight: 600;
+        }
+
+/* ══════════════════════════════════════════
+   CONTACT PANEL DESIGN
+══════════════════════════════════════════ */
+.pv-contact-card {
+    background: var(--teal-bg);
+    border: 1px solid rgba(65, 193, 186, 0.16);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    margin-top: 4rem;
+    position: relative;
+    overflow: hidden;
+}
+
+    .pv-contact-card::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 4px;
+        background: var(--teal);
+    }
+
+    .pv-contact-card h2 {
+        color: var(--text-hi);
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.contact-item {
+    font-size: 14px;
+}
+
+    .contact-item span {
+        display: block;
+        color: var(--text-muted);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 0.3rem;
+    }
+
+    .contact-item strong,
+    .contact-item a {
+        color: var(--text-hi);
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .contact-item a {
+        color: var(--teal);
+        transition: color 0.2s;
+    }
+
+        .contact-item a:hover {
+            color: var(--text-hi);
+        }
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media (max-width: 768px) {
+    .content-card-wrapper {
+        padding: 1.8rem;
+    }
+
+    .pv-hero {
+        padding: 3.5rem 0 2.5rem;
+    }
+}

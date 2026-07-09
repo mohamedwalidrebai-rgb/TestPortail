@@ -1,614 +1,253 @@
 ﻿@using System.Globalization
 @{
-    ViewData["Title"] = messageslocalizer["FINANCEMENT"];
+    ViewData["Title"] = messageslocalizer["FINANCEMENT"].Value ;
 }
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-<style>
+@section head {
+    <link href="~/NesdaTMP/assets/css/financing.css"
+          rel="stylesheet"
+          asp-append-version="true" />
+    <link href="~/NesdaTMP/assets/css/hero-section2.css" rel="stylesheet" asp-append-version="true" />
+}
 
-    .row {
-        display: flex;
-        flex-wrap: wrap;
-        margin: 0 -15px;
-    }
-
-    .col-12 {
-        flex: 0 0 100%;
-        max-width: 100%;
-        padding: 0 15px;
-    }
-
-    .col-lg-6 {
-        flex: 0 0 50%;
-        max-width: 50%;
-        padding: 0 15px;
-    }
-
-    .col-lg-4 {
-        flex: 0 0 33.333333%;
-        max-width: 33.333333%;
-        padding: 0 15px;
-    }
-
-    @@media (max-width: 992px) {
-        .col-lg-6, .col-lg-4 {
-            flex: 0 0 100%;
-            max-width: 100%;
-        }
-    }
-
-    .financing .intro-wrapper {
-        margin-bottom: 70px;
-    }
-
-        .financing .intro-wrapper .intro-image {
-            position: relative;
-        }
-
-            .financing .intro-wrapper .intro-image img {
-                border-radius: 15px;
-                box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-                width: 100%;
-                height: auto;
-            }
-
-            .financing .intro-wrapper .intro-image .accent-shape {
-                position: absolute;
-                width: 120px;
-                height: 120px;
-                background-color: var(--accent-color);
-                border-radius: 20px;
-                bottom: -30px;
-                left: -30px;
-                z-index: -1;
-                opacity: 0.15;
-            }
-
-        .financing .intro-wrapper .intro-content {
-            padding-left: 20px;
-        }
-
-            .financing .intro-wrapper .intro-content .subtitle {
-                display: inline-block;
-                background-color: color-mix(in srgb, var(--accent-color), transparent 90%);
-                color: var(--accent-color);
-                padding: 8px 16px;
-                border-radius: 50px;
-                font-weight: 500;
-                margin-bottom: 20px;
-                font-size: 14px;
-            }
-
-            .financing .intro-wrapper .intro-content h2 {
-                font-size: 36px;
-                margin-bottom: 20px;
-                font-weight: 700;
-                color: var(--heading-color);
-            }
-
-            .financing .intro-wrapper .intro-content .intro-text {
-                color: color-mix(in srgb, var(--default-color), transparent 20%);
-                font-size: 17px;
-                margin-bottom: 25px;
-                line-height: 1.7;
-                text-align: justify;
-            }
-
-    @@media (max-width: 992px) {
-        .financing .intro-wrapper .intro-content {
-            padding-left: 0;
-            margin-top: 30px;
-        }
-
-            .financing .intro-wrapper .intro-content h2 {
-                font-size: 30px;
-            }
-    }
-
-    .financing .features-content {
-        margin-bottom: 80px;
-    }
-
-        .financing .features-content .feature-item {
-            display: flex;
-            align-items: center;
-            margin-bottom: 15px;
-            padding: 15px 20px;
-            background-color: var(--surface-color);
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
-        }
-
-            .financing .features-content .feature-item:hover {
-                transform: translateY(-3px);
-                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-            }
-
-            .financing .features-content .feature-item i {
-                color: var(--accent-color);
-                font-size: 20px;
-                margin-left: 15px;
-                margin-right: 0;
-                min-width: 30px;
-            }
-
-            .financing .features-content .feature-item span {
-                font-weight: 500;
-                font-size: 16px;
-            }
-
-    .financing .types-content {
-        margin-bottom: 80px;
-    }
-
-        .financing .types-content .type-item {
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-            background-color: var(--surface-color);
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
-            margin-bottom: 30px;
-        }
-
-            .financing .types-content .type-item:hover {
-                transform: translateY(-10px);
-                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
-            }
-
-            .financing .types-content .type-item .type-header {
-                padding: 25px 25px 10px;
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-            }
-
-                .financing .types-content .type-item .type-header .type-icon {
-                    width: 60px;
-                    height: 60px;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    border-radius: 12px;
-                    font-size: 28px;
-                }
-
-                .financing .types-content .type-item .type-header .type-label {
-                    font-size: 13px;
-                    font-weight: 600;
-                    padding: 6px 14px;
-                    border-radius: 50px;
-                }
-
-            .financing .types-content .type-item .type-body {
-                padding: 10px 25px 25px;
-                flex-grow: 1;
-            }
-
-                .financing .types-content .type-item .type-body h3 {
-                    font-size: 22px;
-                    margin-bottom: 12px;
-                    color: var(--heading-color);
-                }
-
-                .financing .types-content .type-item .type-body p {
-                    font-size: 15px;
-                    color: color-mix(in srgb, var(--default-color), transparent 20%);
-                    margin-bottom: 20px;
-                    line-height: 1.6;
-                }
-
-                .financing .types-content .type-item .type-body .percentage-display {
-                    text-align: center;
-                    margin: 20px 0;
-                    padding: 20px;
-                    background-color: color-mix(in srgb, var(--accent-color), transparent 95%);
-                    border-radius: 10px;
-                }
-
-                    .financing .types-content .type-item .type-body .percentage-display .percentage {
-                        font-size: 36px;
-                        font-weight: 700;
-                        color: var(--accent-color);
-                        margin-bottom: 5px;
-                    }
-
-                    .financing .types-content .type-item .type-body .percentage-display .label {
-                        font-size: 14px;
-                        color: color-mix(in srgb, var(--default-color), transparent 30%);
-                    }
-
-            .financing .types-content .type-item.self .type-header .type-icon {
-                background-color: color-mix(in srgb, #FF9800, transparent 88%);
-                color: #FF9800;
-            }
-
-            .financing .types-content .type-item.self .type-header .type-label {
-                background-color: color-mix(in srgb, #FF9800, transparent 85%);
-                color: #FF9800;
-            }
-
-            .financing .types-content .type-item.bilateral .type-header .type-icon {
-                background-color: color-mix(in srgb, #2196F3, transparent 88%);
-                color: #2196F3;
-            }
-
-            .financing .types-content .type-item.bilateral .type-header .type-label {
-                background-color: color-mix(in srgb, #2196F3, transparent 85%);
-                color: #2196F3;
-            }
-
-            .financing .types-content .type-item.trilateral .type-header .type-icon {
-                background-color: color-mix(in srgb, #4CAF50, transparent 88%);
-                color: #4CAF50;
-            }
-
-            .financing .types-content .type-item.trilateral .type-header .type-label {
-                background-color: color-mix(in srgb, #4CAF50, transparent 85%);
-                color: #4CAF50;
-            }
-
-    .financing .table-wrapper {
-        margin-bottom: 80px;
-    }
-
-    .financing .comparison-table {
-        background-color: var(--surface-color);
-        border-radius: 15px;
-        overflow: hidden;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
-    }
-
-        .financing .comparison-table table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        .financing .comparison-table th,
-        .financing .comparison-table td {
-            padding: 15px 20px;
-            text-align: center;
-            border-bottom: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
-        }
-
-        .financing .comparison-table th {
-            background-color: var(--accent-color);
-            color: var(--contrast-color);
-            font-weight: 600;
-            font-size: 16px;
-        }
-
-        .financing .comparison-table td {
-            font-weight: 500;
-        }
-
-        .financing .comparison-table tr:hover {
-            background-color: color-mix(in srgb, var(--accent-color), transparent 95%);
-        }
-
-    .financing .additional-loans {
-        margin-bottom: 80px;
-    }
-
-        .financing .additional-loans .loan-card {
-            background-color: var(--surface-color);
-            border-radius: 15px;
-            padding: 25px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
-            margin-bottom: 20px;
-            transition: all 0.3s ease;
-        }
-
-            .financing .additional-loans .loan-card:hover {
-                transform: translateY(-5px);
-                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
-            }
-
-            .financing .additional-loans .loan-card .loan-header {
-                display: flex;
-                align-items: center;
-                margin-bottom: 15px;
-            }
-
-                .financing .additional-loans .loan-card .loan-header i {
-                    color: var(--accent-color);
-                    font-size: 24px;
-                    margin-left: 15px;
-                    margin-right: 0;
-                }
-
-                .financing .additional-loans .loan-card .loan-header h4 {
-                    color: var(--heading-color);
-                    font-size: 20px;
-                    font-weight: 600;
-                }
-
-            .financing .additional-loans .loan-card .amount {
-                display: inline-block;
-                background-color: color-mix(in srgb, var(--accent-color), transparent 90%);
-                color: var(--accent-color);
-                padding: 8px 16px;
-                border-radius: 50px;
-                font-weight: 600;
-                margin: 10px 0;
-            }
-
-    .section-padding {
-        padding: 80px 0;
-    }
-
-    .section-title {
-        text-align: center;
-        margin-bottom: 60px;
-    }
-
-        .section-title h2 {
-            font-size: 36px;
-            font-weight: 700;
-            color: var(--heading-color);
-            margin-bottom: 15px;
-        }
-
-        .section-title p {
-            font-size: 18px;
-            color: color-mix(in srgb, var(--default-color), transparent 30%);
-        }
-
-    @@media (max-width: 768px) {
-        .section-title h2 {
-            font-size: 28px;
-        }
-
-        .section-title p {
-            font-size: 16px;
-        }
-
-        .financing .comparison-table {
-            font-size: 14px;
-        }
-
-            .financing .comparison-table th,
-            .financing .comparison-table td {
-                padding: 10px 8px;
-            }
-    }
-</style>
 <!-- Page Title -->
-<div class="page-title dark-background" style="background-image: url(/NesdaTMP/assets/img/NesdaImg/financementpg.jpg); ">
-    <div class="container position-relative">
-        <h1>@ViewData["Title"]</h1>
-        <p>@messageslocalizer["NesdaNomination"]</p>
+@await Html.PartialAsync("Components/PartialHero/_PageTitle",
+    new PageTitleViewModel
+    {
+        Title = @ViewData["Title"]?.ToString() ,
+        BackgroundImage = "/NesdaTMP/assets/img/NesdaImg/dgpg.png"
+    })
+<!-- End Page Title -->
+@await Html.PartialAsync("Components/PartialHero/_PageAbout2", new Ansej.Sidjeme.Web.Models.PageTitleViewModel2
+{
+    ImageSrc = Url.Content("~/NesdaTMP/assets/img/NesdaImg/financement.jpg"),
+    BadgeText = localizer["FINANCEMENT"]?.Value ?? "",
+    EyebrowText = localizer["FINANCEMENT"]?.Value ?? "",
+    Title = localizer["SolutionFinancement"]?.Value ?? "",
+    Subtitle = "", // Laissez vide si non utilisé, ou mappez une autre clé
+    LeadText = localizer["SolutionFinancementText"]?.Value ?? "",
+    Pills = new List<Ansej.Sidjeme.Web.Models.PillItem>
+    {
+        new Ansej.Sidjeme.Web.Models.PillItem 
+        { 
+            Icon = "bi bi-cash-coin", 
+            Label = localizer["LesTypesFinancement"]?.Value ?? "" 
+        }
+    }
+})
 
 
-        <nav class="breadcrumbs">
-            <ol>
-                <li><a asp-controller="home" asp-action="Index">@messageslocalizer["Principal"]</a></li>
-                <li class="current"> @ViewData["Title"]</li>
-            </ol>
-        </nav>
+
+<section id="financing" class="fn-section">
+
+    <div class="fn-bg-grid"   aria-hidden="true"></div>
+    <div class="fn-bg-glow-a" aria-hidden="true"></div>
+    <div class="fn-bg-glow-b" aria-hidden="true"></div>
+    <div class="fn-bg-lines"  aria-hidden="true"></div>
+
+    <div class="fn-container">
+
+        
+
+        <div style="display:flex;flex-direction:column;gap:2.5rem;">
+            <div class="fn-divider" aria-hidden="true">
+                <span class="fn-divider-line l"></span>
+                <span class="fn-divider-label">@messageslocalizer["Financing_FeaturesDivider"]?.Value</span>
+                <span class="fn-divider-line r"></span>
+            </div>
+            <div class="fn-features-header">
+                <p class="fn-features-label">@messageslocalizer["Financing_FeaturesLabel"]?.Value</p>
+                <h2 class="fn-features-title">@Html.Raw(messageslocalizer["Financing_FeaturesTitle"]?.Value)</h2>
+                <p class="fn-features-sub">@messageslocalizer["Financing_FeaturesSub"]?.Value</p>
+            </div>
+            <div class="fn-features-grid">
+                <div class="fn-feat">
+                    <span class="fn-feat-icon"><i class="bi bi-handshake" aria-hidden="true"></i></span>
+                    <span class="fn-feat-text">@messageslocalizer["Financing_Feat1"]?.Value</span>
+                </div>
+                <div class="fn-feat">
+                    <span class="fn-feat-icon"><i class="bi bi-coin" aria-hidden="true"></i></span>
+                    <span class="fn-feat-text">@Html.Raw(messageslocalizer["Financing_Feat2"]?.Value)</span>
+                </div>
+                <div class="fn-feat">
+                    <span class="fn-feat-icon"><i class="bi bi-people" aria-hidden="true"></i></span>
+                    <span class="fn-feat-text">@messageslocalizer["Financing_Feat3"]?.Value</span>
+                </div>
+                <div class="fn-feat">
+                    <span class="fn-feat-icon"><i class="bi bi-percent" aria-hidden="true"></i></span>
+                    <span class="fn-feat-text">@Html.Raw(messageslocalizer["Financing_Feat4"]?.Value)</span>
+                </div>
+                <div class="fn-feat">
+                    <span class="fn-feat-icon"><i class="bi bi-clock" aria-hidden="true"></i></span>
+                    <span class="fn-feat-text">@messageslocalizer["Financing_Feat5"]?.Value</span>
+                </div>
+                <div class="fn-feat">
+                    <span class="fn-feat-icon"><i class="bi bi-plus-circle" aria-hidden="true"></i></span>
+                    <span class="fn-feat-text">@messageslocalizer["Financing_Feat6"]?.Value</span>
+                </div>
+            </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:2.5rem;">
+            <div class="fn-divider" aria-hidden="true">
+                <span class="fn-divider-line l"></span>
+                <span class="fn-divider-label">@messageslocalizer["Financing_FormulasDivider"]?.Value</span>
+                <span class="fn-divider-line r"></span>
+            </div>
+            <div class="fn-types-header">
+                <p class="fn-types-label">@messageslocalizer["Financing_FormulasLabel"]?.Value</p>
+                <h2 class="fn-types-title">@Html.Raw(messageslocalizer["Financing_FormulasTitle"]?.Value)</h2>
+                <p class="fn-types-sub">@messageslocalizer["Financing_FormulasSub"]?.Value</p>
+            </div>
+            <div class="fn-types-grid">
+
+                <div class="fn-type-card">
+                    <span class="fn-type-wm">100%</span>
+                    <div class="fn-type-head">
+                        <div class="fn-type-icon"><i class="bi bi-person" aria-hidden="true"></i></div>
+                        <p class="fn-type-lbl">@messageslocalizer["Financing_Formula01_Lbl"]?.Value</p>
+                    </div>
+                    <h3 class="fn-type-title">@messageslocalizer["Financing_Formula01_Title"]?.Value</h3>
+                    <p class="fn-type-body">@messageslocalizer["Financing_Formula01_Body"]?.Value</p>
+                    <div class="fn-contrib">
+                        <p class="fn-contrib-label">@messageslocalizer["Financing_Formula01_Contrib"]?.Value</p>
+                        <div class="fn-contrib-bar"><div class="fn-contrib-fill" style="width:100%"></div></div>
+                    </div>
+                </div>
+
+                <div class="fn-type-card">
+                    <span class="fn-type-wm">50%</span>
+                    <div class="fn-type-head">
+                        <div class="fn-type-icon"><i class="bi bi-handshake" aria-hidden="true"></i></div>
+                        <p class="fn-type-lbl">@messageslocalizer["Financing_Formula02_Lbl"]?.Value</p>
+                    </div>
+                    <h3 class="fn-type-title">@messageslocalizer["Financing_Formula02_Title"]?.Value</h3>
+                    <p class="fn-type-body">@messageslocalizer["Financing_Formula02_Body"]?.Value</p>
+                    <div class="fn-contrib">
+                        <p class="fn-contrib-label">@messageslocalizer["Financing_Formula02_Contrib"]?.Value</p>
+                        <div class="fn-contrib-bar"><div class="fn-contrib-fill" style="width:50%"></div></div>
+                    </div>
+                </div>
+
+                <div class="fn-type-card">
+                    <span class="fn-type-wm">5–15%</span>
+                    <div class="fn-type-head">
+                        <div class="fn-type-icon"><i class="bi bi-people" aria-hidden="true"></i></div>
+                        <p class="fn-type-lbl">@messageslocalizer["Financing_Formula03_Lbl"]?.Value</p>
+                    </div>
+                    <h3 class="fn-type-title">@messageslocalizer["Financing_Formula03_Title"]?.Value</h3>
+                    <p class="fn-type-body">@messageslocalizer["Financing_Formula03_Body"]?.Value</p>
+                    <div class="fn-contrib">
+                        <p class="fn-contrib-label">@messageslocalizer["Financing_Formula03_Contrib"]?.Value</p>
+                        <div class="fn-contrib-bar"><div class="fn-contrib-fill" style="width:15%"></div></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:2rem;">
+            <div class="fn-divider" aria-hidden="true">
+                <span class="fn-divider-line l"></span>
+                <span class="fn-divider-label">@messageslocalizer["Financing_TableDivider"]?.Value</span>
+                <span class="fn-divider-line r"></span>
+            </div>
+            <div class="fn-table-header">
+                <p class="fn-table-label">@messageslocalizer["Financing_TableLabel"]?.Value</p>
+                <h2 class="fn-table-title">@Html.Raw(messageslocalizer["Financing_TableTitle"]?.Value)</h2>
+                <p class="fn-table-sub">@messageslocalizer["Financing_TableSub"]?.Value</p>
+            </div>
+            <div class="fn-table-wrap">
+                <div class="fn-table-container">
+                    <table class="fn-table">
+                        <thead>
+                            <tr>
+                                <th>@messageslocalizer["Financing_Th_Type"]?.Value</th>
+                                <th>@messageslocalizer["Financing_Th_Personal"]?.Value</th>
+                                <th>@messageslocalizer["Financing_Th_Agency"]?.Value</th>
+                                <th>@messageslocalizer["Financing_Th_Bank"]?.Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>@messageslocalizer["Financing_Td_Triangular_Students"]?.Value</strong></td>
+                                <td>5%</td>
+                                <td>25%</td>
+                                <td>70%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>@messageslocalizer["Financing_Td_Triangular_South"]?.Value</strong></td>
+                                <td>10%</td>
+                                <td>20%</td>
+                                <td>70%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>@messageslocalizer["Financing_Td_Triangular_Plateaus"]?.Value</strong></td>
+                                <td>12%</td>
+                                <td>18%</td>
+                                <td>70%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>@messageslocalizer["Financing_Td_Triangular_Others"]?.Value</strong></td>
+                                <td>15%</td>
+                                <td>15%</td>
+                                <td>70%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>@messageslocalizer["Financing_Td_Mixed"]?.Value</strong></td>
+                                <td>50%</td>
+                                <td>50%</td>
+                                <td>0%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>@messageslocalizer["Financing_Td_Self"]?.Value</strong></td>
+                                <td>100%</td>
+                                <td>0%</td>
+                                <td>0%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:2.5rem;">
+            <div class="fn-divider" aria-hidden="true">
+                <span class="fn-divider-line l"></span>
+                <span class="fn-divider-label">@messageslocalizer["Financing_LoansDivider"]?.Value</span>
+                <span class="fn-divider-line r"></span>
+            </div>
+            <div class="fn-loans-header">
+                <p class="fn-loans-label">@messageslocalizer["Financing_LoansLabel"]?.Value</p>
+                <h2 class="fn-loans-title">@Html.Raw(messageslocalizer["Financing_LoansTitle"]?.Value)</h2>
+            </div>
+            <div class="fn-loans-grid">
+
+                <div class="fn-loan-card">
+                    <div class="fn-loan-icon"><i class="bi bi-building" aria-hidden="true"></i></div>
+                    <div class="fn-loan-amount">500,000 <span style="font-size:.45em;opacity:.7">@messageslocalizer["Currency_DZD"]?.Value</span></div>
+                    <h3 class="fn-loan-title">@messageslocalizer["Financing_LoanRent_Title"]?.Value</h3>
+                    <p class="fn-loan-body">
+                        @messageslocalizer["Financing_LoanRent_Body1"]?.Value
+                    </p>
+                    <p class="fn-loan-body">
+                        <strong>@messageslocalizer["Financing_Condition_Label"]?.Value</strong> @messageslocalizer["Financing_LoanRent_Condition"]?.Value
+                    </p>
+                </div>
+
+                <div class="fn-loan-card">
+                    <div class="fn-loan-icon"><i class="bi bi-gear" aria-hidden="true"></i></div>
+                    <div class="fn-loan-amount">1,000,000 <span style="font-size:.45em;opacity:.7">@messageslocalizer["Currency_DZD"]?.Value</span></div>
+                    <h3 class="fn-loan-title">@messageslocalizer["Financing_LoanOp_Title"]?.Value</h3>
+                    <p class="fn-loan-body">
+                        @messageslocalizer["Financing_LoanOp_Body1"]?.Value
+                    </p>
+                    <p class="fn-loan-body">
+                        <strong>@messageslocalizer["Financing_Nature_Label"]?.Value</strong> @messageslocalizer["Financing_LoanOp_Nature"]?.Value
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
     </div>
-</div><!-- End Page Title -->
-
-<div class="financing">
-    <div class="container">
-        <!-- Section d'introduction -->
-        <section class="intro-wrapper section-padding">
-            <div class="row">
-                <div class="col-lg-6">
-                    <div class="intro-image">
-                        <img src="~/NesdaTMP/assets/img/NesdaImg/financement.jpg" alt="التمويل في المقاولاتية">
-                        <div class="accent-shape"></div>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="intro-content">
-                        <span class="subtitle">@localizer["LesTypesFinancement"]</span>
-                        <h2>@localizer["SolutionFinancement"]</h2>
-                      
-                        <p class="intro-text">@localizer["SolutionFinancementText"]</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- مميزات التمويل -->
-        <section class="features-content">
-            <div class="section-title">
-                <h2>@localizer["FinancementTitre1"]</h2>
-                <p>@localizer["FinancementTitre1Text"]</p>
-            </div>
-            <div class="row">
-                <div class="col-12">
-                    <div class="feature-item">
-                        <i class="fas fa-handshake"></i>
-                        <span>@localizer["FinancementTitre1TextP1"]</span>
-                    </div>
-                    <div class="feature-item">
-                        <i class="fas fa-money-bill-wave"></i>
-                        <span>@localizer["FinancementTitre1TextP2"]</span>
-                    </div>
-                    <div class="feature-item">
-                        <i class="fas fa-users"></i>
-                        <span>@localizer["FinancementTitre1TextP3"]</span>
-                    </div>
-                    <div class="feature-item">
-                        <i class="fas fa-percentage"></i>
-                        <span>@localizer["FinancementTitre1TextP4"]</span>
-                    </div>
-                    <div class="feature-item">
-                        <i class="fas fa-clock"></i>
-                        <span>@localizer["FinancementTitre1TextP5"]</span>
-                    </div>
-                    <div class="feature-item">
-                        <i class="fas fa-plus-circle"></i>
-                        <span>@localizer["FinancementTitre1TextP6"]</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- أنواع التمويل -->
-        <section class="types-content">
-            <div class="section-title">
-                <h2>@localizer["FinancementTitre2"]</h2>
-                <p>@localizer["FinancementTitre2Text"]</p>
-            </div>
-            <div class="row">
-                <!-- التمويل الذاتي -->
-                <div class="col-lg-4">
-                    <div class="type-item self">
-                        <div class="type-header">
-                            <div class="type-icon">
-                                <i class="fas fa-user"></i>
-                            </div>
-                            <div class="type-label">@localizer["FinancementTitre2p1"]</div>
-                        </div>
-                        <div class="type-body">
-                            <h3>@localizer["FinancementTitre2p1"]</h3>
-                            <p>@localizer["FinancementTitre2p1Text"]</p>
-                            <br />
-                            <div class="percentage-display">
-                                <div class="label">@localizer["FinancementTitre2p1TextD"]</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- التمويل الثنائي -->
-                <div class="col-lg-4">
-                    <div class="type-item bilateral">
-                        <div class="type-header">
-                            <div class="type-icon">
-                                <i class="fas fa-handshake"></i>
-                            </div>
-                            <div class="type-label">@localizer["FinancementTitre2p2"]</div>
-                        </div>
-                        <div class="type-body">
-                            <h3>@localizer["FinancementTitre2p2"]</h3>
-                            <p>@localizer["FinancementTitre2p2Text"]</p>
-                            <br />
-                            <div class="percentage-display">
-                                <div class="label">@localizer["FinancementTitre2p1TextD"]</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- التمويل الثلاثي -->
-                <div class="col-lg-4">
-                    <div class="type-item trilateral">
-                        <div class="type-header">
-                            <div class="type-icon">
-                                <i class="fas fa-users"></i>
-                            </div>
-                            <div class="type-label">@localizer["FinancementTitre2p3"]</div>
-                        </div>
-                        <div class="type-body">
-                            <h3>@localizer["FinancementTitre2p3"]</h3>
-                            <p>@localizer["FinancementTitre2p3Text"]</p>
-                            <div class="percentage-display">
-                                <div class="label">@localizer["FinancementTitre2p1TextD"]</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- جدول مقارنة التمويل -->
-        <section class="table-wrapper">
-            <div class="section-title">
-                <h2>@localizer["TableauTypeFinanement"]</h2>
-                <p>@localizer["TableauTypeFinanementText"]</p>
-            </div>
-            <div class="comparison-table">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>@localizer["TableauTypeFinanementColonne1"]</th>
-                            <th>@localizer["TableauTypeFinanementColonne2"]</th>
-                            <th>@localizer["TableauTypeFinanementColonne3"])</th>
-                            <th>@localizer["TableauTypeFinanementColonne3"]</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>@localizer["TableauTypeFinanementLigne1"]</strong></td>
-                            <td>5%</td>
-                            <td>25%</td>
-                            <td>70%</td>
-                        </tr>
-                        <tr>
-                            <td><strong>@localizer["TableauTypeFinanementLigne2"]</strong></td>
-                            <td>10%</td>
-                            <td>20%</td>
-                            <td>70%</td>
-                        </tr>
-                        <tr>
-                            <td><strong>@localizer["TableauTypeFinanementLigne3"]</strong></td>
-                            <td>12%</td>
-                            <td>18%</td>
-                            <td>70%</td>
-                        </tr>
-                        <tr>
-                            <td><strong>@localizer["TableauTypeFinanementLigne4"]</strong></td>
-                            <td>15%</td>
-                            <td>15%</td>
-                            <td>70%</td>
-                        </tr>
-                        <tr>
-                            <td><strong>@localizer["TableauTypeFinanementLigne5"]</strong></td>
-                            <td>50%</td>
-                            <td>50%</td>
-                            <td>0%</td>
-                        </tr>
-                        <tr>
-                            <td><strong>@localizer["TableauTypeFinanementLigne6"]</strong></td>
-                            <td>100%</td>
-                            <td>0%</td>
-                            <td>0%</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
-        <!-- القروض الإضافية -->
-        <section class="additional-loans">
-            <div class="section-title">
-                <h2>@localizer["FinancementExploitation"]</h2>
-                <p>@localizer["FinancementExploitationText"]</p>
-            </div>
-            <div class="row">
-                <div class="col-lg-6">
-                    <div class="loan-card">
-                        <div class="loan-header">
-                            <i class="fas fa-store"></i>
-                            <h4>@localizer["FinancementExploitationT1"]</h4>
-                        </div>
-                        <div class="amount">500.000 دج</div>
-                        <p>@localizer["FinancementExploitationT1Text1"]</p>
-                        <p><strong>@localizer["FinancementExploitationT1Text2Titre"]:</strong> @localizer["FinancementExploitationT1Text2"]</p>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="loan-card">
-                        <div class="loan-header">
-                            <i class="fas fa-cogs"></i>
-                            <h4>@localizer["FinancementExploitationT2"]</h4>
-                        </div>
-                        <div class="amount">1.000.000 دج</div>
-                        <p>@localizer["FinancementExploitationT2Text1"]</p>
-                      <br />
-                        <br />
-                        <p><strong>@localizer["FinancementExploitationT2Text2Titre"]:</strong> @localizer["FinancementExploitationT2Text2"]</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </div>
-</div>
-
-
+</section>

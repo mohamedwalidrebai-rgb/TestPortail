@@ -1,0 +1,199 @@
+/* ═══════════════════════════════════════════════
+   NESDA — steps.css
+   Depends on: init.css (tokens)
+   ═══════════════════════════════════════════════ */
+
+body {
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    color: var(--text-dark);
+    background-color: #f4f4f4;
+}
+
+/* ── Section wrapper ── */
+.steps-wrap {
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0a1628 0%, #0d2233 40%, #0a2828 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 2rem;
+    position: relative;
+    overflow: hidden;
+    font-family: var(--font-sans);
+}
+
+/* ── Ambient glow orbs ── */
+.glow-1 {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(65, 193, 186, 0.12) 0%, transparent 70%);
+    top: -150px; left: -150px;
+    pointer-events: none;
+}
+.glow-2 {
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(65, 193, 186, 0.08) 0%, transparent 70%);
+    bottom: -100px; right: -100px;
+    pointer-events: none;
+}
+
+/* ── Section labels ── */
+.section-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--teal);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    opacity: 0;
+}
+.section-heading {
+    font-size: 28px;
+    font-weight: 500;
+    color: #e8fffe;
+    margin: 0 0 3rem;
+    text-align: center;
+    opacity: 0;
+}
+
+/* ── Grid ── */
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    width: 100%;
+    max-width: 900px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ── Step card ── */
+.step-card {
+    background: rgba(65, 193, 186, 0.06);
+    border: 1px solid rgba(65, 193, 186, 0.25);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: var(--blur);
+    -webkit-backdrop-filter: var(--blur);
+    cursor: default;
+    opacity: 0;
+    transform: translateY(40px);
+}
+/* Shimmer top line */
+.step-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--teal-border-hi), transparent);
+}
+.step-card:hover {
+    background: rgba(65, 193, 186, 0.11);
+    border-color: rgba(65, 193, 186, 0.5);
+}
+
+/* Step meta */
+.step-number {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: rgba(65, 193, 186, 0.6);
+    font-weight: 500;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+
+/* Icon box */
+.step-icon-wrap {
+    width: 48px; height: 48px;
+    border-radius: var(--radius-md);
+    background: rgba(65, 193, 186, 0.12);
+    border: 1px solid var(--teal-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+}
+.step-icon-wrap i { color: var(--teal); font-size: 22px; }
+
+.step-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: #d4f7f5;
+    margin: 0 0 0.5rem;
+}
+.step-desc {
+    font-size: 13px;
+    color: rgba(180, 230, 228, 0.65);
+    line-height: 1.6;
+}
+
+/* Corner watermark number */
+.step-corner {
+    position: absolute;
+    bottom: 12px; right: 14px;
+    font-size: 32px;
+    font-weight: 700;
+    color: rgba(65, 193, 186, 0.07);
+    line-height: 1;
+    font-family: var(--font-mono);
+}
+
+/* Connector between cards */
+.connector-line {
+    position: absolute;
+    top: 50%; right: -11px;
+    width: 22px; height: 1px;
+    background: linear-gradient(90deg, rgba(65, 193, 186, 0.4), rgba(65, 193, 186, 0.1));
+    z-index: 2;
+}
+.connector-dot {
+    position: absolute;
+    top: 50%; right: -14px;
+    transform: translateY(-50%);
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+    z-index: 3;
+    box-shadow: 0 0 8px rgba(65, 193, 186, 0.8);
+}
+
+/* ── Progress bar ── */
+.progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--teal), #a0ede9);
+    z-index: 999;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+    .steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+    .steps-wrap { padding: 2.5rem 1.5rem; }
+}
+@media (max-width: 600px) {
+    .steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+    .steps-wrap  { padding: 2rem 1rem; }
+    .step-card   { padding: 1.5rem 1.2rem; }
+}
+@media (max-width: 480px) {
+    .steps-grid          { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .section-heading     { font-size: 24px; }
+    .step-title          { font-size: 15px; }
+    .step-desc           { font-size: 14px; }
+}

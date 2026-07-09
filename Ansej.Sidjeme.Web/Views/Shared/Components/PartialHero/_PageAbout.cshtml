@@ -1,0 +1,54 @@
+﻿@model Ansej.Sidjeme.Web.Models.PageTitleViewModel
+
+<div class="hs-wrap">
+
+    <!-- Background -->
+    <div class="hs-bg-grid"></div>
+    <div class="hs-glow-a"></div>
+    <div class="hs-glow-b"></div>
+
+    <div class="hs-inner">
+
+        <!-- IMAGE -->
+        <div class="hs-img-col">
+
+            <div class="hs-img-frame">
+
+                <div class="hs-image-panel">
+
+                    <img src="@Model.ImageAbout"
+                         alt="@Model.TitleAbout"
+                         class="hs-img">
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CONTENT -->
+        <div class="hs-text-col">
+
+            <div class="hs-eyebrow">
+                <span class="hs-dot"></span>
+                <span class="hs-eyebrow-text">@Model.TitleAbout</span>
+                <span class="hs-eyebrow-line"></span>
+            </div>
+
+            <p class="hs-subtitle">
+                NESDA
+            </p>
+
+            <h1 class="hs-title">
+                @Html.Raw(Model.Title)
+            </h1>
+
+            <p class="hs-lead">
+                @Model.LeadTextAbout
+            </p>
+
+        </div>
+
+    </div>
+
+</div>

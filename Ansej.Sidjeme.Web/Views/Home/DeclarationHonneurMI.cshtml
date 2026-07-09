@@ -1,356 +1,198 @@
 ﻿@using System.Globalization
 @{
-    ViewData["Title"] = messageslocalizer["DeclarationHonneurMI"];
+    ViewData["Title"] = messageslocalizer["DeclarationHonneurMI"].Value;
 }
 
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-<style>
-    :root {
-        --default-font: "Noto Kufi Arabic", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-        --heading-font: "Noto Kufi Arabic", sans-serif;
-        --nav-font: "Noto Kufi Arabic", sans-serif;
+
+@section head {
+    <link href="~/NesdaTMP/assets/css/declarationHonneur.css" rel="stylesheet" asp-append-version="true" />
+    <link href="~/NesdaTMP/assets/css/hero-section2.css" rel="stylesheet" asp-append-version="true" />
+}
+
+@await Html.PartialAsync(
+    "Components/PartialHero/_PageTitle",
+    new PageTitleViewModel
+    {
+        Title = ViewData["Title"]?.ToString() ?? string.Empty,
+        BackgroundImage = "/NesdaTMP/assets/img/NesdaImg/cooperation.png"
     }
+)
 
-    :root {
-        --background-color: #f1f5f4;
-        --default-color: #212529;
-        --heading-color: #2d465e;
-        --accent-color: #41c1ba;
-        --surface-color: #ffffff;
-        --contrast-color: #ffffff;
-    }
+@await Html.PartialAsync(
+            "Components/PartialHero/_PageAbout2",
+            new Ansej.Sidjeme.Web.Models.PageTitleViewModel2
+            {
+                ImageSrc    = "~/NesdaTMP/assets/img/NesdaImg/aide.png",
+                BadgeText   = messageslocalizer["Sub_Hero_Badge"]?.Value,
+                EyebrowText = messageslocalizer["Sub_Hero_Eyebrow"]?.Value,
+                Subtitle    = "NESDA",
+                Title       = messageslocalizer["Sub_Hero_Title"]?.Value,
+                LeadText    = messageslocalizer["Sub_Hero_LeadText"]?.Value,
 
-    body {
-        font-family: var(--default-font);
-        background-color: var(--background-color);
-        color: var(--default-color);
-        direction: rtl;
-    }
-
-    .subcontracting {
-        padding-top: 60px;
-        padding-bottom: 60px;
-    }
-
-        .subcontracting .display-6 {
-            line-height: 1.2;
-        }
-
-            .subcontracting .display-6 span {
-                position: relative;
-                color: var(--accent-color);
-            }
-
-                .subcontracting .display-6 span:after {
-                    content: "";
-                    position: absolute;
-                    width: 100%;
-                    height: 10px;
-                    background-color: color-mix(in srgb, var(--accent-color), transparent 85%);
-                    left: 0;
-                    bottom: 5px;
-                    z-index: -1;
+                Pills = new List<Ansej.Sidjeme.Web.Models.PillItem> 
+                {
+                    new() { Icon = "bi bi-box-seam",  Label = messageslocalizer["Sub_Hero_Pill_Equipment"]?.Value },
+                    new() { Icon = "bi bi-gear",      Label = messageslocalizer["Sub_Hero_Pill_Operations"]?.Value },
+                    new() { Icon = "bi bi-translate", Label = messageslocalizer["Sub_Hero_Pill_Services"]?.Value }
                 }
-
-        .subcontracting .lead {
-            color: color-mix(in srgb, var(--default-color), transparent 20%);
-            font-size: 1.125rem;
-            text-align: justify;
-            line-height: 1.8;
-        }
-
-        .subcontracting .content-item {
-            background-color: var(--surface-color);
-            border-radius: 15px;
-            margin-bottom: 1.5rem;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-            z-index: 1;
-            border-bottom: 3px solid var(--accent-color);
-        }
-
-            .subcontracting .content-item:before {
-                content: "";
-                position: absolute;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 0;
-                background-color: color-mix(in srgb, var(--accent-color), transparent 95%);
-                transition: height 0.5s ease;
-                z-index: -1;
             }
+        )
+<!-- ═══════════════════════════════════════
+     SUB-SECTION — IMPORT PROGRAM
+     ═══════════════════════════════════════ -->
+<section class="sub-section">
 
-            .subcontracting .content-item:hover {
-                transform: translateY(-5px);
-            }
+    <div class="sub-bg-grid" aria-hidden="true"></div>
+    <div class="sub-bg-glow-a" aria-hidden="true"></div>
+    <div class="sub-bg-glow-b" aria-hidden="true"></div>
 
-                .subcontracting .content-item:hover:before {
-                    height: 100%;
-                }
+    <div class="sub-container">
 
-        .subcontracting .content-header {
-            padding: 1.5rem 2rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
+        <!-- ── HEADER ── -->
+        <header class="sub-header">
 
-            .subcontracting .content-header h3 {
-                margin: 0;
-                font-size: 1.5rem;
-                font-weight: 700;
-                color: var(--heading-color);
-                flex: 1;
-            }
-
-            .subcontracting .content-header .content-icon {
-                width: 50px;
-                height: 50px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                background-color: color-mix(in srgb, var(--accent-color), transparent 90%);
-                border-radius: 50%;
-                margin-left: 1rem;
-                transition: all 0.3s ease;
-                flex-shrink: 0;
-            }
-
-                .subcontracting .content-header .content-icon i {
-                    font-size: 1.25rem;
-                    color: var(--accent-color);
-                    transition: all 0.3s ease;
-                }
-
-        .subcontracting .content-item:hover .content-header .content-icon {
-            background-color: var(--accent-color);
-        }
-
-            .subcontracting .content-item:hover .content-header .content-icon i {
-                color: var(--contrast-color);
-            }
-
-        .subcontracting .content-body {
-            padding: 0 2rem 2rem 2rem;
-        }
-
-            .subcontracting .content-body p {
-                color: color-mix(in srgb, var(--default-color), transparent 20%);
-                text-align: justify;
-                line-height: 1.7;
-                margin-bottom: 1rem;
-            }
-
-            .subcontracting .content-body ul {
-                list-style: none;
-                padding: 0;
-                margin: 0;
-            }
-
-            .subcontracting .content-body li {
-                position: relative;
-                padding: 0.5rem 1.5rem 0.5rem 2rem;
-                color: color-mix(in srgb, var(--default-color), transparent 20%);
-                line-height: 1.6;
-            }
-
-                .subcontracting .content-body li:before {
-                    content: "\f00c";
-                    font-family: "Font Awesome 6 Free";
-                    font-weight: 900;
-                    /*position: absolute;*/
-                    margin-inline:8px;
-                    right: 0;
-                    color: var(--accent-color);
-                    font-size: 0.9rem;
-                }
-
-        .subcontracting .info-box {
-            background-color: #d1ecf1;
-            border: 1px solid #bee5eb;
-            border-radius: 10px;
-            padding: 1.5rem;
-            margin-top: 2rem;
-            position: relative;
-        }
-
-            .subcontracting .info-box:before {
-                content: "\f05a";
-                font-family: "Font Awesome 6 Free";
-                font-weight: 900;
-                position: absolute;
-                top: 1.5rem;
-                right: 1.5rem;
-                color: #0066cc;
-                font-size: 1.25rem;
-            }
-
-            .subcontracting .info-box p {
-                margin: 0;
-                padding-right: 3rem;
-                color: #0c5460;
-                font-weight: 600;
-            }
-
-        .subcontracting .intro-section {
-            background-color: var(--surface-color);
-            border-radius: 15px;
-            padding: 2rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-            border-bottom: 3px solid var(--accent-color);
-        }
-
-            .subcontracting .intro-section p {
-                color: color-mix(in srgb, var(--default-color), transparent 20%);
-                text-align: justify;
-                line-height: 1.8;
-                margin-bottom: 1rem;
-                font-size: 1.1rem;
-            }
-
-                .subcontracting .intro-section p:last-child {
-                    margin-bottom: 0;
-                }
-
-    @@media (max-width: 768px) {
-        .subcontracting .content-header {
-            padding: 1rem 1.5rem;
-        }
-
-        .subcontracting .content-body {
-            padding: 0 1.5rem 1.5rem 1.5rem;
-        }
-
-        .subcontracting .content-header h3 {
-            font-size: 1.25rem;
-        }
-
-        .subcontracting .intro-section {
-            padding: 1.5rem;
-        }
-    }
-</style>
-
-
-
-
-
-<div class="page-title dark-background" style="background-image: url(/NesdaTMP/assets/img/NesdaImg/accpg.jpg); ">
-    <div class="container position-relative">
-        <h1>@ViewData["Title"]</h1>
-
-
-        <nav class="breadcrumbs">
-            <ol>
-                <li><a asp-controller="home" asp-action="Index">@messageslocalizer["Principal"]</a></li>
-                <li class="current"> @ViewData["Title"]</li>
-            </ol>
-        </nav>
-    </div>
-</div><!-- End Page Title -->
-<section id="campus-facilities" class="campus-facilities section">
-
-    <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-
-
-        <!-- Introduction -->
-        <!--<div class="intro-row">
-            <div class="row align-items-center">
-                <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
-                    <div class="intro-content">
-                        <h2 class="fw-bold">
-                            برنامج <span></span>
-
-
-                        </h2>
-
-
-                    </div>
-                </div>
-                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
-                    <div class="intro-image-container">
-
-
-
-                    </div>
-                </div>
+            <div class="sub-eyebrow">
+                <span class="sub-dot" aria-hidden="true"></span>
+                <span>@messageslocalizer["Sub_Header_Eyebrow"]?.Value</span>
+                <span class="sub-eyebrow-line" aria-hidden="true"></span>
             </div>
-        </div>-->
 
+            <h1 class="sub-title">
+                @messageslocalizer["Sub_Header_Title_Main"]?.Value
+                <em>@messageslocalizer["Sub_Header_Title_Italic"]?.Value</em>
+            </h1>
 
+            <span class="sub-title-line" aria-hidden="true"></span>
+
+            <p class="sub-subtitle">
+                @messageslocalizer["Sub_Header_Subtitle"]?.Value
+            </p>
+
+        </header>
+
+        <!-- ── DIVIDER : Info ── -->
+        <div class="sub-divider" role="presentation">
+            <div class="sub-divider-line l" aria-hidden="true"></div>
+            <div class="sub-divider-label">@messageslocalizer["Sub_Divider_ImportantInfo"]?.Value</div>
+            <div class="sub-divider-line r" aria-hidden="true"></div>
+        </div>
+
+        <!-- ── MAIN CONTENT CARD ── -->
+        <article class="sub-support-card">
+
+            <div class="sub-support-icon">
+                <i class="bi bi-box-seam" aria-hidden="true"></i>
+            </div>
+
+            <div class="sub-support-body">
+
+                <div class="sub-support-label">
+                    @messageslocalizer["Sub_Support_Label"]?.Value
+                </div>
+
+                <h2 class="sub-support-title">
+                    @messageslocalizer["Sub_Support_Title"]?.Value
+                </h2>
+
+                <p>
+                    @messageslocalizer["Sub_Support_Paragraph1"]?.Value
+                </p>
+
+                <br />
+
+                <p>
+                    @messageslocalizer["Sub_Support_Paragraph2"]?.Value
+                </p>
+
+                <br />
+
+                <p>
+                    @messageslocalizer["Sub_Support_Paragraph3"]?.Value
+                </p>
+
+            </div>
+
+        </article>
+
+        <!-- ── INFO BANNER ── -->
+        <div class="sub-banner" role="note">
+
+            <div class="sub-banner-icon">
+                <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+            </div>
+
+            <div class="sub-banner-text">
+                @messageslocalizer["Sub_Banner_Text"]?.Value
+            </div>
+
+        </div>
+
+        <!-- ── DIVIDER : Form ── -->
+        <div class="sub-divider" role="presentation">
+            <div class="sub-divider-line l" aria-hidden="true"></div>
+            <div class="sub-divider-label">@messageslocalizer["Sub_Divider_DeclarationForm"]?.Value</div>
+            <div class="sub-divider-line r" aria-hidden="true"></div>
+        </div>
+
+        <!-- ── DOWNLOAD CTA CARD ── -->
+        <article class="sub-cta">
+
+            <div class="sub-cta-glow" aria-hidden="true"></div>
+
+            <div class="sub-cta-inner">
+
+                <div class="sub-cta-icon">
+                    <i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i>
+                </div>
+
+                <h3 class="sub-cta-title">
+                    @messageslocalizer["Sub_Cta_Download_Title"]?.Value
+                </h3>
+
+                <p class="sub-cta-body">
+                    @messageslocalizer["Sub_Cta_Download_Body"]?.Value
+                </p>
+
+                <a href="/documents/DeclarationHonneurMI/NESDAتعهد.pdf"
+                   class="sub-cta-btn"
+                   download>
+                    <i class="bi bi-download" aria-hidden="true"></i>
+                    @messageslocalizer["Sub_Cta_Download_BtnText"]?.Value
+                </a>
+
+            </div>
+
+        </article>
+
+        <!-- ── REGISTRATION CTA CARD ── -->
+        <article class="sub-cta">
+
+            <div class="sub-cta-glow" aria-hidden="true"></div>
+
+            <div class="sub-cta-inner">
+
+                <div class="sub-cta-icon">
+                    <i class="bi bi-pencil-square" aria-hidden="true"></i>
+                </div>
+
+                <h3 class="sub-cta-title">
+                    @messageslocalizer["Sub_Cta_Register_Title"]?.Value
+                </h3>
+
+                <p class="sub-cta-body">
+                    @messageslocalizer["Sub_Cta_Register_Body"]?.Value
+                </p>
+
+                <a href="/DeclarationHonneurMI/Register"
+                   class="sub-cta-btn">
+                    <i class="bi bi-arrow-right-circle" aria-hidden="true"></i>
+                    @messageslocalizer["Sub_Cta_Register_BtnText"]?.Value
+                </a>
+
+            </div>
+
+        </article>
 
     </div>
 
 </section>
-
-
-<section class="subcontracting">
-    <div class="container">
-
-
-        <!-- Content Items -->
-        <div class="row justify-content-center">
-            <div class="col-lg-12">
-
-                <div class="content-item">
-                    <div class="content-header">
-                        <h3>  @localizer["DeclarationHonneur"] </h3>
-                        <div class="content-icon">
-                            <i class="fas fa-building"></i>
-                        </div>
-                    </div>
-                    <div class="content-body">
-                        <ul>
-                            @messageslocalizer["DeclarationHonneur1"]
-                        </ul>
-                        <ul>@messageslocalizer["DeclarationHonneur2"]</ul>
-                        <ul>@messageslocalizer["DeclarationHonneur3"]</ul>
-                    </div>
-                </div>
-
-
-            </div>
-        </div>
-
-        <!-- Contact CTA -->
-        <div class="row justify-content-center mt-5">
-            <div class="col-lg-8 text-center">
-                <div class="value-card" style="background-color: var(--surface-color); border-radius: 15px; padding: 2rem; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);">
-                    <h3> @messageslocalizer["Declaration"]</h3>
-
-                    <a href="~/documents/DeclarationHonneurMI/NESDAتعهد.pdf" download>NESDAتعهد.pdf</a>
-
-                    <div class="card-icon" style="width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; background-color: color-mix(in srgb, var(--accent-color), transparent 90%); border-radius: 50%; margin: 0 auto 1.5rem;">
-                        <i class="fas fa-handshake" style="font-size: 1.75rem; color: var(--accent-color);"></i>
-                    </div>
-                    <h3 style="margin-bottom: 1rem; font-size: 1.5rem; font-weight: 700; color: var(--heading-color);"> @messageslocalizer["DeclarationHonneurInfo"]</h3>
-                    <a asp-controller="DeclarationHonneurMI" asp-action="register" id="Contact" class="btn btn-lg" style="background-color: var(--accent-color); color: var(--contrast-color); padding: 0.75rem 2rem; border-radius: 25px; text-decoration: none; font-weight: 600; transition: all 0.3s ease;">
-                        @localizer["RegisterNow"]
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<script>
-    // Add hover effects for buttons
-    document.addEventListener('DOMContentLoaded', function () {
-        const ctaButton = document.getElementById('Contact');
-        if (ctaButton) {
-            ctaButton.addEventListener('mouseenter', function () {
-                this.style.transform = 'translateY(-2px)';
-                this.style.boxShadow = '0 8px 25px rgba(65, 193, 186, 0.3)';
-            });
-
-            ctaButton.addEventListener('mouseleave', function () {
-                this.style.transform = 'translateY(0)';
-                this.style.boxShadow = 'none';
-            });
-        }
-    });</script>

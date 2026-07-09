@@ -48,7 +48,7 @@
                     @truncated
                     @if (post.Summary != null && post.Summary.Length > 100)
                     {
-                        <a asp-controller="Article" asp-action="Details" asp-route-name="@post.Slug" class="read-more-link"> @localizer["LireEncore"]  </a>
+                        <a asp-controller="Article" asp-action="Details" asp-route-name="@post.Slug" class="read-more-link"> @messageslocalizer["LireEncore"]  </a>
                     }
                 </p>
 
@@ -69,7 +69,7 @@
                     @truncated
                     @if (post.SummaryEn != null && post.SummaryEn.Length > 100)
                     {
-                        <a asp-controller="Article" asp-action="Details" asp-route-name="@post.Slug"  class="read-more-link"> @localizer["LireEncore"]  </a>
+                        <a asp-controller="Article" asp-action="Details" asp-route-name="@post.Slug"  class="read-more-link"> @messageslocalizer["LireEncore"]  </a>
                     }
                 </p>
             }
@@ -81,7 +81,7 @@
                 <img src="~/NesdaTMP/assets/img/NesdaImg/LogoNesda.png" alt="nesdaLogo" class="img-fluid post-author-img flex-shrink-0">
 
                 <div class="post-meta">
-                    <p class="post-author">@localizer["callCenter"]</p>
+                    <p class="post-author">@messageslocalizer["callCenter"]</p>
                     <p class="post-date">
                         @{
                             var date = post.CreatedAt;

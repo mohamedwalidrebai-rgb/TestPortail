@@ -1,0 +1,423 @@
+/* ==================================================
+   DECLARATION HONNEUR — NESDA
+================================================== */
+
+.sub-section {
+    position: relative;
+    width: 100%;
+    padding: 6rem 2rem;
+    overflow: hidden;
+    color: var(--text-hi);
+
+    background:
+        linear-gradient(
+            135deg,
+            #04111f 0%,
+            #071b2c 45%,
+            #081524 100%
+        );
+}
+
+/* ==========================================
+   BACKGROUND
+========================================== */
+
+.sub-bg-grid {
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(rgba(65,193,186,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(65,193,186,.04) 1px, transparent 1px);
+
+    background-size: 50px 50px;
+    pointer-events: none;
+}
+
+.sub-bg-glow-a {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    top: -200px;
+    left: -150px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(65,193,186,.12),
+            transparent 70%
+        );
+}
+
+.sub-bg-glow-b {
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    bottom: -200px;
+    right: -150px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(0,140,255,.08),
+            transparent 70%
+        );
+}
+
+/* ==========================================
+   CONTAINER
+========================================== */
+
+.sub-container {
+    position: relative;
+    z-index: 2;
+
+    max-width: 1100px;
+    margin: auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.sub-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.sub-eyebrow {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 1rem;
+
+    color: var(--teal);
+    letter-spacing: 4px;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.sub-dot {
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+    background: var(--teal);
+
+    box-shadow: 0 0 12px var(--teal);
+}
+
+.sub-eyebrow-line {
+    width: 60px;
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--teal),
+            transparent
+        );
+}
+
+.sub-title {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(2rem,4vw,3.5rem);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+.sub-title em {
+    color: var(--teal);
+}
+
+.sub-title-line {
+    display: block;
+
+    width: 80px;
+    height: 2px;
+
+    margin: auto;
+
+    background: var(--teal);
+}
+
+.sub-subtitle {
+    max-width: 700px;
+    margin: 1.5rem auto 0;
+
+    color: var(--text-dim);
+    line-height: 1.8;
+}
+
+/* ==========================================
+   DIVIDER
+========================================== */
+
+.sub-divider {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.sub-divider-line {
+    flex: 1;
+    height: 1px;
+}
+
+.sub-divider-line.l {
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(65,193,186,.5)
+        );
+}
+
+.sub-divider-line.r {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(65,193,186,.5),
+            transparent
+        );
+}
+
+.sub-divider-label {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--teal);
+    text-transform: uppercase;
+}
+
+/* ==========================================
+   SUPPORT CARD
+========================================== */
+
+.sub-support-card {
+    display: flex;
+    gap: 1.5rem;
+
+    padding: 2rem;
+
+    border-radius: 24px;
+
+    background:
+        rgba(255,255,255,.04);
+
+    border: 1px solid rgba(65,193,186,.2);
+
+    backdrop-filter: blur(12px);
+}
+
+.sub-support-icon {
+    width: 70px;
+    height: 70px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 18px;
+
+    background:
+        rgba(65,193,186,.1);
+
+    color: var(--teal);
+
+    font-size: 1.8rem;
+}
+
+.sub-support-label {
+    color: var(--teal);
+
+    letter-spacing: 3px;
+    font-size: .8rem;
+
+    margin-bottom: .5rem;
+}
+
+.sub-support-title {
+    margin-bottom: 1rem;
+
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.sub-support-body p {
+    color: var(--text-dim);
+    line-height: 1.8;
+}
+
+/* ==========================================
+   INFO BANNER
+========================================== */
+
+.sub-banner {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    padding: 1.5rem;
+
+    border-radius: 18px;
+
+    background:
+        rgba(65,193,186,.08);
+
+    border: 1px solid rgba(65,193,186,.2);
+}
+
+.sub-banner-icon {
+    font-size: 1.5rem;
+    color: var(--teal);
+}
+
+.sub-banner-text {
+    color: var(--text-dim);
+    line-height: 1.7;
+}
+
+/* ==========================================
+   CTA
+========================================== */
+
+.sub-cta {
+    position: relative;
+
+    overflow: hidden;
+
+    padding: 2.5rem;
+
+    border-radius: 24px;
+
+    text-align: center;
+
+    background:
+        rgba(255,255,255,.04);
+
+    border: 1px solid rgba(65,193,186,.2);
+
+    backdrop-filter: blur(12px);
+}
+
+.sub-cta-glow {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+
+    top: -120px;
+    right: -120px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(65,193,186,.15),
+            transparent 70%
+        );
+}
+
+.sub-cta-inner {
+    position: relative;
+    z-index: 2;
+}
+
+.sub-cta-icon {
+    width: 80px;
+    height: 80px;
+
+    margin: auto auto 1.5rem;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 2rem;
+
+    background:
+        rgba(65,193,186,.1);
+
+    color: var(--teal);
+}
+
+.sub-cta-title {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+.sub-cta-body {
+    max-width: 700px;
+    margin: auto;
+
+    color: var(--text-dim);
+    line-height: 1.8;
+}
+
+.sub-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+
+    margin-top: 1.5rem;
+    padding: .9rem 2rem;
+
+    border-radius: 999px;
+
+    text-decoration: none;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #41c1ba,
+            #189ad3
+        );
+
+    transition: .3s;
+}
+
+.sub-cta-btn:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 10px 30px rgba(65,193,186,.25);
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:768px){
+
+    .sub-support-card{
+        flex-direction:column;
+    }
+
+    .sub-divider{
+        gap:10px;
+    }
+
+    .sub-divider-label{
+        font-size:10px;
+    }
+
+    .sub-section{
+        padding:4rem 1rem;
+    }
+}

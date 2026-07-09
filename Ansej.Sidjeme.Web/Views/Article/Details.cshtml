@@ -22,7 +22,7 @@
         <nav class="breadcrumbs">
             <ol>
                 <li><a asp-controller="home" asp-action="Index">@messageslocalizer["Principal"]</a></li>
-                <li><a asp-controller="Article" asp-action="Paged">@localizer["News&MAJ"]</a></li>
+                <li><a asp-controller="Article" asp-action="Paged">@messageslocalizer["News&MAJ"]</a></li>
                 <li class="current"> @ViewData["Title"]</li>
             </ol>
         </nav>
@@ -35,7 +35,7 @@
         <article class="article">
             <div class="article-header">
                 <div class="meta-categories" data-aos="fade-up">
-                    <a asp-controller="Article" asp-action="Paged" class="category">@localizer["ToutLesArticles"] </a>
+                    <a asp-controller="Article" asp-action="Paged" class="category">@messageslocalizer["ToutLesArticles"] </a>
 
                 </div>
                 @if (isArabic)
@@ -54,8 +54,8 @@
 
                         <img src="~/NesdaTMP/assets/img/NesdaImg/logoperson.jpg" alt="logonesda" class="author-img">
                         <div class="author-info">
-                            @*<h4>@localizer["callCenter"]</h4>*@
-                            <h4>@localizer["CommunicationCell"]</h4>
+                            @*<h4>@messageslocalizer["callCenter"]</h4>*@
+                            <h4>@messageslocalizer["CommunicationCell"]</h4>
                             <span>@messageslocalizer["NesdaNomination"]</span>
                         </div>
                     </div>
@@ -145,7 +145,7 @@
                     var shareTitle = System.Net.WebUtility.UrlEncode(Model.Title);
                 }
                 <div class="share-article">
-                    <h4> @localizer["Share"]</h4>
+                    <h4> @messageslocalizer["Share"]</h4>
                     <div class="share-buttons">
                         <a href="https://twitter.com/intent/tweet?url=@shareUrl&text=@shareTitle"
                            class="share-button twitter" target="_blank">

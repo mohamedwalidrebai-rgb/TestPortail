@@ -1,0 +1,167 @@
+/* ═══════════════════════════════════════════════
+   NESDA — section.css
+   Depends on: init.css (tokens)
+   ═══════════════════════════════════════════════ */
+
+#section-card {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    padding: 0 60px;
+    background-image: url(../img/section-cover.jpg);
+}
+
+/* ── Card ── */
+.card {
+    width: 80vw;
+    min-width: 80vw;
+    flex-shrink: 0;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    padding: 4%;
+    border-radius: 10px;
+    gap: 30px;
+    /* glass surface — same values as .glass utility, kept explicit for specificity */
+    background: var(--glass-bg);
+    backdrop-filter: var(--blur);
+    -webkit-backdrop-filter: var(--blur);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    transition: var(--transition);
+    color: #fff;
+}
+
+.card-text { width: 60%; }
+
+/* ── Neon title ── */
+.card-title {
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #ffffff;
+    text-shadow:
+        0 0 5px rgba(255, 255, 255, 0.9),
+        0 0 10px var(--teal),
+        0 0 20px var(--teal),
+        0 0 40px #00d9ff,
+        0 0 80px #008cff;
+    animation: neonPulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes neonPulse {
+    0% {
+        text-shadow:
+            0 0 5px rgba(255, 255, 255, 0.8),
+            0 0 10px var(--teal),
+            0 0 20px var(--teal),
+            0 0 40px #00d9ff,
+            0 0 70px #008cff;
+    }
+    100% {
+        text-shadow:
+            0 0 8px rgba(255, 255, 255, 1),
+            0 0 15px #6ee7d2,
+            0 0 30px #00d9ff,
+            0 0 60px #00d9ff,
+            0 0 120px #008cff;
+    }
+}
+
+@keyframes neonPulseBox {
+    0% {
+        box-shadow:
+            0 0 5px rgba(255, 255, 255, 0.2),
+            0 0 10px var(--teal),
+            0 0 20px var(--teal),
+            0 0 40px #00d9ff,
+            0 0 70px #008cff;
+    }
+    100% {
+        box-shadow:
+            0 0 8px rgba(255, 255, 255, 0.3),
+            0 0 15px #6ee7d2,
+            0 0 30px #00d9ff,
+            0 0 60px #00d9ff,
+            0 0 120px #008cff;
+    }
+}
+
+/* ── Image panel with laser scan ── */
+@property --scan-pos {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 0%;
+}
+
+.card-img {
+    width: 40%;
+    position: relative;
+    padding: 2px;
+    overflow: hidden;
+    border-radius: 3px;
+    border: 1px solid rgba(0, 255, 180, 0.25);
+}
+
+.card-img::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 3px;
+    background: linear-gradient(
+        180deg,
+        transparent                             0%,
+        transparent                             calc(var(--scan-pos) - 18px),
+        rgba(0, 255, 180, 0.06)                calc(var(--scan-pos) - 18px),
+        rgba(0, 255, 180, 0.55)                calc(var(--scan-pos) - 2px),
+        rgba(120, 255, 220, 1)                 var(--scan-pos),
+        rgba(0, 255, 180, 0.55)                calc(var(--scan-pos) + 2px),
+        rgba(0, 255, 180, 0.06)                calc(var(--scan-pos) + 18px),
+        transparent                             calc(var(--scan-pos) + 18px),
+        transparent                             100%
+    );
+    animation: laserScan 3s infinite;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.card-img img {
+    width: 100%;
+    display: block;
+    border-radius: 2px;
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes laserScan {
+    0%   { --scan-pos: 0%;   animation-timing-function: cubic-bezier(0.4, 0, 1, 1); }
+    50%  { --scan-pos: 100%; animation-timing-function: cubic-bezier(0, 0, 0.6, 1); }
+    100% { --scan-pos: 0%; }
+}
+
+/* ── Responsive ── */
+@media (max-width: 1095px) {
+    .card {
+        width: 90%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 30px;
+    }
+    .card-text,
+    .card-img {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 0 0 100%;
+    }
+    .card-img img {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: cover;
+    }
+}

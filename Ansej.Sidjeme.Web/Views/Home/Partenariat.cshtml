@@ -1,380 +1,197 @@
 ﻿@using System.Globalization
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer messagesLocalizer
+
 @{
-    ViewData["Title"] = messageslocalizer["Partenariats"];
+    ViewData["Title"] = messagesLocalizer["Partenariats"].Value;
 }
 
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-<style>
+@section head {
+    <link href="~/NesdaTMP/assets/css/partenariats.css" rel="stylesheet" asp-append-version="true" />
+    <link href="~/NesdaTMP/assets/css/hero-section2.css" rel="stylesheet" asp-append-version="true" />
+    <link href="~/NesdaTMP/assets/css/init.css" asp-append-version="true" rel="stylesheet">
+    <link href="~/NesdaTMP/assets/css/variables.css" asp-append-version="true" rel="stylesheet">
+}
 
-    .partnerships {
-        padding-top: 60px;
-        padding-bottom: 60px;
+<!-- ── Page Title ── -->
+@await Html.PartialAsync(
+    "Components/PartialHero/_PageTitle",
+    new Ansej.Sidjeme.Web.Models.PageTitleViewModel
+    {
+        Title = ViewData["Title"]?.ToString() ?? "",
+        BackgroundImage = "/NesdaTMP/assets/img/NesdaImg/accpg.jpg"
     }
+)
 
-        .partnerships .display-6 {
-            line-height: 1.2;
-        }
+<!-- ── Hero partial ── -->
+@await Html.PartialAsync(
+    "Components/PartialHero/_PageAbout2",
+    new Ansej.Sidjeme.Web.Models.PageTitleViewModel2
+    {
+        ImageSrc    = "~/NesdaTMP/assets/img/NesdaImg/aide.png",
+        BadgeText   = messagesLocalizer["HeroBadge_Partenariats"].Value,
+        EyebrowText = messagesLocalizer["HeroEyebrow_Partenariats"].Value,
+        Subtitle    = "NESDA",
+        Title       = messagesLocalizer["HeroTitle_Partenariats"].Value,
+        LeadText    = messagesLocalizer["PartenariatDesc"].Value,
 
-            .partnerships .display-6 span {
-                position: relative;
-                color: var(--accent-color);
-            }
-
-                .partnerships .display-6 span:after {
-                    content: "";
-                    position: absolute;
-                    width: 100%;
-                    height: 10px;
-                    background-color: color-mix(in srgb, var(--accent-color), transparent 85%);
-                    left: 0;
-                    bottom: 5px;
-                    z-index: -1;
-                }
-
-        .partnerships .lead {
-            color: color-mix(in srgb, var(--default-color), transparent 20%);
-            font-size: 1.125rem;
-            text-align: justify;
-        }
-
-        .partnerships .partnership-item {
-            background-color: var(--surface-color);
-            border-radius: 15px;
-            margin-bottom: 1.5rem;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-            z-index: 1;
-            border-bottom: 3px solid var(--accent-color);
-        }
-
-            .partnerships .partnership-item:before {
-                content: "";
-                position: absolute;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 0;
-                background-color: color-mix(in srgb, var(--accent-color), transparent 95%);
-                transition: height 0.5s ease;
-                z-index: -1;
-            }
-
-            .partnerships .partnership-item:hover {
-                transform: translateY(-5px);
-            }
-
-                .partnerships .partnership-item:hover:before {
-                    height: 100%;
-                }
-
-        .partnerships .partnership-header {
-            padding: 1.5rem 2rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-            .partnerships .partnership-header h3 {
-                margin: 0;
-                font-size: 1.5rem;
-                font-weight: 700;
-                color: var(--heading-color);
-                flex: 1;
-            }
-
-            .partnerships .partnership-header .partnership-icon {
-                width: 50px;
-                height: 50px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                background-color: color-mix(in srgb, var(--accent-color), transparent 90%);
-                border-radius: 50%;
-                margin-left: 1rem;
-                transition: all 0.3s ease;
-                flex-shrink: 0;
-            }
-
-                .partnerships .partnership-header .partnership-icon i {
-                    font-size: 1.25rem;
-                    color: var(--accent-color);
-                    transition: all 0.3s ease;
-                }
-
-        .partnerships .partnership-item:hover .partnership-header .partnership-icon {
-            background-color: var(--accent-color);
-        }
-
-            .partnerships .partnership-item:hover .partnership-header .partnership-icon i {
-                color: var(--contrast-color);
-            }
-
-        .partnerships .partnership-content {
-            padding: 0 2rem 2rem 2rem;
-        }
-
-            .partnerships .partnership-content p {
-                color: color-mix(in srgb, var(--default-color), transparent 20%);
-                text-align: justify;
-                line-height: 1.6;
-                margin-bottom: 1rem;
-            }
-
-            .partnerships .partnership-content ul {
-                list-style: none;
-                padding: 0;
-                margin: 0;
-            }
-
-            .partnerships .partnership-content li {
-                position: relative;
-                padding: 0.5rem 1.5rem 0.5rem 2rem;
-                color: color-mix(in srgb, var(--default-color), transparent 20%);
-                line-height: 1.6;
-            }
-
-                .partnerships .partnership-content li:before {
-                    content: "\f00c";
-                    font-family: "Font Awesome 6 Free";
-                    font-weight: 900;
-                    /*position: absolute;*/
-                    margin-inline:8px;
-                    right: 0;
-                    color: var(--accent-color);
-                    font-size: 0.9rem;
-                }
-
-        .partnerships .stats-row {
-            margin-top: 3rem;
-            margin-bottom: 3rem;
-        }
-
-        .partnerships .stat-box {
-            display: flex;
-            flex-direction: column;
-            background-color: var(--surface-color);
-            padding: 1rem 1.5rem;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            min-width: 110px;
-            border-bottom: 3px solid var(--accent-color);
-            transition: transform 0.3s ease;
-            text-align: center;
-        }
-
-            .partnerships .stat-box:hover {
-                transform: translateY(-5px);
-            }
-
-            .partnerships .stat-box .stat-number {
-                font-size: 2rem;
-                font-weight: 700;
-                line-height: 1;
-                color: var(--heading-color);
-            }
-
-            .partnerships .stat-box .stat-label {
-                font-size: 0.875rem;
-                color: color-mix(in srgb, var(--default-color), transparent 30%);
-                text-transform: uppercase;
-                letter-spacing: 1px;
-                margin-top: 5px;
-            }
-
-    @@media (max-width: 768px) {
-        .partnerships .partnership-header {
-            padding: 1rem 1.5rem;
-        }
-
-        .partnerships .partnership-content {
-            padding: 0 1.5rem 1.5rem 1.5rem;
-        }
-
-        .partnerships .partnership-header h3 {
-            font-size: 1.25rem;
+        Pills = new List<Ansej.Sidjeme.Web.Models.PillItem> 
+        {
+            new() { Icon = "bi bi-bank",        Label = messagesLocalizer["HeroPill_BankInstitutions"].Value },
+            new() { Icon = "bi bi-building",    Label = messagesLocalizer["HeroPill_PublicBodies"].Value },
+            new() { Icon = "bi bi-mortarboard", Label = messagesLocalizer["HeroPill_HigherEducation"].Value }
         }
     }
-</style>
+)
 
 
-<div class="page-title dark-background" style="background-image: url(/NesdaTMP/assets/img/NesdaImg/accpg.jpg); ">
-    <div class="container position-relative">
-        <h1>@ViewData["Title"]</h1>
+<!-- ══════════════════════════════════════════════════════
+     PARTNERSHIPS SECTION
+══════════════════════════════════════════════════════ -->
+<section class="prt-section">
 
+    <!-- BG decorations -->
+    <div class="prt-bg-grid"   aria-hidden="true"></div>
+    <div class="prt-glow-a"    aria-hidden="true"></div>
+    <div class="prt-glow-b"    aria-hidden="true"></div>
+    <div class="prt-bg-lines"  aria-hidden="true"></div>
 
-        <nav class="breadcrumbs">
-            <ol>
-                <li><a asp-controller="home" asp-action="Index">@messageslocalizer["Principal"]</a></li>
-                <li class="current"> @ViewData["Title"]</li>
-            </ol>
-        </nav>
-    </div>
-</div><!-- End Page Title -->
-<section id="campus-facilities" class="campus-facilities section">
+    <div class="prt-container">
 
-    <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <!-- ── Divider ── -->
+        <div class="prt-divider">
+            <div class="prt-divider-line l"></div>
+            <span class="prt-divider-label">@messagesLocalizer["GovernanceBodies"]</span>
+            <div class="prt-divider-line r"></div>
+        </div>
 
-        <!-- Introduction -->
-        <div class="intro-row">
-            <div class="row align-items-center">
-                <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
-                    <div class="intro-content">
-                        <h2 class="fw-bold">
-                            @localizer["Partenariat1"] <span>@localizer["Partenariat2"]</span>
+        <!-- ── Partnership cards ── -->
+        <div class="prt-grid">
 
-
-                        </h2>
-                        <p class="lead">
-                            @messageslocalizer["PartenariatDesc"]
-                        </p>
-
-                    </div>
+            <!-- 1 — Higher Education -->
+            <div class="prt-card">
+                <div class="prt-card-top"></div>
+                <div class="prt-card-icon">
+                    <i class="bi bi-mortarboard-fill"></i>
                 </div>
-                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
-                    <div class="intro-image-container">
-                        <div class="intro-image main-image">
-                            <img src="~/NesdaTMP/assets/img/NesdaImg/aide.png" alt="call center" class="img-fluid rounded">
-                        </div>
-
-
-                    </div>
-                </div>
+                <div class="prt-card-label">@messagesLocalizer["HeroPill_HigherEducation"]</div>
+                <h2 class="prt-card-title">@messagesLocalizer["Partenaire1"]</h2>
+                <p class="prt-card-body">@messagesLocalizer["Partenaire1P1"]</p>
+                <p class="prt-card-body">@messagesLocalizer["Partenaire1P2"]</p>
+                <div class="prt-card-wm">01</div>
             </div>
+
+            <!-- 2 — Professional Training -->
+            <div class="prt-card">
+                <div class="prt-card-top"></div>
+                <div class="prt-card-icon">
+                    <i class="bi bi-tools"></i>
+                </div>
+                <div class="prt-card-label">@messagesLocalizer["HeroPill_ProfTraining"]</div>
+                <h2 class="prt-card-title">@messagesLocalizer["Partenaire2"]</h2>
+                <p class="prt-card-body">@messagesLocalizer["Partenaire2P1"]</p>
+                <p class="prt-card-body">@messagesLocalizer["Partenaire2P2"]</p>
+                <div class="prt-card-wm">02</div>
+            </div>
+
+            <!-- 3 — Banking Institutions -->
+            <div class="prt-card">
+                <div class="prt-card-top"></div>
+                <div class="prt-card-icon">
+                    <i class="bi bi-bank2"></i>
+                </div>
+                <div class="prt-card-label">@messagesLocalizer["HeroPill_BankInstitutions"]</div>
+                <h2 class="prt-card-title">@messagesLocalizer["Partenaire3"]</h2>
+                <p class="prt-card-body">@messagesLocalizer["Partenaire3P1"]</p>
+                <p class="prt-card-body">@messagesLocalizer["Partenaire3P2"]</p>
+                <div class="prt-card-wm">03</div>
+            </div>
+
+            <!-- 4 — Economic Institutions -->
+            <div class="prt-card prt-card--wide">
+                <div class="prt-card-top"></div>
+                <div class="prt-card-icon">
+                    <i class="bi bi-gear-wide-connected"></i>
+                </div>
+                <div class="prt-card-label">@messagesLocalizer["HeroPill_EconomicInstitutions"]</div>
+                <h2 class="prt-card-title">@messagesLocalizer["Partenaire4"]</h2>
+                <p class="prt-card-body">@messagesLocalizer["Partenaire4P1"]</p>
+                <p class="prt-card-body">@messagesLocalizer["Partenaire4P2"]</p>
+                <p class="prt-card-body">@messagesLocalizer["Partenaire4P3"]</p>
+                <ul class="prt-task-list">
+                    <li class="prt-task-item">
+                        <div class="prt-task-dot"></div>
+                        <span class="prt-task-text">@messagesLocalizer["Partenaire4P3,1"]</span>
+                    </li>
+                    <li class="prt-task-item">
+                        <div class="prt-task-dot"></div>
+                        <span class="prt-task-text">@messagesLocalizer["Partenaire4P3,2"]</span>
+                    </li>
+                    <li class="prt-task-item">
+                        <div class="prt-task-dot"></div>
+                        <span class="prt-task-text">@messagesLocalizer["Partenaire4P3,3"]</span>
+                    </li>
+                    <li class="prt-task-item">
+                        <div class="prt-task-dot"></div>
+                        <span class="prt-task-text">@messagesLocalizer["Partenaire4P3,4"]</span>
+                    </li>
+                    <li class="prt-task-item">
+                        <div class="prt-task-dot"></div>
+                        <span class="prt-task-text">@messagesLocalizer["Partenaire4P3,5"]</span>
+                    </li>
+                </ul>
+                <div class="prt-card-wm">04</div>
+            </div>
+
+            <!-- 5 — Public Institutions -->
+            <div class="prt-card prt-card--wide">
+                <div class="prt-card-top"></div>
+                <div class="prt-card-icon">
+                    <i class="bi bi-building-fill"></i>
+                </div>
+                <div class="prt-card-label">@messagesLocalizer["HeroPill_PublicBodies"]</div>
+                <h2 class="prt-card-title">@messagesLocalizer["Partenaire5"]</h2>
+                <p class="prt-card-body">@messagesLocalizer["Partenaire5P1"]</p>
+                <p class="prt-card-body">@messagesLocalizer["Partenaire5P2"]</p>
+                <ul class="prt-task-list">
+                    <li class="prt-task-item">
+                        <div class="prt-task-dot"></div>
+                        <span class="prt-task-text">@messagesLocalizer["Partenaire5P2,1"]</span>
+                    </li>
+                    <li class="prt-task-item">
+                        <div class="prt-task-dot"></div>
+                        <span class="prt-task-text">@messagesLocalizer["Partenaire5P2,2"]</span>
+                    </li>
+                    <li class="prt-task-item">
+                        <div class="prt-task-dot"></div>
+                        <span class="prt-task-text">@messagesLocalizer["Partenaire5P2,3"]</span>
+                    </li>
+                </ul>
+                <div class="prt-card-wm">05</div>
+            </div>
+
+        </div><!-- /prt-grid -->
+
+
+        <!-- ── Divider ── -->
+        <div class="prt-divider">
+            <div class="prt-divider-line l"></div>
+            <span class="prt-divider-label">@messagesLocalizer["PartenariatQuestion"]</span>
+            <div class="prt-divider-line r"></div>
         </div>
 
 
+        <!-- ── CTA card ── -->
+        <div class="prt-cta">
+            <div class="prt-cta-icon">
+                <i class="bi bi-handshake-fill"></i>
+            </div>
+            <h3 class="prt-cta-title">@messagesLocalizer["PartenariatQuestion"]</h3>
+            <p class="prt-cta-body">@messagesLocalizer["PartenariatInfo"]</p>
+            <a asp-controller="Contactus" asp-action="Index" class="prt-cta-btn">
+                <i class="bi bi-send-fill"></i>
+                @messagesLocalizer["PartenariatContact"]
+            </a>
+        </div>
 
-    </div>
-
+    </div><!-- /prt-container -->
 </section>
-
-<section class="partnerships">
-    <div class="container">
-
-        <!-- Partnership Items -->
-        <div class="row justify-content-center">
-            <div class="col-lg-12">
-
-                <!-- Higher Education and Scientific Research -->
-                <div class="partnership-item">
-                    <div class="partnership-header">
-                        <h3>@localizer["Partenaire1"]</h3>
-                        <div class="partnership-icon">
-                            <i class="fas fa-university"></i>
-                        </div>
-                    </div>
-                    <div class="partnership-content">
-                        <p>@messageslocalizer["Partenaire1P1"]</p>
-                        <p>@messageslocalizer["Partenaire1P2"]</p>
-                    </div>
-                </div>
-
-                <!-- Professional Education and Training -->
-                <div class="partnership-item">
-                    <div class="partnership-header">
-                        <h3>@localizer["Partenaire2"]</h3>
-                        <div class="partnership-icon">
-                            <i class="fas fa-tools"></i>
-                        </div>
-                    </div>
-                    <div class="partnership-content">
-                        <p>@messageslocalizer["Partenaire2P1"]</p>
-                        <p>@messageslocalizer["Partenaire2P2"]</p>
-                    </div>
-                </div>
-
-                <!-- Banking Institutions -->
-                <div class="partnership-item">
-                    <div class="partnership-header">
-                        <h3>@localizer["Partenaire3"]</h3>
-                        <div class="partnership-icon">
-                            <i class="fas fa-university"></i>
-                        </div>
-                    </div>
-                    <div class="partnership-content">
-                        <p>@messageslocalizer["Partenaire3P1"]</p>
-                        <p>@messageslocalizer["Partenaire3P2"]</p>
-                    </div>
-                </div>
-
-                <!-- Economic Institutions -->
-                <div class="partnership-item">
-                    <div class="partnership-header">
-                        <h3>@localizer["Partenaire4"]</h3>
-                        <div class="partnership-icon">
-                            <i class="fas fa-industry"></i>
-                        </div>
-                    </div>
-                    <div class="partnership-content">
-                        <p>@messageslocalizer["Partenaire4P1"]</p>
-                        <p>@messageslocalizer["Partenaire4P2"]</p>
-                        <p>@messageslocalizer["Partenaire4P3"]</p>
-                        <ul>
-                            <li>@messageslocalizer["Partenaire4P3,1"]</li>
-                            <li>@messageslocalizer["Partenaire4P3,2"]</li>
-                            <li>@messageslocalizer["Partenaire4P3,3"]</li>
-                            <li>@messageslocalizer["Partenaire4P3,4"]</li>
-                            <li>@messageslocalizer["Partenaire4P3,5"]</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Public Institutions and Bodies -->
-                <div class="partnership-item">
-                    <div class="partnership-header">
-                        <h3>@localizer["Partenaire5"]</h3>
-                        <div class="partnership-icon">
-                            <i class="fas fa-building"></i>
-                        </div>
-                    </div>
-                    <div class="partnership-content">
-                        <p>@messageslocalizer["Partenaire5P1"]</p>
-                        <p>@messageslocalizer["Partenaire5P2"]</p>
-                        <ul>
-                            <li>@messageslocalizer["Partenaire5P2,1"]</li>
-                            <li>@messageslocalizer["Partenaire5P2,2"]</li>
-                            <li>@messageslocalizer["Partenaire5P2,3"]</li>
-                        </ul>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-
-        <!-- Contact CTA -->
-        <div class="row justify-content-center mt-5">
-            <div class="col-lg-8 text-center">
-                <div class="value-card" style="background-color: var(--surface-color); border-radius: 15px; padding: 2rem; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);">
-                    <div class="card-icon" style="width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; background-color: color-mix(in srgb, var(--accent-color), transparent 90%); border-radius: 50%; margin: 0 auto 1.5rem;">
-                        <i class="fas fa-handshake" style="font-size: 1.75rem; color: var(--accent-color);"></i>
-                    </div>
-                    <h3 style="margin-bottom: 1rem; font-size: 1.5rem; font-weight: 700; color: var(--heading-color);">@messageslocalizer["PartenariatQuestion"]</h3>
-                    <p style="margin-bottom: 1.5rem; color: color-mix(in srgb, var(--default-color), transparent 20%);">@messageslocalizer["PartenariatInfo"]</p>
-                    <a asp-controller="Contactus" asp-action="Index" id="Contact" class="btn btn-lg" style="background-color: var(--accent-color); color: var(--contrast-color); padding: 0.75rem 2rem; border-radius: 25px; text-decoration: none; font-weight: 600; transition: all 0.3s ease;">
-                        @messageslocalizer["PartenariatContact"]
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
-<script>
-    // Add hover effects for buttons
-    document.addEventListener('DOMContentLoaded', function () {
-        const ctaButton = document.getElementById('Contact');
-        if (ctaButton) {
-            ctaButton.addEventListener('mouseenter', function () {
-                this.style.transform = 'translateY(-2px)';
-                this.style.boxShadow = '0 8px 25px rgba(65, 193, 186, 0.3)';
-            });
-
-            ctaButton.addEventListener('mouseleave', function () {
-                this.style.transform = 'translateY(0)';
-                this.style.boxShadow = 'none';
-            });
-        }
-    });</script>

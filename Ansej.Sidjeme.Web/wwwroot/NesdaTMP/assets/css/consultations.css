@@ -1,0 +1,224 @@
+/* ===================================================
+   CONSULTATIONS PAGE
+=================================================== */
+
+.consultations-page {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    padding: 120px 0;
+    background: #050816;
+}
+
+/* GRID */
+
+.consultations-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: .25;
+}
+
+/* GLOWS */
+
+.consultations-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(140px);
+}
+
+.glow-1 {
+    width: 450px;
+    height: 450px;
+    background: rgba(0,174,255,.20);
+    top: -120px;
+    left: -120px;
+}
+
+.glow-2 {
+    width: 500px;
+    height: 500px;
+    background: rgba(0,255,208,.12);
+    right: -180px;
+    bottom: -180px;
+}
+
+.consultations-container {
+    width: min(1400px,92%);
+    margin: auto;
+    position: relative;
+    z-index: 10;
+}
+
+/* ===================================================
+   HEADER
+=================================================== */
+
+.consultations-header {
+    text-align: center;
+    margin-bottom: 70px;
+}
+
+.consultations-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #00d4ff;
+    letter-spacing: 2px;
+    font-size: .85rem;
+    margin-bottom: 25px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #00d4ff;
+    box-shadow: 0 0 15px #00d4ff;
+}
+
+.consultations-title {
+    color: #fff;
+    font-size: clamp(2.8rem,6vw,5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.consultations-title em {
+    color: #00d4ff;
+    font-style: normal;
+}
+
+.consultations-subtitle {
+    color: rgba(255,255,255,.75);
+    max-width: 850px;
+    margin: auto;
+    line-height: 1.8;
+    font-size: 1.1rem;
+}
+
+/* ===================================================
+   TABLE CARD
+=================================================== */
+
+.consultations-card {
+    background: rgba(255,255,255,.05);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 28px;
+    overflow: hidden;
+
+    box-shadow:
+        0 0 30px rgba(0,174,255,.10),
+        0 20px 50px rgba(0,0,0,.45);
+}
+
+/* ===================================================
+   TABLE
+=================================================== */
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.consultations-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.consultations-table thead {
+    background: rgba(0,212,255,.12);
+}
+
+.consultations-table th {
+    padding: 22px;
+    color: #00d4ff;
+    text-transform: uppercase;
+    font-size: .85rem;
+    letter-spacing: 1px;
+    text-align: left;
+}
+
+.consultations-table td {
+    padding: 22px;
+    color: rgba(255,255,255,.85);
+    border-top: 1px solid rgba(255,255,255,.08);
+    vertical-align: middle;
+}
+
+.consultations-table tbody tr {
+    transition: .35s;
+}
+
+.consultations-table tbody tr:hover {
+    background: rgba(255,255,255,.04);
+}
+
+.date-cell {
+    white-space: nowrap;
+    color: #00d4ff;
+    font-weight: 600;
+}
+
+.title-cell {
+    line-height: 1.6;
+}
+
+/* ===================================================
+   BUTTON
+=================================================== */
+
+.document-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 24px;
+
+    background: linear-gradient(
+        135deg,
+        #00d4ff,
+        #0088ff
+    );
+
+    color: #fff;
+    text-decoration: none;
+    border-radius: 14px;
+    font-weight: 600;
+
+    transition: .35s;
+}
+
+.document-btn:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 0 25px rgba(0,212,255,.5),
+        0 0 45px rgba(0,136,255,.35);
+}
+
+/* ===================================================
+   MOBILE
+=================================================== */
+
+@media(max-width:991px){
+
+    .consultations-page{
+        padding:90px 0;
+    }
+
+    .consultations-table th,
+    .consultations-table td{
+        min-width:180px;
+        padding:16px;
+    }
+
+    .title-cell{
+        min-width:500px;
+    }
+
+}

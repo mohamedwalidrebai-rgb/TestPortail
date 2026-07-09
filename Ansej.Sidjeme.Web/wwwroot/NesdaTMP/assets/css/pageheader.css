@@ -1,0 +1,260 @@
+/* ═══════════════════════════════════════════════
+       NESDA — pageheader.css (Centered & Vertically Balanced)
+       All colour tokens scoped to .ph-wrap
+       ═══════════════════════════════════════════════ */
+.ph-wrap {
+    --ph-teal: #41c1ba;
+    --ph-teal-30: rgba(65, 193, 186, 0.30);
+    --ph-teal-15: rgba(65, 193, 186, 0.15);
+    --ph-teal-05: rgba(65, 193, 186, 0.05);
+    --ph-bg: #060f1e;
+    --ph-text-hi: #e0fffe;
+    /* ADJUST THIS VALUE to match your actual navbar height if needed */
+    --ph-nav-height: 70px;
+    position: relative;
+    width: 100%;
+    min-height: 400px;
+    background: var(--ph-bg);
+    overflow: hidden;
+    display: flex;
+    align-items: center; /* Centers content vertically */
+    justify-content: center; /* Centers content horizontally */
+    /* Dynamic padding offset to balance the hidden space behind a fixed navbar */
+    padding: calc(var(--ph-nav-height) + 4rem) 2rem 4rem;
+    box-sizing: border-box;
+    font-family: 'Montserrat', 'Segoe UI', sans-serif;
+}
+
+/* ── Background image with centered radial vignette ── */
+.ph-bg-img {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.15) saturate(0.5);
+    z-index: 0;
+}
+
+    .ph-bg-img::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle, transparent 20%, var(--ph-bg) 85%);
+    }
+
+/* ── Ambient Center Glow (Shifted down slightly with the offset) ── */
+.ph-glow-center {
+    position: absolute;
+    left: 50%;
+    top: calc(50% + (var(--ph-nav-height) / 2));
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(65, 193, 186, 0.12) 0%, transparent 70%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* ── Central Tech Beam Axis ── */
+.ph-axis-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, var(--ph-teal-30), transparent);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* ── Frameline Accents (Offset to clear Navbar) ── */
+.ph-frame-h {
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--ph-teal-15), transparent);
+    z-index: 2;
+}
+
+    .ph-frame-h.top {
+        top: calc(var(--ph-nav-height) + 20px);
+    }
+
+    .ph-frame-h.bot {
+        bottom: 30px;
+    }
+
+    .ph-frame-h::before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: -3px;
+        transform: translateX(-50%);
+        width: 30px;
+        height: 7px;
+        border-left: 1px solid var(--ph-teal-30);
+        border-right: 1px solid var(--ph-teal-30);
+    }
+
+/* ── Centered Main Content ── */
+.ph-content {
+    position: relative;
+    z-index: 5;
+    max-width: 800px;
+    width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ── System Status Header ── */
+.ph-sys-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.ph-sys-line-half {
+    width: 40px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--ph-teal-30));
+}
+
+    .ph-sys-line-half.right {
+        background: linear-gradient(90deg, var(--ph-teal-30), transparent);
+    }
+
+.ph-sys-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ph-teal);
+    box-shadow: 0 0 10px var(--ph-teal), 0 0 20px rgba(65, 193, 186, 0.4);
+    animation: ph-pulse-center 2s ease-in-out infinite;
+}
+
+@keyframes ph-pulse-center {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.4;
+        transform: scale(0.8);
+    }
+}
+
+.ph-sys-label {
+    font-size: 10px;
+    letter-spacing: 6px;
+    color: rgba(170, 225, 222, 0.75);
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+/* ── Centered Typography ── */
+.ph-title {
+    font-size: clamp(28px, 5.5vw, 54px);
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 2px;
+    line-height: 1.15;
+    text-transform: uppercase;
+    margin: 0 0 24px 0;
+    position: relative;
+    padding: 0 20px;
+}
+
+    .ph-title::before,
+    .ph-title::after {
+        content: '';
+        position: absolute;
+        top: 15%;
+        bottom: 15%;
+        width: 4px;
+        border-top: 1px solid var(--ph-teal-30);
+        border-bottom: 1px solid var(--ph-teal-30);
+    }
+
+    .ph-title::before {
+        left: -10px;
+        border-left: 1px solid var(--ph-teal-30);
+    }
+
+    .ph-title::after {
+        right: -10px;
+        border-right: 1px solid var(--ph-teal-30);
+    }
+
+/* ── Clean Technical Breadcrumb ── */
+.ph-breadcrumb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: rgba(6, 15, 30, 0.6);
+    padding: 6px 18px;
+    border-radius: 30px;
+    border: 1px solid rgba(65, 193, 186, 0.12);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+    .ph-breadcrumb a {
+        font-size: 11px;
+        letter-spacing: 2px;
+        color: rgba(65, 193, 186, 0.6);
+        text-decoration: none;
+        text-transform: uppercase;
+        font-weight: 500;
+        transition: color 0.2s ease, text-shadow 0.2s ease;
+    }
+
+        .ph-breadcrumb a:hover {
+            color: var(--ph-teal);
+            text-shadow: 0 0 8px rgba(65, 193, 186, 0.5);
+        }
+
+.ph-breadcrumb-sep {
+    font-size: 9px;
+    color: rgba(65, 193, 186, 0.3);
+    font-weight: 400;
+}
+
+.ph-breadcrumb-current {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--ph-text-hi);
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+/* ── Responsive adjustments ── */
+@media (max-width: 768px) {
+    .ph-wrap {
+        --ph-nav-height: 65px;
+        min-height: 320px;
+        padding: calc(var(--ph-nav-height) + 2.5rem) 1.5rem 2.5rem;
+    }
+
+    .ph-frame-h {
+        left: 4%;
+        right: 4%;
+    }
+
+    .ph-title::before, .ph-title::after {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .ph-wrap {
+        --ph-nav-height: 60px;
+    }
+}

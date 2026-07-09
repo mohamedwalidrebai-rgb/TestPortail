@@ -1,0 +1,868 @@
+/* ═══════════════════════════════════════════════
+   NESDA Flipbook — flipbook.css
+   Depends on: init.css (tokens)
+   ═══════════════════════════════════════════════ */
+
+html, body {
+    height: 100%;
+    font-family: 'DM Sans', sans-serif;
+    background: linear-gradient(145deg, var(--bg) 0%, var(--bg2) 50%, var(--bg3) 100%);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+/* Noise texture overlay */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.35;
+}
+
+/* ── Shell ── */
+.shell {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem 3rem;
+}
+
+/* ═══════════════════════════════════════════════
+   HEADER
+═══════════════════════════════════════════════ */
+.fb-header       { text-align: center; margin-bottom: 2rem; }
+.fb-eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--teal);
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+    opacity: 0.85;
+}
+.fb-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 5vw, 38px);
+    font-weight: 700;
+    color: #e0fffe;
+    line-height: 1.15;
+    margin-bottom: 0.3rem;
+}
+.fb-title em  { font-style: italic; color: var(--teal); }
+.fb-sub       { font-size: 12px; color: var(--text-muted); }
+
+/* ═══════════════════════════════════════════════
+   BOOK STAGE
+═══════════════════════════════════════════════ */
+.book-stage {
+    width: 100%;
+    max-width: 860px;
+    perspective: 2400px;
+    display: flex;
+    justify-content: center;
+}
+
+.book {
+    position: relative;
+    width: min(760px, 96vw);
+    height: min(520px, 67vw);
+    transform-style: preserve-3d;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* Spine shimmer */
+.book::before {
+    content: '';
+    position: absolute;
+    left: 50%; top: 4%;
+    width: 2px; height: 92%;
+    background: linear-gradient(
+        180deg,
+        transparent,
+        rgba(65, 193, 186, 0.55) 25%,
+        rgba(65, 193, 186, 0.55) 75%,
+        transparent
+    );
+    transform: translateX(-50%);
+    z-index: 20;
+    pointer-events: none;
+}
+
+/* Base shadow */
+.book::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; left: 5%;
+    width: 90%; height: 20px;
+    background: radial-gradient(ellipse, rgba(0, 0, 0, 0.55) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════════
+   PAGES
+═══════════════════════════════════════════════ */
+
+/* Left static page */
+.page-left {
+    position: absolute;
+    left: 0; top: 0;
+    width: 50%; height: 100%;
+    border-radius: 14px 0 0 14px;
+    border: 1px solid var(--teal-border);
+    border-right: none;
+    overflow: hidden;
+    background: var(--bg-page);
+}
+.page-left img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Right-edge fold shadow */
+.page-left::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 25%; height: 100%;
+    background: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.3));
+    pointer-events: none;
+}
+
+/* Flipping page wrapper */
+.page-flip {
+    position: absolute;
+    right: 0; top: 0;
+    width: 50%; height: 100%;
+    transform-style: preserve-3d;
+    transform-origin: left center;
+    z-index: 5;
+}
+
+/* Shared face styles */
+.page-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overflow: hidden;
+    background: var(--bg-page);
+}
+.page-face.front {
+    border-radius: 0 14px 14px 0;
+    border: 1px solid var(--teal-border);
+    border-left: none;
+}
+.page-face.back {
+    border-radius: 14px 0 0 14px;
+    border: 1px solid var(--teal-border);
+    border-right: none;
+    transform: rotateY(180deg);
+}
+.page-face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Left-edge fold shadow on front */
+.page-face.front::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 20%; height: 100%;
+    background: linear-gradient(to left, transparent, rgba(0, 0, 0, 0.2));
+    pointer-events: none;
+}
+
+/* Top shimmer line on all faces */
+.page-face::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(65, 193, 186, 0.5), transparent);
+    z-index: 2;
+}
+
+/* ── Placeholder (no image) ── */
+.page-placeholder {
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    color: rgba(65, 193, 186, 0.25);
+    background: var(--bg-page2);
+}
+.page-placeholder i    { font-size: 36px; }
+.page-placeholder span { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
+
+/* ── Page label badge ── */
+.pg-badge {
+    position: absolute;
+    bottom: 10px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: rgba(65, 193, 186, 0.55);
+    text-transform: uppercase;
+    z-index: 4;
+    background: rgba(6, 16, 24, 0.65);
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(65, 193, 186, 0.2);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+.pg-badge.left-badge  { left: 12px; }
+.pg-badge.right-badge { right: 12px; }
+
+/* ═══════════════════════════════════════════════
+   CONTROLS
+═══════════════════════════════════════════════ */
+.fb-controls {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    margin-top: 1.8rem;
+}
+
+/* Uses circle-btn pattern from init.css */
+.fb-btn {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: rgba(65, 193, 186, 0.08);
+    border: 1px solid var(--teal-border);
+    color: var(--teal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 20px;
+    transition: background var(--transition), border-color var(--transition), transform 0.15s;
+    flex-shrink: 0;
+}
+.fb-btn:hover:not(:disabled) {
+    background: rgba(65, 193, 186, 0.18);
+    border-color: var(--teal-border-hi);
+}
+.fb-btn:active:not(:disabled) { transform: scale(0.92); }
+.fb-btn:disabled               { opacity: 0.28; cursor: default; }
+
+/* Progress dots */
+.fb-dots { display: flex; align-items: center; gap: 6px; }
+.fb-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(65, 193, 186, 0.22);
+    transition: background var(--transition), width var(--transition);
+    cursor: pointer;
+}
+.fb-dot.active {
+    background: var(--teal);
+    width: 20px;
+    border-radius: 3px;
+    box-shadow: 0 0 6px var(--teal-glow);
+}
+
+/* Counter */
+.fb-counter {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    min-width: 56px;
+    text-align: center;
+}
+
+/* ═══════════════════════════════════════════════
+   THUMBNAIL STRIP
+═══════════════════════════════════════════════ */
+.fb-thumbs {
+    display: flex;
+    gap: 8px;
+    margin-top: 1.4rem;
+    overflow-x: auto;
+    max-width: min(760px, 96vw);
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(65, 193, 186, 0.3) transparent;
+}
+.fb-thumbs::-webkit-scrollbar       { height: 3px; }
+.fb-thumbs::-webkit-scrollbar-track { background: transparent; }
+.fb-thumbs::-webkit-scrollbar-thumb { background: rgba(65, 193, 186, 0.3); border-radius: 2px; }
+
+.fb-thumb {
+    flex-shrink: 0;
+    width: 52px; height: 70px;
+    border-radius: 5px;
+    overflow: hidden;
+    border: 1px solid rgba(65, 193, 186, 0.2);
+    cursor: pointer;
+    transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+    background: var(--bg-page2);
+    position: relative;
+}
+.fb-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fb-thumb.active {
+    border-color: var(--teal);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(65, 193, 186, 0.25);
+}
+.fb-thumb-num {
+    position: absolute;
+    bottom: 2px; left: 0; right: 0;
+    text-align: center;
+    font-size: 8px;
+    color: rgba(65, 193, 186, 0.6);
+    background: rgba(6, 16, 24, 0.6);
+}
+
+/* ── Hints ── */
+.fb-hint {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    letter-spacing: 0.5px;
+}
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE — MOBILE
+═══════════════════════════════════════════════ */
+@media (max-width: 600px) {
+    .page-left   { display: none; }
+    .book::before { display: none; }
+    .page-flip {
+        right: auto; left: 0;
+        width: 100%;
+        transform-origin: right center;
+    }
+    .page-face.front,
+    .page-face.back {
+        border-radius: 14px;
+        border: 1px solid var(--teal-border);
+    }
+    .key-hint { display: none; }
+}
+
+/* ── Fullscreen button ── */
+.fb-btn-fs {
+    margin-left: 0.4rem;
+    border-color: rgba(65, 193, 186, 0.45);
+}
+
+/* ═══════════════════════════════════════════════
+   FULLSCREEN MODE
+═══════════════════════════════════════════════ */
+.shell.is-fullscreen,
+:fullscreen .shell,
+:-webkit-full-screen .shell,
+:-moz-full-screen .shell {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    padding: 0;
+    background: linear-gradient(145deg, var(--bg) 0%, var(--bg2) 50%, var(--bg3) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Hide decorative elements */
+.shell.is-fullscreen .fb-header,
+.shell.is-fullscreen .fb-thumbs,
+.shell.is-fullscreen .fb-hint,
+:fullscreen .fb-header,
+:fullscreen .fb-thumbs,
+:fullscreen .fb-hint,
+:-webkit-full-screen .fb-header,
+:-webkit-full-screen .fb-thumbs,
+:-webkit-full-screen .fb-hint { display: none; }
+
+/* Book stage fills space */
+.shell.is-fullscreen .book-stage,
+:fullscreen .book-stage,
+:-webkit-full-screen .book-stage {
+    max-width: 100%;
+    flex: 1;
+    width: 100%;
+    align-items: center;
+    padding: 2vh 2vw;
+}
+
+/* Book fills viewport */
+.shell.is-fullscreen .book,
+:fullscreen .book,
+:-webkit-full-screen .book {
+    width:  min(98vw, 160vh);
+    height: min(68vw, 92vh);
+}
+
+/* Controls pill overlay */
+.shell.is-fullscreen .fb-controls,
+:fullscreen .fb-controls,
+:-webkit-full-screen .fb-controls {
+    position: fixed;
+    bottom: 2vh;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10000;
+    margin: 0;
+    padding: 0.6rem 1.5rem;
+    background: rgba(6, 15, 30, 0.75);
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(65, 193, 186, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    opacity: 0.4;
+    transition: opacity var(--transition);
+}
+.shell.is-fullscreen .fb-controls:hover,
+:fullscreen .fb-controls:hover,
+:-webkit-full-screen .fb-controls:hover { opacity: 1; }
+
+/* ── Mobile fullscreen ── */
+@media (max-width: 600px) {
+    .shell.is-fullscreen .book,
+    :fullscreen .book,
+    :-webkit-full-screen .book {
+        width:  min(98vw, 130vh);
+        height: min(130vw, 88vh);
+    }
+    .shell.is-fullscreen .fb-controls,
+    :fullscreen .fb-controls,
+    :-webkit-full-screen .fb-controls {
+        position: static;
+        transform: none;
+        opacity: 1;
+        margin-top: 1rem;
+        margin-bottom: 0;
+    }
+}
+/* ═══════════════════════════════════════════════
+   FB-TOOLBAR — animations
+   Dépend des tokens : --teal, --teal-border, --teal-glow, --radius-pill, --transition
+═══════════════════════════════════════════════ */
+
+.fb-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 0.9rem 1.4rem;
+    border: 1px solid var(--teal-border);
+    border-radius: var(--radius-pill);
+    background: rgba(65, 193, 186, 0.04);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    animation: fbToolbarBoot 0.6s ease-out both;
+    width:80%;
+    margin:0 auto :
+}
+
+@keyframes fbToolbarBoot {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+        filter: blur(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* ── Meta items : boot séquentiel type "readout" ── */
+.fb-toolbar-meta {
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+}
+
+.fb-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 12px;
+    color: var(--text-muted);
+    opacity: 0;
+    animation: fbMetaReveal 0.45s ease-out forwards;
+}
+
+    .fb-meta-item:nth-child(1) {
+        animation-delay: 0.10s;
+    }
+
+    .fb-meta-item:nth-child(2) {
+        animation-delay: 0.22s;
+    }
+
+    .fb-meta-item:nth-child(3) {
+        animation-delay: 0.34s;
+    }
+
+@keyframes fbMetaReveal {
+    from {
+        opacity: 0;
+        transform: translateX(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.fb-meta-item i {
+    color: var(--teal);
+    font-size: 13px;
+    animation: fbIconBlink 2.4s ease-in-out infinite;
+}
+
+.fb-meta-item:nth-child(2) i {
+    animation-delay: 0.3s;
+}
+
+.fb-meta-item:nth-child(3) i {
+    animation-delay: 0.6s;
+}
+
+@keyframes fbIconBlink {
+    0%, 85%, 100% {
+        opacity: 1;
+    }
+
+    92% {
+        opacity: 0.35;
+    }
+}
+
+/* ── Actions ── */
+.fb-toolbar-actions {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.fb-tool-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    font-size: 12px;
+    letter-spacing: 0.3px;
+    color: var(--teal);
+    background: rgba(65, 193, 186, 0.06);
+    border: 1px solid var(--teal-border);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+    cursor: pointer;
+    text-decoration: none;
+    transition: color var(--transition), border-color var(--transition), transform 0.2s ease;
+    opacity: 0;
+    animation: fbMetaReveal 0.45s ease-out forwards;
+    animation-delay: 0.4s;
+}
+
+    /* Remplissage teal qui glisse de gauche à droite au survol */
+    .fb-tool-btn::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(65, 193, 186, 0.16);
+        transform: translateX(-100%);
+        transition: transform 0.35s ease;
+        z-index: -1;
+    }
+
+    .fb-tool-btn:hover::before {
+        transform: translateX(0);
+    }
+
+    .fb-tool-btn:hover {
+        border-color: var(--teal-border-hi);
+        transform: translateY(-2px);
+    }
+
+    .fb-tool-btn:active {
+        transform: translateY(0) scale(0.97);
+    }
+
+    .fb-tool-btn i {
+        transition: transform 0.3s ease;
+    }
+
+/* Download : flèche qui plonge */
+#btnDownload:hover i {
+    animation: fbDownloadNudge 0.6s ease;
+}
+
+@keyframes fbDownloadNudge {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(3px);
+    }
+
+    60% {
+        transform: translateY(-1px);
+    }
+}
+
+/* Partage : pulse vers l'extérieur */
+#btnShare:hover i {
+    animation: fbSharePulse 0.5s ease;
+}
+
+@keyframes fbSharePulse {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+    }
+
+    50% {
+        transform: scale(1.25) rotate(-8deg);
+    }
+}
+
+/* Fullscreen : rotation d'expansion */
+#btnFs:hover i {
+    transform: rotate(90deg) scale(1.1);
+}
+
+/* Retour liste : glisse vers la gauche */
+.fb-toolbar-actions a.fb-tool-btn:hover i {
+    transform: translateX(-3px);
+}
+
+/* Accessibilité : respecte les préférences de réduction de mouvement */
+@media (prefers-reduced-motion: reduce) {
+    .fb-toolbar, .fb-meta-item, .fb-tool-btn,
+    .fb-meta-item i, .fb-tool-btn i {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .fb-toolbar, .fb-meta-item, .fb-tool-btn {
+        opacity: 1;
+    }
+}
+/* ═══════════════════════════════════════════════
+   FB-TOOLBAR — animations
+   Dépend des tokens : --teal, --teal-border, --teal-glow, --radius-pill, --transition
+═══════════════════════════════════════════════ */
+
+.fb-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 0.9rem 1.4rem;
+    border: 1px solid var(--teal-border);
+    border-radius: var(--radius-pill);
+    background: rgba(65, 193, 186, 0.04);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    animation: fbToolbarBoot 0.6s ease-out both;
+}
+
+@keyframes fbToolbarBoot {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+        filter: blur(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* ── Meta items : boot séquentiel type "readout" ── */
+.fb-toolbar-meta {
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+}
+
+.fb-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 12px;
+    color: var(--text-muted);
+    opacity: 0;
+    animation: fbMetaReveal 0.45s ease-out forwards;
+}
+
+    .fb-meta-item:nth-child(1) {
+        animation-delay: 0.10s;
+    }
+
+    .fb-meta-item:nth-child(2) {
+        animation-delay: 0.22s;
+    }
+
+    .fb-meta-item:nth-child(3) {
+        animation-delay: 0.34s;
+    }
+
+@keyframes fbMetaReveal {
+    from {
+        opacity: 0;
+        transform: translateX(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.fb-meta-item i {
+    color: var(--teal);
+    font-size: 13px;
+    animation: fbIconBlink 2.4s ease-in-out infinite;
+}
+
+.fb-meta-item:nth-child(2) i {
+    animation-delay: 0.3s;
+}
+
+.fb-meta-item:nth-child(3) i {
+    animation-delay: 0.6s;
+}
+
+@keyframes fbIconBlink {
+    0%, 85%, 100% {
+        opacity: 1;
+    }
+
+    92% {
+        opacity: 0.35;
+    }
+}
+
+/* ── Actions ── */
+.fb-toolbar-actions {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.fb-tool-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    font-size: 12px;
+    letter-spacing: 0.3px;
+    color: var(--teal);
+    background: rgba(65, 193, 186, 0.06);
+    border: 1px solid var(--teal-border);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+    cursor: pointer;
+    text-decoration: none;
+    transition: color var(--transition), border-color var(--transition), transform 0.2s ease;
+    opacity: 0;
+    animation: fbMetaReveal 0.45s ease-out forwards;
+    animation-delay: 0.4s;
+}
+
+    /* Remplissage teal qui glisse de gauche à droite au survol */
+    .fb-tool-btn::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(65, 193, 186, 0.16);
+        transform: translateX(-100%);
+        transition: transform 0.35s ease;
+        z-index: -1;
+    }
+
+    .fb-tool-btn:hover::before {
+        transform: translateX(0);
+    }
+
+    .fb-tool-btn:hover {
+        border-color: var(--teal-border-hi);
+        transform: translateY(-2px);
+    }
+
+    .fb-tool-btn:active {
+        transform: translateY(0) scale(0.97);
+    }
+
+    .fb-tool-btn i {
+        transition: transform 0.3s ease;
+    }
+
+/* Download : flèche qui plonge */
+#btnDownload:hover i {
+    animation: fbDownloadNudge 0.6s ease;
+}
+
+@keyframes fbDownloadNudge {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(3px);
+    }
+
+    60% {
+        transform: translateY(-1px);
+    }
+}
+
+/* Partage : pulse vers l'extérieur */
+#btnShare:hover i {
+    animation: fbSharePulse 0.5s ease;
+}
+
+@keyframes fbSharePulse {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+    }
+
+    50% {
+        transform: scale(1.25) rotate(-8deg);
+    }
+}
+
+/* Fullscreen : rotation d'expansion */
+#btnFs:hover i {
+    transform: rotate(90deg) scale(1.1);
+}
+
+/* Retour liste : glisse vers la gauche */
+.fb-toolbar-actions a.fb-tool-btn:hover i {
+    transform: translateX(-3px);
+}
+
+/* Accessibilité : respecte les préférences de réduction de mouvement */
+@media (prefers-reduced-motion: reduce) {
+    .fb-toolbar, .fb-meta-item, .fb-tool-btn,
+    .fb-meta-item i, .fb-tool-btn i {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .fb-toolbar, .fb-meta-item, .fb-tool-btn {
+        opacity: 1;
+    }
+}

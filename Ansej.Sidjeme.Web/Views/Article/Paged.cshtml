@@ -1,552 +1,131 @@
 ﻿@model Ansej.Domain.Core.PagedResult<Ansej.Sidjeme.Domain.Entities.Article>
 @using System.Globalization
+@using System.Linq
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer messagesLocalizer
+
 @{
-    ViewData["Title"] = localizer["News&MAJ"];
-    // Récupère le nom de la culture (ex: "ar", "ar-SA", "en", "en-US")
-    var currentLanguage = CultureInfo.CurrentCulture.Name;
-
-    // Vérifie si c'est de l'arabe
-    bool isArabic = currentLanguage.StartsWith("ar");
+    // Utilisation d'une clé unifiée pour le titre de la page
+    ViewData["Title"] = messagesLocalizer["ArticlesTitle"]?.Value ?? "Actualités & Articles";
 }
 
+@section head {
+    <!-- Combinaison propre de TOUTES vos feuilles de style et styles personnalisés -->
+    <link href="~/NesdaTMP/assets/css/privacy.css" asp-append-version="true" rel="stylesheet" />
+    <link href="~/NesdaTMP/assets/css/init.css" asp-append-version="true" rel="stylesheet" />
+    <link href="~/NesdaTMP/assets/css/variables.css" asp-append-version="true" rel="stylesheet" />
+    <link href="~/NesdaTMP/assets/css/hero-section2.css" asp-append-version="true" rel="stylesheet" />
+    <link href="~/NesdaTMP/assets/css/journal.css" asp-append-version="true" rel="stylesheet" />
+    
+    <style>
+        .journal-cover-img { width: 100%; height: 200px; overflow: hidden; position: relative; margin-bottom: 15px; border-radius: 4px; }
+        .journal-cover-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .journal-card:hover .journal-cover-img img { transform: scale(1.08); }
+        .article-top-meta { display: flex; gap: 15px; font-size: 0.85rem; color: #666; margin-bottom: 10px; }
+    </style>
+}
 
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-
-<style>
-
-
-    .blog-two {
-        padding-top: 60px;
-        padding-bottom: 60px;
-    }
-
-    .section-title-two {
-        margin-bottom: 3rem;
-    }
-
-    .section-title__tagline {
-        display: inline-block;
-        padding: 0.5rem 1.5rem;
-        background-color: color-mix(in srgb, var(--accent-color), transparent 90%);
-        color: var(--accent-color);
-        border-radius: 25px;
-        font-size: 0.875rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        margin-bottom: 1rem;
-        position: relative;
-    }
-
-        .section-title__tagline::after {
-            content: "";
-            position: absolute;
-            width: 100%;
-            height: 3px;
-            background-color: var(--accent-color);
-            left: 0;
-            bottom: -5px;
-            border-radius: 2px;
-        }
-
-    .section-title__title {
-        font-size: 2.5rem;
-        font-weight: 700;
-        color: var(--heading-color);
-        line-height: 1.2;
-        margin-bottom: 1rem;
-        position: relative;
-    }
-
-        .section-title__title span {
-            position: relative;
-            color: var(--accent-color);
-        }
-
-            .section-title__title span:after {
-                content: "";
-                position: absolute;
-                width: 100%;
-                height: 10px;
-                background-color: color-mix(in srgb, var(--accent-color), transparent 85%);
-                left: 0;
-                bottom: 5px;
-                z-index: -1;
+<div class="jr-page">
+    <div class="pv-page">
+        
+        <!-- ── COMPOSANT 1 : BANNIÈRE DE TITRE HERO COMPLÈTE ── -->
+        @await Html.PartialAsync(
+            "Components/PartialHero/_PageTitle",
+            new PageTitleViewModel
+            {
+                Title = ViewData["Title"]?.ToString() ?? string.Empty,
+                BackgroundImage = "/NesdaTMP/assets/img/NesdaImg/Fonddegarantie2.png"
             }
+        )
 
-    .search-section {
-        background-color: var(--surface-color);
-        border-radius: 20px;
-        padding: 2.5rem;
-        margin-bottom: 3rem;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-        position: relative;
-        overflow: hidden;
-        border-bottom: 4px solid var(--accent-color);
-    }
+        <!-- ── COMPOSANT 2 : PRÉSENTATION DU FLUX ET DU CONTENU JOURNAL ── -->
+        @await Html.PartialAsync(
+            "Components/PartialHero/_PageAbout2",
+            new Ansej.Sidjeme.Web.Models.PageTitleViewModel2
+            {
+                ImageSrc    = Url.Content("~/NesdaTMP/assets/img/NesdaImg/Ejournal.png"),
+                BadgeText   = messagesLocalizer["Articles_Badge"]?.Value ?? "Media",
+                EyebrowText = messagesLocalizer["Articles_Eyebrow"]?.Value ?? "NESDA MEDIA",
+                Subtitle    = "NESDA",
+                Title       = messagesLocalizer["Articles_SubHeroTitle"]?.Value ?? "E-Journal & Publications",
+                LeadText    = messagesLocalizer["Articles_Intro"]?.Value ?? "Accédez en temps réel aux publications réglementaires, revues de presse et analyses spécialisées produites par l'Agence Nationale d'Appui et de Développement de l'Entrepreneuriat.",
 
-        .search-section::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, color-mix(in srgb, var(--accent-color), transparent 95%) 0%, transparent 100%);
-            z-index: -1;
-        }
-
-    .search-title {
-        font-size: 1.75rem;
-        font-weight: 700;
-        color: var(--heading-color);
-        margin-bottom: 1.5rem;
-        text-align: center;
-        position: relative;
-    }
-
-        .search-title::after {
-            content: "";
-            position: absolute;
-            width: 60px;
-            height: 3px;
-            background-color: var(--accent-color);
-            left: 50%;
-            transform: translateX(-50%);
-            bottom: -10px;
-            border-radius: 2px;
-        }
-
-    .search-form {
-        max-width: 600px;
-        margin: 0 auto;
-    }
-
-    .search-input-group {
-        position: relative;
-        display: flex;
-        background-color: var(--surface-color);
-        border-radius: 25px;
-        padding: 0.5rem;
-        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-        border: 2px solid color-mix(in srgb, var(--accent-color), transparent 80%);
-        transition: all 0.3s ease;
-    }
-
-        .search-input-group:focus-within {
-            border-color: var(--accent-color);
-            box-shadow: 0 8px 25px rgba(65, 193, 186, 0.2);
-            transform: translateY(-2px);
-        }
-
-    .search-input {
-        flex: 1;
-        border: none;
-        outline: none;
-        padding: 1rem 1.5rem;
-        font-size: 1.1rem;
-        background: transparent;
-        color: var(--default-color);
-        font-family: var(--default-font);
-    }
-
-        .search-input::placeholder {
-            color: color-mix(in srgb, var(--default-color), transparent 50%);
-        }
-
-    .search-button {
-        background-color: var(--accent-color);
-        color: var(--contrast-color);
-        border: none;
-        padding: 1rem 2rem;
-        border-radius: 20px;
-        font-weight: 600;
-        font-size: 1rem;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        font-family: var(--default-font);
-    }
-
-        .search-button:hover {
-            background-color: color-mix(in srgb, var(--accent-color), black 10%);
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(65, 193, 186, 0.3);
-        }
-
-        .search-button::before {
-            content: "\f002";
-            font-family: "Font Awesome 6 Free";
-            font-weight: 900;
-        }
-
-    .search-stats {
-        display: flex;
-        justify-content: center;
-        gap: 2rem;
-        margin-top: 2rem;
-        flex-wrap: wrap;
-    }
-
-    .search-stat {
-        text-align: center;
-        padding: 1rem;
-        background-color: color-mix(in srgb, var(--accent-color), transparent 95%);
-        border-radius: 15px;
-        min-width: 120px;
-        transition: transform 0.3s ease;
-    }
-
-        .search-stat:hover {
-            transform: translateY(-3px);
-        }
-
-    .search-stat-number {
-        font-size: 1.5rem;
-        font-weight: 700;
-        color: var(--accent-color);
-        display: block;
-    }
-
-    .search-stat-label {
-        font-size: 0.875rem;
-        color: color-mix(in srgb, var(--default-color), transparent 30%);
-        margin-top: 0.25rem;
-    }
-
-    .search-features {
-        display: flex;
-        justify-content: center;
-        gap: 1.5rem;
-        margin-top: 2rem;
-        flex-wrap: wrap;
-    }
-
-    .search-feature {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        padding: 0.75rem 1.25rem;
-        background-color: color-mix(in srgb, var(--accent-color), transparent 90%);
-        border-radius: 20px;
-        font-size: 0.9rem;
-        color: var(--default-color);
-        transition: all 0.3s ease;
-    }
-
-        .search-feature:hover {
-            background-color: color-mix(in srgb, var(--accent-color), transparent 80%);
-            transform: translateY(-2px);
-        }
-
-        .search-feature i {
-            color: var(--accent-color);
-            font-size: 1rem;
-        }
-
-    @@media (max-width: 768px) {
-        .section-title__title {
-            font-size: 2rem;
-        }
-
-        .search-section {
-            padding: 1.5rem;
-        }
-
-        .search-input-group {
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-
-        .search-button {
-            border-radius: 15px;
-            justify-content: center;
-        }
-
-        .search-stats {
-            gap: 1rem;
-        }
-
-        .search-features {
-            gap: 0.75rem;
-        }
-
-        .search-feature {
-            font-size: 0.8rem;
-            padding: 0.5rem 1rem;
-        }
-    }
-
-    @@media (max-width: 576px) {
-        .search-input-group {
-            padding: 0.25rem;
-        }
-
-        .search-input {
-            padding: 0.75rem 1rem;
-            font-size: 1rem;
-        }
-
-        .search-button {
-            padding: 0.75rem 1.5rem;
-        }
-    }
-
-
-    #pagination-2 ul {
-        list-style: none;
-        padding: 0;
-        display: flex;
-        gap: 5px;
-    }
-
-        #pagination-2 ul li a {
-            display: block;
-            padding: 8px 12px;
-            color: #333;
-            text-decoration: none;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            transition: background-color 0.3s;
-        }
-
-            #pagination-2 ul li a:hover {
-                background-color: #f0f0f0;
-            }
-
-            #pagination-2 ul li a.active {
-                background-color: #41c1ba;
-                color: white;
-                border-color: #007bff;
-            }
-
-        #pagination-2 ul li.disabled a {
-            pointer-events: none;
-            opacity: 0.5;
-        }
-</style>
-
-
-
-
-
-
-
-
-<!-- Page Title -->
-<div class="page-title dark-background" style="background-image: url(/NesdaTMP/assets/img/NesdaImg/newspg.jpg);">
-    <div class="container position-relative">
-        <h1>@ViewData["Title"]</h1>
-        <p>@messageslocalizer["NesdaNomination"]</p>
-
-
-        <nav class="breadcrumbs">
-            <ol>
-                <li><a asp-controller="home" asp-action="Index">@messageslocalizer["Principal"]</a></li>
-                <li class="current"> @ViewData["Title"]</li>
-            </ol>
-        </nav>
-    </div>
-</div><!-- End Page Title -->
-
-
-
-
-<section class="blog-two">
-    <div class="container">
-        <!-- Section Title -->
-        <div class="section-title section-title-two text-center">
-            <span class="section-title__tagline">@localizer["News"]</span>
-            <h2 class="section-title__title"> @localizer["latest"]<span>@localizer["update"]</span></h2>
-        </div>
-        <!-- Search Section -->
-        <div class="search-section">
-            <h2 class="search-title">@localizer["RechercheDansArticle"] </h2>
-
-            <form class="search-form" asp-action="Paged" method="get">
-                <div class="search-input-group">
-                    <input type="text"
-                           name="search"
-                           class="search-input"
-                           placeholder=@localizer["RechercheArticleNews"]
-                           value="@ViewBag.search"
-                           autocomplete="off">
-                    <button class="search-button" type="submit">
-                        <span> @localizer["Recherche"]</span>
-                    </button>
-                </div>
-            </form>
-
-        </div>
-
-    </div>
-</section>
-
-
-<section id="news-posts" class="news-posts section">
-
-    <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        @if (Model != null && Model.Items.Any())
-        {
-            <div class="row gy-4">
-                @foreach (var post in Model.Items)
+                Pills = new List<Ansej.Sidjeme.Web.Models.PillItem> 
                 {
-                    <div class="col-lg-4">
-                        <article>
+                    new() { Icon = "bi bi-journal-text", Label = messagesLocalizer["ArticlesPill_Read"]?.Value ?? "Lectures Économiques" },
+                    new() { Icon = "bi bi-broadcast",    Label = messagesLocalizer["ArticlesPill_News"]?.Value ?? "Actualités Flash" },
+                    new() { Icon = "bi bi-cloud-arrow-down", Label = messagesLocalizer["ArticlesPill_Download"]?.Value ?? "Téléchargements PDF" }
+                }
+            }
+        )
 
-                            <div class="post-img position-relative">
-                                <img src="@post.ImageUrl" alt="" class="img-fluid" loading="lazy">
-                                <div class="post-content">
-                                    <p class="post-category">  @localizer["callCenter"]</p>
-                                    <h2 class="title">
-                                        @if (isArabic)
-                                        {
-                                            <a asp-controller="Article" asp-action="Details" asp-route-name="@post.Slug">@post.Title</a>
+        <!-- ── SECTION DE LA GRILLE D'ARTICLES ── -->
+        <section class="journals-section pt-0" >
+            <div class="jr-bg-grid" aria-hidden="true"></div>
+            <div class="jr-bg-glow" aria-hidden="true"></div>
 
-                                        }
-                                        else
-                                        {
-                                            <a asp-controller="Article" asp-action="Details" asp-route-name="@post.Slug">@post.TitleEn</a>
+            <div class="container">
+                @if (Model?.Items != null && Model.Items.Any())
+                {
+                    <div class="journals-grid" data-count="@Model.Items.Count()">
+                        @foreach (var article in Model.Items)
+                        {
+                            if (article == null) continue;
 
-                                        }
-                                    </h2>
-                                    <div class="post-meta">
+                            var props = article.GetType().GetProperties();
 
-                                        @{
-                                            var date = post.CreatedAt;
+                            // 1. Recherche Titre
+                            var titleProp = props.FirstOrDefault(p => p.Name == "Title") ?? props.FirstOrDefault(p => p.Name == "TitleFr");
+                            string displayTitle = titleProp?.GetValue(article)?.ToString() ?? string.Empty;
 
-                                            string[] months;
-                                            if (isArabic)
-                                            {
-                                                months = new[] {
-                                        "جانفي", "فيفري", "مارس", "أفريل", "ماي", "جوان",
-                                        "جويلية", "أوت", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"
-                                        };
+                            // 2. Recherche Contenu
+                            var contentProp = props.FirstOrDefault(p => p.Name == "Content") ?? props.FirstOrDefault(p => p.Name == "Description");
+                            string displayContent = contentProp?.GetValue(article)?.ToString() ?? string.Empty;
+
+                            // 3. Recherche Date
+                            var dateProp = props.FirstOrDefault(p => p.Name == "CreatedAt") ?? props.FirstOrDefault(p => p.Name == "PublishDate");
+                            DateTime displayDate = dateProp?.GetValue(article) is DateTime dt ? dt : DateTime.MinValue;
+
+                            // 4. Recherche Image
+                            var imgProp = props.FirstOrDefault(p => p.Name == "ImageUrl" || p.Name == "CoverPicture" || p.Name == "PhotoPath");
+                            string imageUrl = imgProp?.GetValue(article)?.ToString() ?? "/NesdaTMP/assets/img/default-article.jpg";
+
+                            <article class="journal-card article-layout">
+                                <a asp-controller="Article" asp-action="View" asp-route-id="@article.Id" class="journal-card-link">
+                                    <div class="journal-content">
+                                        
+                                        <!-- 1. Image en premier -->
+                                        <div class="journal-cover-img">
+                                            <img src="@imageUrl" alt="@displayTitle" loading="lazy" />
+                                        </div>
+
+                                        <!-- 2. Date et Catégorie ensuite -->
+                                        <div class="article-top-meta">
+                                            @if (displayDate != DateTime.MinValue) {
+                                                <time class="article-date"><i class="bi bi-calendar3"></i> @displayDate.ToString("dd/MM/yyyy")</time>
                                             }
-                                            else
-                                            {
-                                                months = new[] {
-                                        "January", "February", "March", "April", "May", "June",
-                                        "July", "August", "September", "October", "November", "December"
-                                        };
-                                            }
-                                            var formattedDate = $"{date.Day} {months[date.Month - 1]} {date.Year}";
-                                        }
-                                        <time datetime="2025-01-01">@formattedDate</time>
-                                        <span class="px-2"></span>
-                                        <span></span>
+                                            <span class="post-category ms-3"><i class="bi bi-newspaper me-1"></i> @(messagesLocalizer["LatestArticles"]?.Value ?? "Actualité")</span>
+                                        </div>
+                                        
+                                        <h3 class="journal-title mt-2"><span>@displayTitle</span></h3>
+                                        <div class="article-body-text"><p>@displayContent</p></div>
+                                        
+                                        <div class="jr-corner tl" aria-hidden="true"></div>
+                                        <div class="jr-corner br" aria-hidden="true"></div>
                                     </div>
-                                </div>
-                            </div>
-
-                        </article>
-                    </div><!-- End post list item -->
+                                </a>
+                            </article>
+                        }
+                    </div>
                 }
-            </div>
-        }
-
-        else
-        {
-            <div class="no-articles">
-                <i class="bi bi-newspaper"></i>
-                <h3 class="empty-state-title">لا توجد مقالات متاحة حالياً</h3>
-                <p>سيتم نشر الأخبار والمستجدات قريباً</p>
-            </div>
-        }
-
-    </div>
-
-
-</section><!-- /News Posts Section -->
-<!-- Pagination 2 Section -->
-
-<section id="pagination-2" class="pagination-2 section">
-    <div class="container">
-        @{
-            int totalPages = (int)Math.Ceiling((double)Model.TotalCount / Model.PageSize);
-            bool previousEnabled = Model.Page > 1;
-            bool nextEnabled = Model.Page < totalPages;
-        }
-
-        <nav class="d-flex justify-content-center" aria-label="Page navigation">
-            <ul class="pagination-list">
-
-                @* Lien "Précédent" *@
-                <li class="@(previousEnabled ? "" : "disabled")">
-                    <a asp-action="Paged"
-                       asp-route-page="@(Model.Page - 1)"
-                       asp-route-search="@ViewBag.search"
-                       aria-label="Previous page">
-                        <i class="bi bi-arrow-right"></i>
-                        <span class="d-none d-sm-inline">@localizer["precedent"]</span>
-                    </a>
-                </li>
-
-                @* Liste des pages *@
-                @for (int i = 1; i <= totalPages; i++)
+                else
                 {
-                    bool isActive = i == Model.Page;
-                    <li>
-                        <a class="@(isActive ? "active" : "")"
-                           asp-action="Paged"
-                           asp-route-page="@i"
-                           asp-route-search="@ViewBag.search">@i</a>
-                    </li>
+                    <div class="no-articles">
+                        <div class="icon-wrap"><i class="bi bi-folder-x"></i></div>
+                        <h3>@(messagesLocalizer["NoArticles"]?.Value ?? "Aucun article disponible")</h3>
+                    </div>
                 }
+            </div>
+        </section>
 
-                @* Lien "Suivant" *@
-                <li class="@(nextEnabled ? "" : "disabled")">
-                    <a asp-action="Paged"
-                       asp-route-page="@(Model.Page + 1)"
-                       asp-route-search="@ViewBag.search"
-                       aria-label="Next page">
-                        <span class="d-none d-sm-inline"> @localizer["suivant"]</span>
-                        <i class="bi bi-arrow-left"></i>
-                    </a>
-                </li>
-
-            </ul>
-        </nav>
     </div>
-</section>
-
-
-
-@section Scripts {
-    <script>
-
-        // Animation au focus
-        document.querySelectorAll('.search-input').forEach(input => {
-            input.addEventListener('focus', function () {
-                this.parentElement.style.transform = 'scale(1.02)';
-            });
-
-            input.addEventListener('blur', function () {
-                this.parentElement.style.transform = 'scale(1)';
-            });
-        });
-
-        // Effet de typing pour le placeholder
-        // Modifiez cette partie du code
-        const placeholders = [
-            @Html.Raw(Json.Serialize(localizer["CleRecherche"].Value)),
-            @Html.Raw(Json.Serialize(localizer["TitreRecherche"].Value)),
-            @Html.Raw(Json.Serialize(localizer["RechercheSujet"].Value))
-        ];
-
-
-        let currentPlaceholder = 0;
-        const mainInput = document.querySelector('.search-section .search-input');
-
-        if (mainInput) {
-            setInterval(() => {
-                currentPlaceholder = (currentPlaceholder + 1) % placeholders.length;
-                mainInput.placeholder = placeholders[currentPlaceholder];
-            }, 3000);
-        }
-    </script>
-}
-
+</div>

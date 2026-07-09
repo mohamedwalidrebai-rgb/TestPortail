@@ -1,462 +1,254 @@
 ﻿@using System.Globalization
 @{
-    ViewData["Title"] = messageslocalizer["InscriptionsMPDZ"];
+    ViewData["Title"] = messageslocalizer["InscriptionsMPDZ"].Value;
+}
+@section head {
+    <link href="~/NesdaTMP/assets/css/mpdz.css"
+          rel="stylesheet"
+          asp-append-version="true" />
+          <link href="~/NesdaTMP/assets/css/hero-section2.css" rel="stylesheet" asp-append-version="true" />
 }
 
+<!-- Page Title -->
 
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-<style>
+@await Html.PartialAsync("Components/PartialHero/_PageTitle",
+    new PageTitleViewModel
+    {
+        Title = @ViewData["Title"]?.ToString()  ,
+        BackgroundImage = "/NesdaTMP/assets/img/NesdaImg/dgpg.png"
+    })
 
-    .cnrc-section {
-        padding-top: 60px;
-        padding-bottom: 60px;
+@await Html.PartialAsync("Components/PartialHero/_PageAbout2", new Ansej.Sidjeme.Web.Models.PageTitleViewModel2
+{
+    ImageSrc = Url.Content("~/NesdaTMP/assets/img/NesdaImg/cnrc.jpeg"),
+    BadgeText = messageslocalizer["Cnrc_Card02_Eyebrow"]?.Value,
+    EyebrowText = messageslocalizer["Cnrc_Card02_Eyebrow"]?.Value,
+    Subtitle = messageslocalizer["Cnrc_Card02_Title"]?.Value,
+    Title = messageslocalizer["Cnrc_Hero_Title"]?.Value,
+    LeadText = messageslocalizer["Cnrc_Hero_Lead"]?.Value,
+    Pills = new List<Ansej.Sidjeme.Web.Models.PillItem>
+    {
+        new() { Icon = "bi bi-journal-check", Label = messageslocalizer["Cnrc_Tag_Registration"]?.Value },
+        new() { Icon = "bi bi-cash-coin", Label = messageslocalizer["Cnrc_Tag_Taxes"]?.Value },
+        new() { Icon = "bi bi-shield-check", Label = messageslocalizer["Cnrc_Tag_Security"]?.Value }
     }
-
-        .cnrc-section .display-6 {
-            line-height: 1.2;
-        }
-
-            .cnrc-section .display-6 span {
-                position: relative;
-                color: var(--accent-color);
-            }
-
-                .cnrc-section .display-6 span:after {
-                    content: "";
-                    position: absolute;
-                    width: 100%;
-                    height: 10px;
-                    background-color: color-mix(in srgb, var(--accent-color), transparent 85%);
-                    left: 0;
-                    bottom: 5px;
-                    z-index: -1;
-                }
-
-        .cnrc-section .lead {
-            color: color-mix(in srgb, var(--default-color), transparent 20%);
-            font-size: 1.125rem;
-            text-align: justify;
-            line-height: 1.7;
-        }
-
-    .info-card {
-        background-color: var(--surface-color);
-        border-radius: 15px;
-        margin-bottom: 2rem;
-        transition: all 0.3s ease;
-        position: relative;
-        overflow: hidden;
-        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-        z-index: 1;
-        border-bottom: 3px solid var(--accent-color);
-        padding: 2rem;
-    }
-
-        .info-card:before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 0;
-            background-color: color-mix(in srgb, var(--accent-color), transparent 95%);
-            transition: height 0.5s ease;
-            z-index: -1;
-        }
-
-        .info-card:hover {
-            transform: translateY(-5px);
-        }
-
-            .info-card:hover:before {
-                height: 100%;
-            }
-
-        .info-card h3 {
-            color: var(--heading-color);
-            font-weight: 700;
-            margin-bottom: 1.5rem;
-            font-size: 1.5rem;
-        }
-
-        .info-card p {
-            color: color-mix(in srgb, var(--default-color), transparent 20%);
-            text-align: justify;
-            line-height: 1.6;
-            margin-bottom: 1rem;
-        }
-
-    .register-link {
-        display: inline-flex;
-        align-items: center;
-        background-color: var(--accent-color);
-        color: var(--contrast-color);
-        padding: 0.75rem 1.5rem;
-        border-radius: 25px;
-        text-decoration: none;
-        font-weight: 600;
-        transition: all 0.3s ease;
-        margin-top: 1rem;
-    }
-
-        .register-link:hover {
-            color: var(--contrast-color);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(65, 193, 186, 0.3);
-        }
-
-        .register-link i {
-            margin-left: 0.5rem;
-        }
-
-    .section-number {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 40px;
-        height: 40px;
-        background-color: var(--accent-color);
-        color: var(--contrast-color);
-        border-radius: 50%;
-        font-weight: 700;
-        font-size: 1.2rem;
-        margin-left: 1rem;
-    }
-
-    .advantage-list {
-        list-style: none;
-        padding: 0;
-        margin: 1.5rem 0;
-    }
-
-        .advantage-list li {
-            padding: 0.75rem 0;
-            padding-right: 2rem;
-            position: relative;
-            color: color-mix(in srgb, var(--default-color), transparent 20%);
-            line-height: 1.6;
-        }
-
-            .advantage-list li:before {
-                content: "✓";
-                /*position: absolute;*/
-                margin-inline:8px;
-                right: 0;
-                color: var(--accent-color);
-                font-weight: bold;
-                font-size: 1.2rem;
-                display: inline-block;
-                margin-inline-end: 8px;
-            }
-
-    .example-item {
-        background-color: color-mix(in srgb, var(--accent-color), transparent 95%);
-        padding: 1rem 1.5rem;
-        margin-bottom: 1rem;
-        border-radius: 10px;
-        border-right: 4px solid var(--accent-color);
-        color: color-mix(in srgb, var(--default-color), transparent 10%);
-        line-height: 1.6;
-    }
-
-        .example-item strong {
-            color: var(--accent-color);
-        }
-
-    .intro-card {
-        background-color: var(--surface-color);
-        border-radius: 15px;
-        padding: 2rem;
-        margin-bottom: 2rem;
-        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-        border-bottom: 3px solid var(--accent-color);
-    }
-
-    .content-section {
-        margin-bottom: 2rem;
-    }
-
-    .link-section {
-        text-align: center;
-        background-color: var(--surface-color);
-        border-radius: 15px;
-        padding: 2rem;
-        margin: 2rem 0;
-        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-        border-bottom: 3px solid var(--accent-color);
-    }
-
-    .section-title2 {
-        color: var(--heading-color);
-        font-weight: 700;
-        margin-bottom: 1.5rem;
-        font-size: 1.5rem;
-    }
-
-    .section-text2 {
-        color: color-mix(in srgb, var(--default-color), transparent 20%);
-        text-align: justify;
-        line-height: 1.6;
-        margin-bottom: 1rem;
-    }
-
-    .thm-btnrg {
-        display: inline-flex;
-        align-items: center;
-        background-color: var(--accent-color);
-        color: var(--contrast-color);
-        padding: 0.75rem 2rem;
-        border-radius: 25px;
-        text-decoration: none;
-        font-weight: 600;
-        transition: all 0.3s ease;
-        margin-top: 1rem;
-    }
-
-        .thm-btnrg:hover {
-            color: var(--contrast-color);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(65, 193, 186, 0.3);
-        }
-
-    @@media (max-width: 768px) {
-        .info-card, .intro-card, .link-section {
-            padding: 1.5rem;
-        }
-
-        .section-title2 {
-            font-size: 1.3rem;
-        }
-    }
-</style>
+})
 
 
+    <section class="mpdz-section">
 
-<div class="page-title dark-background" style="background-image: url(/NesdaTMP/assets/img/NesdaImg/accpg.jpg); ">
-    <div class="container position-relative">
-        <h1>@ViewData["Title"]</h1>
+    <div class="mpdz-bg-grid"   aria-hidden="true"></div>
+    <div class="mpdz-bg-glow-a" aria-hidden="true"></div>
+    <div class="mpdz-bg-glow-b" aria-hidden="true"></div>
 
+    <div class="mpdz-container">
 
-        <nav class="breadcrumbs">
-            <ol>
-                <li><a asp-controller="home" asp-action="Index">@messageslocalizer["Principal"]</a></li>
-                <li class="current"> @ViewData["Title"]</li>
-            </ol>
-        </nav>
-    </div>
-</div><!-- End Page Title -->
-<section id="campus-facilities" class="campus-facilities section">
+        <div class="mpdz-row-two">
 
-    <div class="container" data-aos="fade-up" data-aos-delay="100">
+            <article class="mpdz-card">
+                <div class="mpdz-card-shimmer" aria-hidden="true"></div>
+                <div class="mpdz-card-bar"     aria-hidden="true"></div>
 
-        <!-- Introduction -->
-        <div class="intro-row">
-            <div class="row align-items-center">
-                <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
-                    <div class="intro-content">
-                        <h2 class="fw-bold">
-                            @localizer["Inscription_MPDZ_Titre"]
-                        </h2>
-                        <p class="lead">
-                            @messageslocalizer["Inscription_MPDZ_Text_01"]
-                        </p>
-                        <p class="lead">
-                            @messageslocalizer["Inscription_MPDZ_Text_02"]
-                        </p>
+                <header class="mpdz-card-header">
+                    <div class="mpdz-card-icon">
+                        <i class="bi bi-crosshair" aria-hidden="true"></i>
                     </div>
+                    <div class="mpdz-card-heading">
+                        <span class="mpdz-card-eyebrow">@messageslocalizer["Mpdz_Card01_Eyebrow"].Value</span>
+                        <h2 class="mpdz-card-title">@messageslocalizer["Mpdz_Card01_Title"].Value</h2>
+                    </div>
+                    <div class="mpdz-card-num" aria-hidden="true">01</div>
+                </header>
+
+                <div class="mpdz-card-body">
+                    <ul class="mpdz-list">
+                        <li>@messageslocalizer["Mpdz_Card01_Obj1"].Value</li>
+                        <li>@messageslocalizer["Mpdz_Card01_Obj2"].Value</li>
+                        <li>@messageslocalizer["Mpdz_Card01_Obj3"].Value</li>
+                        <li>@messageslocalizer["Mpdz_Card01_Obj4"].Value</li>
+                        <li>@messageslocalizer["Mpdz_Card01_Obj5"].Value</li>
+                    </ul>
                 </div>
-                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
-                    <div class="intro-image-container">
-                        <div class="intro-image main-image">
-                            <img src="~/NesdaTMP/assets/img/NesdaImg/Mpublic.png" alt="mp nesda" class="img-fluid rounded">
+            </article>
+
+            <article class="mpdz-card">
+                <div class="mpdz-card-shimmer" aria-hidden="true"></div>
+                <div class="mpdz-card-bar"     aria-hidden="true"></div>
+
+                <header class="mpdz-card-header">
+                    <div class="mpdz-card-icon">
+                        <i class="bi bi-gear-wide-connected" aria-hidden="true"></i>
+                    </div>
+                    <div class="mpdz-card-heading">
+                        <span class="mpdz-card-eyebrow">@messageslocalizer["Mpdz_Card02_Eyebrow"].Value</span>
+                        <h2 class="mpdz-card-title">@messageslocalizer["Mpdz_Card02_Title"].Value</h2>
+                    </div>
+                    <div class="mpdz-card-num" aria-hidden="true">02</div>
+                </header>
+
+                <div class="mpdz-card-body">
+                    <div class="mpdz-service-items">
+                        <div class="mpdz-service-item">
+                            <div class="mpdz-service-dot" aria-hidden="true"></div>
+                            <span>@messageslocalizer["Mpdz_Card02_Svc1"].Value</span>
                         </div>
-
+                        <div class="mpdz-service-item">
+                            <div class="mpdz-service-dot" aria-hidden="true"></div>
+                            <span>@messageslocalizer["Mpdz_Card02_Svc2"].Value</span>
+                        </div>
+                        <div class="mpdz-service-item">
+                            <div class="mpdz-service-dot" aria-hidden="true"></div>
+                            <span>@messageslocalizer["Mpdz_Card02_Svc3"].Value</span>
+                        </div>
+                        <div class="mpdz-service-item">
+                            <div class="mpdz-service-dot" aria-hidden="true"></div>
+                            <span>@messageslocalizer["Mpdz_Card02_Svc4"].Value</span>
+                        </div>
+                        <div class="mpdz-service-item">
+                            <div class="mpdz-service-dot" aria-hidden="true"></div>
+                            <span>@messageslocalizer["Mpdz_Card02_Svc5"].Value</span>
+                        </div>
                     </div>
                 </div>
-            </div>
+            </article>
+
         </div>
 
+        <div class="mpdz-row-two">
 
+            <article class="mpdz-card">
+                <div class="mpdz-card-shimmer" aria-hidden="true"></div>
+                <div class="mpdz-card-bar"     aria-hidden="true"></div>
 
-    </div>
-
-</section>
-
-<section class="cnrc-section">
-    <div class="container">
-
-
-        <!-- Main Information -->
-        <div class="row justify-content-center">
-            <div class="col-lg-12">
-
-
-                <!-- Portal Objectives -->
-                <div class="info-card">
-                    <h3>
-                        <i class="fas fa-bullseye" style="color: var(--accent-color); margin-left: 1rem;"></i>
-                        @localizer["Objectives_Portail_MPDZ_Titre"]
-                    </h3>
-                    <div class="subsection">
-                        <ul class="advantage-list">
-                            <li>
-                                @localizer["Objective_Portail_MPDZ_01"]
-                            </li>
-                            <li>
-                                @localizer["Objective_Portail_MPDZ_02"]
-                            </li>
-                            <li>
-                                @localizer["Objective_Portail_MPDZ_03"]
-                            </li>
-                            <li>
-                                @localizer["Objective_Portail_MPDZ_04"]
-                            </li>
-                            <li>
-                                @localizer["Objective_Portail_MPDZ_05"]
-                            </li>
-                        </ul>
+                <header class="mpdz-card-header">
+                    <div class="mpdz-card-icon">
+                        <i class="bi bi-star" aria-hidden="true"></i>
                     </div>
-                </div>
-
-                <!-- Available Services -->
-                <div class="info-card">
-                    <h3>
-                        <i class="fas fa-cogs" style="color: var(--accent-color); margin-left: 1rem;"></i>
-                        @localizer["Services_Portail_MPDZ_Titre"]
-                    </h3>
-                    <div class="examples-section">
-                        <div class="example-item">
-                            @localizer["Services_Portail_MPDZ_01"]
-                        </div>
-                        <div class="example-item">
-                            @localizer["Services_Portail_MPDZ_02"]
-                        </div>
-                        <div class="example-item">
-                            @localizer["Services_Portail_MPDZ_03"]
-                        </div>
-                        <div class="example-item">
-                            @localizer["Services_Portail_MPDZ_04"]
-                        </div>
-                        <div class="example-item">
-                            @localizer["Services_Portail_MPDZ_05"]
-                        </div>
+                    <div class="mpdz-card-heading">
+                        <span class="mpdz-card-eyebrow">@messageslocalizer["Mpdz_Card03_Eyebrow"].Value</span>
+                        <h2 class="mpdz-card-title">@messageslocalizer["Mpdz_Card03_Title"].Value</h2>
                     </div>
-                </div>
+                    <div class="mpdz-card-num" aria-hidden="true">03</div>
+                </header>
 
-                <!-- Registration Benefits -->
-                <div class="info-card">
-                    <h3>
-                        <i class="fas fa-star" style="color: var(--accent-color); margin-left: 1rem;"></i>
-                        @localizer["Advantages_Portail_MPDZ_Titre"]
-                    </h3>
-                    <div class="subsection">
-                        <ul class="advantage-list">
-                            <li>
-                                @localizer["Advantages_Portail_MPDZ_01"]
-                            </li>
-                            <li>
-                                @localizer["Advantages_Portail_MPDZ_02"]
-                            </li>
-                            <li>
-                                @localizer["Advantages_Portail_MPDZ_03"]
-                            </li>
-                            <li>
-                                @localizer["Advantages_Portail_MPDZ_04"]
-                            </li>
-                            <li>
-                                @localizer["Advantages_Portail_MPDZ_05"]
-                            </li>
-                        </ul>
+                <div class="mpdz-card-body">
+                    <ul class="mpdz-list">
+                        <li>@messageslocalizer["Mpdz_Card03_Ben1"].Value</li>
+                        <li>@messageslocalizer["Mpdz_Card03_Ben2"].Value</li>
+                        <li>@messageslocalizer["Mpdz_Card03_Ben3"].Value</li>
+                        <li>@messageslocalizer["Mpdz_Card03_Ben4"].Value</li>
+                        <li>@messageslocalizer["Mpdz_Card03_Ben5"].Value</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="mpdz-card">
+                <div class="mpdz-card-shimmer" aria-hidden="true"></div>
+                <div class="mpdz-card-bar"     aria-hidden="true"></div>
+
+                <header class="mpdz-card-header">
+                    <div class="mpdz-card-icon">
+                        <i class="bi bi-list-ol" aria-hidden="true"></i>
                     </div>
-                </div>
-
-                <!-- Registration Steps -->
-                <div class="info-card">
-                    <h3><i class="fas fa-list-ol" style="color: var(--accent-color); margin-left: 1rem;"></i>@localizer["EtapesInscription"]</h3>
-                    <div class="examples-section">
-                        <div class="example-item">
-                            <strong>@messageslocalizer["EtapesInscription1P1"]</strong> @messageslocalizer["EtapesInscription1P2"]
-                        </div>
-                        <div class="example-item">
-                            <strong>@messageslocalizer["EtapesInscription2P1"]</strong> @messageslocalizer["EtapesInscription2P2"]
-                        </div>
-                        <div class="example-item">
-                            <strong>@messageslocalizer["EtapesInscription3P1"]</strong> @messageslocalizer["EtapesInscription3P2"]
-                        </div>
-                        <div class="example-item">
-                            <strong>@messageslocalizer["EtapesInscription4P1"]</strong> @messageslocalizer["EtapesInscription4P2"]
-                        </div>
-                        <div class="example-item">
-                            <strong>@messageslocalizer["EtapesInscription5P1"]</strong> @messageslocalizer["EtapesInscription5P2"]
-                        </div>
+                    <div class="mpdz-card-heading">
+                        <span class="mpdz-card-eyebrow">@messageslocalizer["Mpdz_Card04_Eyebrow"].Value</span>
+                        <h2 class="mpdz-card-title">@messageslocalizer["Mpdz_Card04_Title"].Value</h2>
                     </div>
+                    <div class="mpdz-card-num" aria-hidden="true">04</div>
+                </header>
+
+                <div class="mpdz-card-body">
+                    <ol class="mpdz-steps">
+                        <li class="mpdz-step">
+                            <span class="mpdz-step-num">01</span>
+                            <span class="mpdz-step-text">@messageslocalizer["Mpdz_Card04_Step1"].Value</span>
+                        </li>
+                        <li class="mpdz-step">
+                            <span class="mpdz-step-num">02</span>
+                            <span class="mpdz-step-text">@messageslocalizer["Mpdz_Card04_Step2"].Value</span>
+                        </li>
+                        <li class="mpdz-step">
+                            <span class="mpdz-step-num">03</span>
+                            <span class="mpdz-step-text">@messageslocalizer["Mpdz_Card04_Step3"].Value</span>
+                        </li>
+                        <li class="mpdz-step">
+                            <span class="mpdz-step-num">04</span>
+                            <span class="mpdz-step-text">@messageslocalizer["Mpdz_Card04_Step4"].Value</span>
+                        </li>
+                        <li class="mpdz-step">
+                            <span class="mpdz-step-num">05</span>
+                            <span class="mpdz-step-text">@messageslocalizer["Mpdz_Card04_Step5"].Value</span>
+                        </li>
+                    </ol>
                 </div>
+            </article>
 
-                <!-- Portal Access Link -->
-                <div class="link-section">
-                    <h2 class="section-title2"><i class="fas fa-link" style="color: var(--accent-color); margin-left: 1rem;"></i>@localizer["AccesPortal"]</h2>
-                    <p class="section-text2">
-
-                        @messageslocalizer["AccesPortalDesc"]
-                    </p>
-                    <a href="https://marches-publics.gov.dz" class="thm-btnrg" target="_blank">
-
-                        @localizer["URL"]
-                    </a>
-                    <div style="margin-top: 1.5rem; font-size: 0.9rem; color: color-mix(in srgb, var(--default-color), transparent 40%);">
-                        https://marches-publics.gov.dz
-                    </div>
-                </div>
-
-                <!-- Support and Assistance -->
-                <div class="info-card">
-                    <h3>
-                        <i class="fas fa-hands-helping" style="color: var(--accent-color); margin-left: 1rem;"></i>
-                        @localizer["Assistance"]
-                    </h3>
-                    <p class="section-text2">
-
-                        @messageslocalizer["AssistanceDescP1"]
-                    </p>
-                    <p class="section-text2">
-
-                        @messageslocalizer["AssistanceDescP2"]
-                    </p>
-                </div>
-
-            </div>
         </div>
 
+        <div class="mpdz-portal-wrap">
+            <div class="mpdz-portal-shimmer" aria-hidden="true"></div>
+            <div class="mpdz-portal-glow"    aria-hidden="true"></div>
+
+            <div class="mpdz-portal-left">
+                <div class="mpdz-portal-eyebrow">
+                    <span class="mpdz-dot" aria-hidden="true"></span>
+                    @messageslocalizer["Mpdz_Portal_Eyebrow"].Value
+                </div>
+                <h2 class="mpdz-portal-title">@messageslocalizer["Mpdz_Portal_Title"].Value</h2>
+                <p class="mpdz-portal-body">
+                    @messageslocalizer["Mpdz_Portal_Body"].Value
+                </p>
+            </div>
+
+            <a
+                href="https://marches-publics.gov.dz"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mpdz-portal-link"
+            >
+                <div class="mpdz-portal-link-icon">
+                    <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                </div>
+                <div class="mpdz-portal-link-content">
+                    <span class="mpdz-portal-link-label">@messageslocalizer["Mpdz_Portal_LinkLabel"].Value</span>
+                    <span class="mpdz-portal-link-url">marches-publics.gov.dz</span>
+                </div>
+                <div class="mpdz-portal-link-arrow">
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </div>
+                <div class="mpdz-portal-link-scan" aria-hidden="true"></div>
+            </a>
+        </div>
+
+        <article class="mpdz-card mpdz-card--support">
+            <div class="mpdz-card-shimmer" aria-hidden="true"></div>
+            <div class="mpdz-card-bar"     aria-hidden="true"></div>
+
+            <header class="mpdz-card-header">
+                <div class="mpdz-card-icon">
+                    <i class="bi bi-headset" aria-hidden="true"></i>
+                </div>
+                <div class="mpdz-card-heading">
+                    <span class="mpdz-card-eyebrow">@messageslocalizer["Mpdz_Card05_Eyebrow"].Value</span>
+                    <h2 class="mpdz-card-title">@messageslocalizer["Mpdz_Card05_Title"].Value</h2>
+                </div>
+                <div class="mpdz-card-num" aria-hidden="true">05</div>
+            </header>
+
+            <div class="mpdz-card-body mpdz-card-body--two-col">
+                <p class="mpdz-text">
+                    @messageslocalizer["Mpdz_Card05_Text1"].Value
+                </p>
+                <p class="mpdz-text">
+                    @messageslocalizer["Mpdz_Card05_Text2"].Value
+                </p>
+            </div>
+        </article>
 
     </div>
 </section>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
-<script>
-    // Add hover effects for buttons
-    document.addEventListener('DOMContentLoaded', function () {
-        const buttons = document.querySelectorAll('.register-link, .thm-btnrg, a[href*="marches-publics"]');
-        buttons.forEach(button => {
-            button.addEventListener('mouseenter', function () {
-                this.style.transform = 'translateY(-2px)';
-                this.style.boxShadow = '0 8px 25px rgba(65, 193, 186, 0.3)';
-            });
 
-            button.addEventListener('mouseleave', function () {
-                this.style.transform = 'translateY(0)';
-                this.style.boxShadow = 'none';
-            });
-        });
 
-        // Add hover effects for cards
-        const cards = document.querySelectorAll('.info-card, .intro-card');
-        cards.forEach(card => {
-            card.addEventListener('mouseenter', function () {
-                this.style.transform = 'translateY(-5px)';
-            });
 
-            card.addEventListener('mouseleave', function () {
-                this.style.transform = 'translateY(0)';
-            });
-        });
-    });</script>
+

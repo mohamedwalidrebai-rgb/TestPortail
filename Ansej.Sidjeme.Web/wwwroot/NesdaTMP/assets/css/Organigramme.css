@@ -1,0 +1,146 @@
+/*
+ * organigramme.css
+ * Depends on: variables.css, init.css, buttons.css
+ */
+
+/* ── Section wrapper ── */
+.org-chart-section {
+    position: relative;
+    width: 100%;
+    background: var(--gradient-bg);
+    padding: 5rem 2rem 4rem;
+    overflow: hidden;
+    color: var(--text-hi);
+    font-family: var(--font-sans);
+}
+
+/* ── Background grid ── */
+.org-chart-section .bg-grid {
+    position: absolute; inset: 0;
+    background-image:
+        linear-gradient(rgba(65,193,186,0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(65,193,186,0.045) 1px, transparent 1px);
+    background-size: 52px 52px;
+    mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.5) 10%,
+        rgba(0,0,0,0.5) 90%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.5) 10%,
+        rgba(0,0,0,0.5) 90%, transparent 100%);
+    z-index: 0; pointer-events: none;
+}
+
+/* Noise overlay */
+.org-chart-section::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: 0.25;
+}
+
+/* ── Container ── */
+.org-chart-container {
+    position: relative; z-index: 1;
+    max-width: 1160px; margin: 0 auto;
+    display: flex; flex-direction: column; gap: 5rem;
+}
+
+/* ── Page header ── */
+.org-chart-header {
+    text-align: center;
+}
+
+.org-chart-eyebrow {
+    font-size: 10px; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--teal);
+    font-weight: 500; margin-bottom: 0.6rem; opacity: 0.85;
+}
+
+.org-chart-title {
+    font-family: var(--font-serif);
+    font-size: clamp(24px, 3.5vw, 42px);
+    font-weight: 700; color: var(--text-hi);
+    line-height: 1.15; margin-bottom: 0.8rem;
+}
+.org-chart-title em { font-style: italic; color: var(--teal); }
+
+.org-chart-meta {
+    font-size: 12px; color: var(--text-muted);
+    letter-spacing: 0.5px; line-height: 1.6;
+    max-width: 600px; margin: 0 auto;
+}
+
+/* ── Divider ── */
+.org-chart-divider {
+    display: flex; align-items: center; gap: 1.5rem;
+}
+.org-chart-divider-line {
+    flex: 1; height: 1px;
+}
+.org-chart-divider-line.l { background: linear-gradient(90deg, transparent, rgba(65,193,186,0.30)); }
+.org-chart-divider-line.r { background: linear-gradient(90deg, rgba(65,193,186,0.30), transparent); }
+.org-chart-divider-label {
+    font-size: 11px; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--teal); font-weight: 600; white-space: nowrap;
+}
+
+/* ── Chart block (wraps label + SVG) ── */
+.org-chart-block {
+    display: flex; flex-direction: column; gap: 1.5rem;
+}
+
+.org-chart-block-label {
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+    color: rgba(65,193,186,0.70); font-weight: 500;
+}
+
+.org-chart-block-title {
+    font-size: 20px; font-weight: 700; color: var(--text-hi);
+    margin-bottom: 0.3rem;
+}
+.org-chart-block-title em { font-style: italic; color: var(--teal); }
+
+.org-chart-block-desc {
+    font-size: 13px; color: var(--text-dim); line-height: 1.7;
+    max-width: 680px;
+}
+
+/* ── SVG card wrapper ── */
+.org-chart-card {
+    position: relative;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--teal-border);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    transition: border-color 0.3s;
+}
+.org-chart-card:hover {
+    border-color: var(--teal-border-hi);
+}
+.org-chart-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(65,193,186,0.55), transparent);
+    z-index: 2;
+}
+
+.org-chart-card svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* ── Breadcrumb ── */
+.org-chart-breadcrumb {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 11px; color: var(--text-muted); letter-spacing: 1px;
+}
+.org-chart-breadcrumb a {
+    color: rgba(65,193,186,0.70); text-decoration: none; transition: color 0.2s;
+}
+.org-chart-breadcrumb a:hover { color: var(--teal); }
+.org-chart-breadcrumb-sep { color: rgba(65,193,186,0.30); }
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+    .org-chart-section  { padding: 3rem 1rem 2.5rem; }
+    .org-chart-container { gap: 3rem; }
+}

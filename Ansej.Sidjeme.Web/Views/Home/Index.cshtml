@@ -1,9 +1,98 @@
-﻿@model List<Ansej.Sidjeme.Domain.Entities.Article>
+﻿@using Microsoft.AspNetCore.Mvc.Localization
 
-@inject IStringLocalizer<Menu> menulocalizer
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
-@if (System.Threading.Thread.CurrentThread.CurrentCulture.Name == "ar-DZ")
+@model List<Ansej.Sidjeme.Domain.Entities.Article>
+@section head {
+
+    <link href="~/NesdaTMP/assets/css/home-sections.css" asp-append-version="true" rel="stylesheet">
+    <link href="~/NesdaTMP/assets/css/hero-carousel.css" asp-append-version="true" rel="stylesheet">
+    
+     
+}
+@section Scripts {
+    <script src="~/NesdaTMP/assets/js/hero-carousel.js" asp-append-version="true"></script>
+    <script>
+/* ── Steps: scroll-triggered card reveal ── */
+(function () {
+    const cards = document.querySelectorAll('.hm-step-card');
+    const bar   = document.getElementById('progressBar');
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => entry.target.classList.add('visible'), i * 80);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+
+    cards.forEach(c => observer.observe(c));
+
+    /* scroll progress bar */
+    window.addEventListener('scroll', () => {
+        const doc  = document.documentElement;
+        const pct  = (doc.scrollTop / (doc.scrollHeight - doc.clientHeight)) * 100;
+        if (bar) bar.style.width = pct + '%';
+    });
+})();
+
+/* ── Services carousel (mobile) ── */
+(function () {
+    const sc   = document.getElementById('hm-sc');
+    const prev = document.getElementById('hm-prev');
+    const next = document.getElementById('hm-next');
+    const dots = document.querySelectorAll('.hm-srv-dot');
+    if (!sc) return;
+
+    const total = sc.querySelectorAll('.hm-scroll-page').length;
+    let cur = 0;
+
+    function goTo(i) {
+        cur = Math.max(0, Math.min(i, total - 1));
+        sc.scrollTo({ left: cur * sc.offsetWidth, behavior: 'smooth' });
+        dots.forEach((d, idx) => d.classList.toggle('active', idx === cur));
+        prev.disabled = cur === 0;
+        next.disabled = cur === total - 1;
+    }
+
+    prev.addEventListener('click', () => goTo(cur - 1));
+    next.addEventListener('click', () => goTo(cur + 1));
+    dots.forEach(d => d.addEventListener('click', () => goTo(+d.dataset.i)));
+
+    /* dot clicks from data attribute */
+    sc.addEventListener('scroll', () => {
+        const i = Math.round(sc.scrollLeft / sc.offsetWidth);
+        if (i !== cur) { cur = i; dots.forEach((d,idx) => d.classList.toggle('active', idx === cur)); prev.disabled = cur === 0; next.disabled = cur === total - 1; }
+    }, { passive: true });
+})();
+
+/* ── FAQ accordion ── */
+document.querySelectorAll('.hm-faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const item   = btn.closest('.hm-faq-item');
+        const answer = item.querySelector('.hm-faq-answer');
+        const isOpen = item.classList.contains('open');
+
+        document.querySelectorAll('.hm-faq-item').forEach(i => {
+            i.classList.remove('open');
+            i.querySelector('.hm-faq-answer').style.maxHeight = null;
+            i.querySelector('.hm-faq-question').setAttribute('aria-expanded','false');
+        });
+
+        if (!isOpen) {
+            item.classList.add('open');
+            answer.style.maxHeight = answer.scrollHeight + 'px';
+            btn.setAttribute('aria-expanded','true');
+        }
+    });
+});
+</script>
+    
+
+    
+}
+
+@*@if (System.Threading.Thread.CurrentThread.CurrentCulture.Name == "ar-DZ")
 {
     <link href="~/css/PrincipalAr.css" rel="stylesheet">
 }
@@ -11,701 +100,821 @@ else
 {
     <link href="~/css/PrincipalEn.css" rel="stylesheet">
 }
-
-
-
-<!-- Hero Section -->
-<section id="hero" class="hero section dark-background">
-
-    <div class="hero-container">
-        <video autoplay="" muted="" loop="" playsinline="" class="video-background">
-            <source src="~/NesdaTMP/assets/img/education/video-2.mp4" type="video/mp4">
-        </video>
-        <div class="overlay"></div>
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-7" data-aos="zoom-out" data-aos-delay="100">
-                    <div class="hero-content">
-                        <h1> @localizer["Agence"]   <span style="color: #41c1ba;">NESDA</span> </h1>
-                        <p>@localizer["bienvenue"]</p>
-                        <div class="cta-buttons">
-                            <a href="#services" class="btn-primary">@messageslocalizer["Nosservices"]</a>
-
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="event-ticker">
-        <div class="container">
-
-        </div>
-    </div>
-
-</section><!-- /Hero Section -->
-<!-- About Section -->
-<section id="about" class="about section">
-
-    <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row mb-5">
-            <div class="col-lg-6 pe-lg-5" data-aos="fade-right" data-aos-delay="200">
-                <br />
-                <br />
-                <br />
-                <br />
-                <br />
-                <h2 class="display-6 fw-bold mb-4"> <span>@messageslocalizer["Àpropos"]</span></h2>
-                <br />
-                <br />
-                <p class="lead mb-4">@messageslocalizer["Aproposdetails"]</p>
-
-            </div>
-            <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
-                <div class="image-stack">
-                    <div class="image-stack-item image-stack-item-top" data-aos="zoom-in" data-aos-delay="400">
-                        <img src="~/NesdaTMP/assets/img/education/www.jpg" alt="Nesda" class="img-fluid rounded-4 shadow-lg">
-                    </div>
-                    <div class="image-stack-item image-stack-item-bottom" data-aos="zoom-in" data-aos-delay="500">
-                        <img src="~/NesdaTMP/assets/img/education/www2.jpg" alt="Nesda2" class="img-fluid rounded-4 shadow-lg">
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="row mission-vision-row g-4">
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-                <div class="value-card h-100">
-                    <div class="card-icon">
-                        <i class="bi bi-mortarboard"></i>
-                    </div>
-                    <h3>@messageslocalizer["FORMATION"]</h3>
-                    <p>@messageslocalizer["FORMATIONDETAILS"]</p>
-                </div>
-            </div>
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-                <div class="value-card h-100">
-                    <div class="card-icon">
-                        <i class="bi bi-people"></i>
-                    </div>
-                    <h3>@messageslocalizer["ACCOMPAGNEMENT"]</h3>
-                    <p> @messageslocalizer["ACCOMPAGNEMENTDETAILS"]</p>
-                </div>
-            </div>
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
-                <div class="value-card h-100">
-                    <div class="card-icon">
-                        <i class="bi bi-bank"></i>
-                    </div>
-                    <h3>@messageslocalizer["Financement"]</h3>
-                    <p>@messageslocalizer["FINANCEMENTDETAIS"]</p>
-                </div>
-            </div>
-        </div>
-        <br />
-        <div>
-            <p class="lead mb-4">  @messageslocalizer["AproposD2"]</p>
-            <p class="lead mb-4">  @messageslocalizer["AproposD3"]</p>
-
-        </div>
-
-    </div>
-
-</section><!-- /About Section -->
-<!-- Alumni Section -->
-<section id="alumni" class="alumni section">
-
-    <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-
-
-        <div class="alumni-engagement">
-            <div class="section-header text-center" data-aos="fade-up" data-aos-delay="200">
-                <h3> @messageslocalizer["Etapes"]</h3>
-                <p>@messageslocalizer["NesdaNomination"]</p>
-            </div>
-
-            <div class="engagement-cards">
-                <div class="row">
-                    <div class="col-lg-2 col-md-6" data-aos="fade-up" data-aos-delay="300">
-                        <div class="engagement-card">
-                            <div class="card-icon">
-                                <i class="bi bi-mortarboard"></i>
-                            </div>
-                            <h4>@messageslocalizer["FORMATION"]</h4>
-
-                        </div>
-                    </div>
-
-                    <div class="col-lg-2 col-md-6" data-aos="fade-up" data-aos-delay="300">
-                        <div class="engagement-card">
-                            <div class="card-icon">
-                                <i class="bi bi-person-plus"></i>
-                            </div>
-                            <h4>@messageslocalizer["Inscription"]</h4>
-
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-md-6" data-aos="fade-up" data-aos-delay="300">
-                        <div class="engagement-card">
-                            <div class="card-icon">
-                                <i class="bi bi-clipboard-check"></i>
-                            </div>
-                            <h4>@messageslocalizer["Scoring"]</h4>
-
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-md-6" data-aos="fade-up" data-aos-delay="300">
-                        <div class="engagement-card">
-                            <div class="card-icon">
-                                <i class="bi bi-bar-chart-line"></i>
-                            </div>
-                            <h4>@messageslocalizer["Evaluation"]</h4>
-
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-md-6" data-aos="fade-up" data-aos-delay="300">
-                        <div class="engagement-card">
-                            <div class="card-icon">
-                                <i class="bi bi-cash-stack"></i>
-                            </div>
-                            <h4>@messageslocalizer["Financement"]</h4>
-
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-md-6" data-aos="fade-up" data-aos-delay="300">
-                        <div class="engagement-card">
-                            <div class="card-icon">
-                                <i class="bi bi-rocket"></i>
-                            </div>
-                            <h4>@messageslocalizer["Lancement"]</h4>
-
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <section id="services">
-
-
-            <div class="notable-alumni">
-                <div class="section-header text-center" data-aos="fade-up" data-aos-delay="200">
-                    <h3>@menulocalizer["ServicesDigitaux"]</h3>
-                    <p>@messageslocalizer["ServicesdigitauxDetail"]</p>
-                </div>
-
-                <div class="row">
-                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
-                        <a href="https://myproject.nesda.dz/Home/Inscrire" target="_blank">
-                            <div class="alumni-profile">
-                                <div class="profile-header">
-                                    <div class="profile-img">
-                                        <img src="~/NesdaTMP/assets/img/NesdaImg/Inscription.jpg" alt="NesdaInscription" class="img-fluid">
-                                    </div>
-
-                                </div>
-                                <div class="profile-body">
-                                    <h4>@messageslocalizer["Inscriptionenligne"]</h4>
-                                </div>
-
-                            </div>
-                        </a>
-                    </div>
-
-                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
-                        <a href="https://myproject.nesda.dz/EspacePromoteur/SuiviDossier" target="_blank">
-
-                            <div class="alumni-profile">
-                                <div class="profile-header">
-                                    <div class="profile-img">
-                                        <img src="~/NesdaTMP/assets/img/NesdaImg/suivi.jpg" alt="NesdaSuivi" class="img-fluid">
-                                    </div>
-
-                                </div>
-                                <div class="profile-body">
-                                    <h4>@messageslocalizer["Suivivotredemande"]</h4>
-                                </div>
-
-                            </div>
-                        </a>
-                    </div>
-
-
-                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
-                        <a href="https://nesda.ufc.dz/login/index.php" target="_blank">
-                            <div class="alumni-profile">
-                                <div class="profile-header">
-                                    <div class="profile-img">
-                                        <img src="~/NesdaTMP/assets/img/NesdaImg/formation.jpg" alt="NesdaFormation" class="img-fluid">
-                                    </div>
-
-                                </div>
-                                <div class="profile-body">
-                                    <h4>@messageslocalizer["Formationenligne"]</h4>
-                                </div>
-
-                            </div>
-                        </a>
-                    </div>
-
-                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
-                        <a href="https://business.nesda.dz/" target="_blank">
-                            <div class="alumni-profile">
-                                <div class="profile-header">
-                                    <div class="profile-img">
-                                        <img src="~/NesdaTMP/assets/img/NesdaImg/LogoBusinessHub.PNG" alt="BusinessHub" class="img-fluid">
-                                    </div>
-
-                                </div>
-                                <div class="profile-body">
-                                    <h4>small Business Hub</h4>
-                                </div>
-
-                            </div>
-                        </a>
-                    </div>
-
-                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
-                        <a href="https://watani.nesda.dz/" target="_blank">
-                            <div class="alumni-profile">
-                                <div class="profile-header">
-                                    <div class="profile-img">
-                                        <img src="~/NesdaTMP/assets/img/NesdaImg/logoTawtin.png" alt="tawtin" class="img-fluid">
-                                    </div>
-
-                                </div>
-                                <div class="profile-body">
-                                    <h4>@messageslocalizer["Tawtin"]</h4>
-                                </div>
-
-                            </div>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-        </section>
-    </div>
-
-
-</section>
-
-
-<!-- Recent News Section -->
-<section id="recent-news" class="recent-news section">
-
-    <!-- Section Title -->
-    <div class="container section-title" data-aos="fade-up">
-        <h2>    @messageslocalizer["Actualités"]    </h2>
-        <p>@messageslocalizer["Lesmisesàjourrécentes"]</p>
-    </div><!-- End Section Title -->
-
-    <div class="container">
-
-        <div class="row gy-4">
-
-            @if (Model != null && Model.Any())
-            {
-                @await Html.PartialAsync("~/Views/Article/PagedArticlesPartial.cshtml", Model)
-            }
-            else
-            {
-                <div class="no-articles text-center">
-                    <i class="bi bi-newspaper fs-1"></i>
-                    <h3 class="empty-state-title mt-3">لا توجد مقالات متاحة حالياً</h3>
-                    <p>سيتم نشر الأخبار والمستجدات قريباً</p>
-                </div>
-            }
-
-        </div><!-- End recent posts list -->
-
-    </div>
-    <br />
-    <br />
-    <div style="text-align: center;">
-        <a asp-controller="Article" asp-action="Paged" class="btn btn-lg"
-           style="background-color: var(--accent-color);
-              color: var(--contrast-color);
-              padding: 0.75rem 2rem;
-              border-radius: 25px;
-              text-decoration: none;
-              font-weight: 600;
-              transition: all 0.3s ease;">
-            @messageslocalizer["lireSuite"]
-        </a>
-    </div>
-</section><!-- /Recent News Section -->
-
-
-<section id="campus-facilities" class="campus-facilities section">
-    <div class="container" data-aos="fade-up" data-aos-delay="100">
-        <!-- Introduction -->
-        <div class="intro-row">
-            <div class="row align-items-center">
-                <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
-                    <div class="intro-content">
-                        <h2 class="fw-bold">Impact 70</h2>
-                        <p>@messageslocalizer["Impact70Details"]</p>
-
-                    </div>
-                    <br />
-                    <a asp-controller="Home" asp-action="Impact70" class="thm-btn about-one__btn">@messageslocalizer["lireSuite"] </a>
-
-                </div>
-                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
-                    <div class="intro-image-container">
-                        <div class="intro-image main-image">
-                            <img src="~/NesdaTMP/assets/img/NesdaImg/impact2.jpg" alt="impact70-1" class="img-fluid rounded">
-                        </div>
-                        <div class="intro-image accent-image">
-                            <img src="~/NesdaTMP/assets/img/NesdaImg/impact1.jpg" alt="impact70-2" class="img-fluid rounded">
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-</section>
-
-
-<section id="campus-facilities" class="campus-facilities section">
-
-    <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <!-- Introduction -->
-        <div class="intro-row">
-            <div class="row align-items-center">
-                <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
-                    <div class="intro-content">
-                        <h2 class="fw-bold">@localizer["CentreComunication"]  </h2>
-                        <p class="lead">@messageslocalizer["CentreComunicationD1"] </p>
-                        <p class="lead">@messageslocalizer["CentreComunicationD2"]</p>
-                        <div class="stats-container">
-
-                            <div class="stat-item">
-                                <span class="stat-number">0770 03 30 33 </span>
-                                <span class="stat-label">@messageslocalizer["ContactUs"]</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
-                    <div class="intro-image-container">
-                        <div class="intro-image main-image">
-                            <img src="~/NesdaTMP/assets/img/NesdaImg/call-center.jpg" alt="call center" class="img-fluid rounded">
-                        </div>
-                        <div class="intro-image accent-image">
-                            <img src="~/NesdaTMP/assets/img/NesdaImg/call-center2.jpg" alt="call center nesda" class="img-fluid rounded">
-                        </div>
-
-
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Facilities Tabs -->
-        <!-- Campus Gallery -->
-        <!-- Campus Map -->
-
-    </div>
-
-</section><!-- /Campus Facilities Section -->
-
-
-
-
-<section class="faq">
-    <div class="container">
-        <!-- Header Section -->
-        <div class="row justify-content-center">
-            <div class="col-lg-8 text-center">
-                <h2 class="display-6 fw-bold mb-4">
-                    @localizer["question"]   <span>@localizer["frequente"]</span>
-                </h2>
-                <p class="lead mb-5">
-                    @messageslocalizer["reponse"]
-                </p>
-            </div>
-        </div>
-
-
-
-        <!-- FAQ Items -->
-        <div class="row justify-content-center">
-            <div class="col-lg-10">
-
-                <!-- FAQ Item 1 -->
-                <div class="faq-item" onclick="toggleFaq(this)">
-                    <button class="faq-question">
-                        <h5>  @messageslocalizer["Q1"] </h5>
-                        <div class="faq-icon">
-                            <i class="fas fa-chevron-down"></i>
-                        </div>
-                    </button>
-                    <div class="faq-answer">
-                        <p>
-                            @messageslocalizer["R1"]
-                        </p>
-                    </div>
-                </div>
-
-                <!-- FAQ Item 2 -->
-                <div class="faq-item" onclick="toggleFaq(this)">
-                    <button class="faq-question">
-                        <h5>@messageslocalizer["Q2"] </h5>
-                        <div class="faq-icon">
-                            <i class="fas fa-chevron-down"></i>
-                        </div>
-                    </button>
-                    <div class="faq-answer">
-                        <p> @messageslocalizer["R2"] </p>
-                    </div>
-                </div>
-
-                <!-- FAQ Item 3 -->
-                <div class="faq-item" onclick="toggleFaq(this)">
-                    <button class="faq-question">
-                        <h5>@messageslocalizer["Q3"] </h5>
-                        <div class="faq-icon">
-                            <i class="fas fa-chevron-down"></i>
-                        </div>
-                    </button>
-                    <div class="faq-answer">
-                        <p>@messageslocalizer["R3"]</p>
-                    </div>
-                </div>
-
-                <!-- FAQ Item 4 -->
-                <div class="faq-item" onclick="toggleFaq(this)">
-                    <button class="faq-question">
-                        <h5>@messageslocalizer["Q4"] </h5>
-                        <div class="faq-icon">
-                            <i class="fas fa-chevron-down"></i>
-                        </div>
-                    </button>
-                    <div class="faq-answer">
-                        <p>@messageslocalizer["R4"]</p>
-                    </div>
-                </div>
-
-                <!-- FAQ Item 5 -->
-                <div class="faq-item" onclick="toggleFaq(this)">
-                    <button class="faq-question">
-                        <h5>@messageslocalizer["Q5"] </h5>
-                        <div class="faq-icon">
-                            <i class="fas fa-chevron-down"></i>
-                        </div>
-                    </button>
-                    <div class="faq-answer">
-                        <p>@messageslocalizer["R5"]</p>
-                    </div>
-                </div>
-
-                <!-- FAQ Item 6 -->
-                <div class="faq-item" onclick="toggleFaq(this)">
-                    <button class="faq-question">
-                        <h5>@messageslocalizer["Q6"]  </h5>
-                        <div class="faq-icon">
-                            <i class="fas fa-chevron-down"></i>
-                        </div>
-                    </button>
-                    <div class="faq-answer">
-                        <p>@messageslocalizer["R6"]</p>
-                    </div>
-                </div>
-
-                <!-- FAQ Item 7 -->
-                <div class="faq-item" onclick="toggleFaq(this)">
-                    <button class="faq-question">
-                        <h5>@messageslocalizer["Q7"]   </h5>
-                        <div class="faq-icon">
-                            <i class="fas fa-chevron-down"></i>
-                        </div>
-                    </button>
-                    <div class="faq-answer">
-                        <p>@messageslocalizer["R7"] </p>
-                    </div>
-                </div>
-
-                <!-- FAQ Item 8 -->
-                <div class="faq-item" onclick="toggleFaq(this)">
-                    <button class="faq-question">
-                        <h5>@messageslocalizer["Q8"]  </h5>
-                        <div class="faq-icon">
-                            <i class="fas fa-chevron-down"></i>
-                        </div>
-                    </button>
-                    <div class="faq-answer">
-                        <p> @messageslocalizer["R8"]</p>
-                    </div>
-                </div>
-
-                <!-- FAQ Item 9 -->
-                <div class="faq-item" onclick="toggleFaq(this)">
-                    <button class="faq-question">
-                        <h5>@messageslocalizer["Q9"]  </h5>
-                        <div class="faq-icon">
-                            <i class="fas fa-chevron-down"></i>
-                        </div>
-                    </button>
-                    <div class="faq-answer">
-                        <p>@messageslocalizer["R9"]</p>
-                    </div>
-                </div>
-                <!-- FAQ Item 10 -->
-                <div class="faq-item" onclick="toggleFaq(this)">
-                    <button class="faq-question">
-                        <h5>@messageslocalizer["Q10"]  </h5>
-                        <div class="faq-icon">
-                            <i class="fas fa-chevron-down"></i>
-                        </div>
-                    </button>
-                    <div class="faq-answer">
-                        <p>@messageslocalizer["R10"]</p>
-                    </div>
-                </div>
-                <!-- FAQ Item 11 -->
-                <div class="faq-item" onclick="toggleFaq(this)">
-                    <button class="faq-question">
-                        <h5>@messageslocalizer["Q11"]  </h5>
-                        <div class="faq-icon">
-                            <i class="fas fa-chevron-down"></i>
-                        </div>
-                    </button>
-                    <div class="faq-answer">
-                        <p>@messageslocalizer["R11"]</p>
-                    </div>
-                </div>
-                <!-- FAQ Item 12 -->
-                <div class="faq-item" onclick="toggleFaq(this)">
-                    <button class="faq-question">
-                        <h5>@messageslocalizer["Q12"]  </h5>
-                        <div class="faq-icon">
-                            <i class="fas fa-chevron-down"></i>
-                        </div>
-                    </button>
-                    <div class="faq-answer">
-                        <p>@messageslocalizer["R12"]</p>
-                    </div>
-                </div>
-                <!-- FAQ Item 13 -->
-                <div class="faq-item" onclick="toggleFaq(this)">
-                    <button class="faq-question">
-                        <h5>@messageslocalizer["Q13"]  </h5>
-                        <div class="faq-icon">
-                            <i class="fas fa-chevron-down"></i>
-                        </div>
-                    </button>
-                    <div class="faq-answer">
-                        <p>@messageslocalizer["R13"]</p>
-                    </div>
-                </div>
-                <!-- FAQ Item 14 -->
-                <div class="faq-item" onclick="toggleFaq(this)">
-                    <button class="faq-question">
-                        <h5>@messageslocalizer["Q14"]  </h5>
-                        <div class="faq-icon">
-                            <i class="fas fa-chevron-down"></i>
-                        </div>
-                    </button>
-                    <div class="faq-answer">
-                        <p>@messageslocalizer["R14"]</p>
-                    </div>
-                </div>
-                <!-- FAQ Item 15 -->
-                <div class="faq-item" onclick="toggleFaq(this)">
-                    <button class="faq-question">
-                        <h5>@messageslocalizer["Q15"]  </h5>
-                        <div class="faq-icon">
-                            <i class="fas fa-chevron-down"></i>
-                        </div>
-                    </button>
-                    <div class="faq-answer">
-                        <p>@messageslocalizer["R15"]</p>
-                    </div>
-                </div>
-                <!-- FAQ Item 16 -->
-                <div class="faq-item" onclick="toggleFaq(this)">
-                    <button class="faq-question">
-                        <h5>@messageslocalizer["Q16"]  </h5>
-                        <div class="faq-icon">
-                            <i class="fas fa-chevron-down"></i>
-                        </div>
-                    </button>
-                    <div class="faq-answer">
-                        <p>@messageslocalizer["R16"]</p>
-                    </div>
-                </div>
-                <!-- FAQ Item 17 -->
-                <div class="faq-item" onclick="toggleFaq(this)">
-                    <button class="faq-question">
-                        <h5>@messageslocalizer["Q17"]  </h5>
-                        <div class="faq-icon">
-                            <i class="fas fa-chevron-down"></i>
-                        </div>
-                    </button>
-                    <div class="faq-answer">
-                        <p>@messageslocalizer["R17"]  </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Contact CTA -->
-        <div class="row justify-content-center mt-5">
-            <div class="col-lg-8 text-center">
-                <div class="value-card" style="background-color: var(--surface-color); border-radius: 15px; padding: 2rem; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);">
-                    <div class="card-icon" style="width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; background-color: color-mix(in srgb, var(--accent-color), transparent 90%); border-radius: 50%; margin: 0 auto 1.5rem;">
-                        <i class="fas fa-envelope" style="font-size: 1.75rem; color: var(--accent-color);"></i>
-                    </div>
-                    <h3 style="margin-bottom: 1rem; font-size: 1.5rem; font-weight: 700; color: var(--heading-color);"> @messageslocalizer["responseNotFound"]</h3>
-                    <p style="margin-bottom: 1.5rem; color: color-mix(in srgb, var(--default-color), transparent 20%);">@messageslocalizer["askUs"] </p>
-                    <a asp-controller="Contactus" asp-action="Index" id="Contact" class="btn btn-lg" style="background-color: var(--accent-color); color: var(--contrast-color); padding: 0.75rem 2rem; border-radius: 25px; text-decoration: none; font-weight: 600; transition: all 0.3s ease;">
-                        @localizer["ContactUs"]
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Campus Facilities Section -->
-
-
-@section scripts {
-    <script>
-        function toggleFaq(element) {
-            // Close all other FAQ items
-            const allFaqItems = document.querySelectorAll('.faq-item');
-            allFaqItems.forEach(item => {
-                if (item !== element) {
-                    item.classList.remove('active');
-                }
-            });
-
-            // Toggle the clicked item
-            element.classList.toggle('active');
-        }
-
-        // Add hover effects for buttons
-        document.addEventListener('DOMContentLoaded', function () {
-            const ctaButton = document.getElementById('Contact');
-            if (ctaButton) {
-                ctaButton.addEventListener('mouseenter', function () {
-                    this.style.transform = 'translateY(-2px)';
-                    this.style.boxShadow = '0 8px 25px rgba(65, 193, 186, 0.3)';
-                });
-
-                ctaButton.addEventListener('mouseleave', function () {
-                    this.style.transform = 'translateY(0)';
-                    this.style.boxShadow = 'none';
-                });
-            }
-        });
-    </script>
+*@
+
+
+@{
+    // 1. On extrait TOUS les articles valides UNE SEULE FOIS en mémoire (.ToList())
+    var allValidArticles = Model?.Where(a => a != null && !a.IsDeleted && a.IsPublished)
+                                .OrderByDescending(a => a.IsPinned)
+                                .ThenByDescending(a => a.CreatedAt)
+                                .ToList() ?? new();
+
+        var allValidLatestArticles = Model?.Where(a => a != null && !a.IsDeleted && a.IsPublished)
+                                .OrderByDescending(a => a.CreatedAt)
+                                .ToList() ?? new();
+    // 2. On distribue les données aux deux sections à partir de cette liste en mémoire
+    var heroArticles = allValidArticles.Take(4).ToList();
+    
+    // Pour le carrousel du bas (les 6 derniers)
+    var carouselArticles = allValidLatestArticles.Take(6).ToList(); 
 }
+
+@if (heroArticles.Any())
+{
+    <section id="hero" class="hc-section" aria-label="@messageslocalizer["FeaturedArticles"]">
+
+        <div class="hc-overlay"    aria-hidden="true"></div>
+        <div class="hc-grid"       aria-hidden="true"></div>
+        <div class="hc-scanlines"  aria-hidden="true"></div>
+        <div class="hc-vline-l"    aria-hidden="true"></div>
+        <div class="hc-vline-r"    aria-hidden="true"></div>
+        <div class="hc-line-top"   aria-hidden="true"></div>
+        <div class="hc-line-bot"   aria-hidden="true"></div>
+
+        <div class="hc-corner tl" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none"><path d="M2 14 L2 2 L14 2" stroke="rgba(65,193,186,0.6)" stroke-width="1.5" stroke-linecap="round"/><circle cx="2" cy="2" r="1.5" fill="#41c1ba" opacity="0.7"/></svg>
+        </div>
+        <div class="hc-corner tr" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none"><path d="M2 14 L2 2 L14 2" stroke="rgba(65,193,186,0.6)" stroke-width="1.5" stroke-linecap="round"/><circle cx="2" cy="2" r="1.5" fill="#41c1ba" opacity="0.7"/></svg>
+        </div>
+        <div class="hc-corner bl" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none"><path d="M2 14 L2 2 L14 2" stroke="rgba(65,193,186,0.6)" stroke-width="1.5" stroke-linecap="round"/><circle cx="2" cy="2" r="1.5" fill="#41c1ba" opacity="0.7"/></svg>
+        </div>
+        <div class="hc-corner br" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none"><path d="M2 14 L2 2 L14 2" stroke="rgba(65,193,186,0.6)" stroke-width="1.5" stroke-linecap="round"/><circle cx="2" cy="2" r="1.5" fill="#41c1ba" opacity="0.7"/></svg>
+        </div>
+
+        <div class="hc-sys-badge" aria-hidden="true">
+            <span class="hc-sys-dot"></span>
+            <span class="hc-sys-label">NESDA // NEWS</span>
+            <span class="hc-sys-time" id="hcClock"></span>
+        </div>
+
+        <div class="hc-track" id="hcTrack" aria-live="polite">
+            @for (int i = 0; i < heroArticles.Count; i++)
+            {
+                var article = heroArticles[i];
+                var isActive = i == 0 ? "active" : "";
+                var imageUrl = string.IsNullOrWhiteSpace(article.ImageUrl) 
+                             ? "/NesdaTMP/assets/img/default-article.jpg" 
+                             : article.ImageUrl;
+                             
+                var category = article.IsPinned 
+                             ? messageslocalizer["Pinned"].Value 
+                             : messageslocalizer["LatestArticles"].Value;
+
+                <article class="hc-slide @isActive"
+                         data-img="@imageUrl"
+                         data-cat="@category"
+                         data-date="@article.CreatedAt.ToString("dd MMMM yyyy")">
+                         
+                    <a asp-controller="Article" 
+                       asp-action="View" 
+                       asp-route-id="@article.Id" 
+                       class="hc-slide-link" 
+                       tabindex="-1" 
+                       aria-hidden="true"></a>
+                       
+                    <h2 class="hc-slide-title">
+                        @article.Title
+                    </h2>
+                </article>
+            }
+        </div>
+
+        <div class="hc-ui">
+            <div class="hc-meta">
+                <div class="hc-meta-eyebrow">
+                    <span class="hc-meta-dot"  aria-hidden="true"></span>
+                    <span class="hc-meta-cat"  id="hcCat"></span>
+                    <span class="hc-meta-sep"  aria-hidden="true"></span>
+                    <span class="hc-meta-date" id="hcDate"></span>
+                </div>
+                <a href="#" class="hc-read-btn" id="hcReadBtn" aria-label="@messageslocalizer["ReadArticle"]">
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    @messageslocalizer["ReadArticle"]
+                </a>
+            </div>
+
+            <div class="hc-nav">
+                <div class="hc-progress" aria-hidden="true">
+                    <div class="hc-progress-fill" id="hcProgress"></div>
+                </div>
+
+                <div class="hc-counter" id="hcCounter" aria-live="polite">
+                    <span class="hc-counter-cur" id="hcCur">01</span>
+                    <span class="hc-counter-sep">/</span>
+                    <span class="hc-counter-tot" id="hcTot">@heroArticles.Count.ToString("D2")</span>
+                </div>
+
+                <div class="hc-btns">
+                    <button class="hc-btn" id="hcPrev" aria-label="@messageslocalizer["PreviousArticle"]">
+                        <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                    </button>
+                    <button class="hc-btn" id="hcNext" aria-label="@messageslocalizer["NextArticle"]">
+                        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <div class="hc-dots" id="hcDots" role="tablist" aria-label="Article indicators"></div>
+            </div>
+        </div>
+
+        <div class="hc-gradient-bot" aria-hidden="true"></div>
+    </section>
+
+}
+<!-- About Section -->
+
+<section class="hm-section">
+
+    <div class="hm-bg-grid" aria-hidden="true"></div>
+    <div class="hm-glow-a"  aria-hidden="true"></div>
+    <div class="hm-glow-b"  aria-hidden="true"></div>
+    <div class="hm-lines"   aria-hidden="true"></div>
+
+    <div class="hm-container">
+        <div class="hm-layout">
+
+            <!-- Text col (left) -->
+            <div>
+                <div class="hm-eyebrow">
+                    <span class="hm-dot"></span>
+                    <span class="hm-eyebrow-text">@messageslocalizer["AboutEyebrow"]</span>
+                    <span class="hm-eyebrow-line"></span>
+                </div>
+                <p class="hm-subtitle">NESDA</p>
+                <h2 class="hm-title">@messageslocalizer["AboutAgency"]</h2>
+                <p class="hm-lead">@messageslocalizer["AboutAgencyDesc"]</p>
+            </div>
+
+            <!-- Image col (right) -->
+            <div class="hm-img-stack">
+                <div class="hm-img-frame">
+                    <div class="hm-corner tl" aria-hidden="true"></div>
+                    <div class="hm-corner tr" aria-hidden="true"></div>
+                    <div class="hm-corner bl" aria-hidden="true"></div>
+                    <div class="hm-corner br" aria-hidden="true"></div>
+
+                    <div class="hm-image-panel">
+                        <img src="/NesdaTMP/assets/img/education/www.jpg"
+                             alt="@messageslocalizer["NesdaAlt1"]"
+                             class="hm-img">
+                    </div>
+
+                    <div class="hm-badge" aria-hidden="true">
+                        <span class="hm-badge-dot"></span>
+                        @messageslocalizer["AboutAgency"]
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+<!-- ══════════════════════════════════════════════════
+separation 
+══════════════════════════════════════════════════ -->
+
+<div class="hm-section-divider">
+    <div class="hm-sdv-line"></div>
+    <div class="hm-sdv-node"></div>
+    <div class="hm-sdv-pulse"></div>
+    <div class="hm-sdv-node"></div>
+    <div class="hm-sdv-line"></div>
+</div>
+<!-- ══════════════════════════════════════════════════
+separation 
+══════════════════════════════════════════════════ -->
+
+
+<!-- ══════════════════════════════════════════════════
+     SECTION 0-A — PROCESS STEPS
+     ══════════════════════════════════════════════════ -->
+<section class="hm-steps-section">
+
+    <div class="hm-bg-grid"      aria-hidden="true"></div>
+    <div class="hm-glow-a" aria-hidden="true"></div>
+    <div class="hm-glow-b" aria-hidden="true"></div>
+    <div class="hm-lines"        aria-hidden="true"></div>
+    
+
+    <div class="hm-steps-inner">
+
+        
+
+            <div class="hm-eyebrow" style="justify-content:center;">
+                <span class="hm-dot"></span>
+                <span class="hm-eyebrow-text">@messageslocalizer["StepsProcess"]</span>
+                <span class="hm-dot"></span>
+            </div>
+        <h2 class="hm-steps-heading" id="sectionHeading">@messageslocalizer["StepsOurSteps"]</h2>
+
+        <div class="hm-steps-grid" id="stepsGrid">
+
+            @* Step 01 *@
+            <div class="hm-step-card">
+                <div class="hm-corner tl" aria-hidden="true"></div>
+                <div class="hm-corner tr" aria-hidden="true"></div>
+                <div class="hm-corner bl" aria-hidden="true"></div>
+                <div class="hm-corner br" aria-hidden="true"></div>
+                <div class="hm-step-num">01</div>
+                <div class="hm-step-icon"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i></div>
+                <h3 class="hm-step-title">@messageslocalizer["Training"]</h3>
+                <p class="hm-step-desc">@messageslocalizer["TrainingDesc"]</p>
+                <span class="hm-step-wm">01</span>
+                <div class="hm-connector-line"></div>
+                <div class="hm-connector-dot"></div>
+            </div>
+
+            @* Step 02 *@
+            <div class="hm-step-card">
+                <div class="hm-corner tl" aria-hidden="true"></div>
+                <div class="hm-corner tr" aria-hidden="true"></div>
+                <div class="hm-corner bl" aria-hidden="true"></div>
+                <div class="hm-corner br" aria-hidden="true"></div>
+                <div class="hm-step-num">02</div>
+                <div class="hm-step-icon"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></div>
+                <h3 class="hm-step-title">@messageslocalizer["Subscription"]</h3>
+                <p class="hm-step-desc">@messageslocalizer["SubscriptionDesc"]</p>
+                <span class="hm-step-wm">02</span>
+                <div class="hm-connector-line"></div>
+                <div class="hm-connector-dot"></div>
+            </div>
+
+            @* Step 03 *@
+            <div class="hm-step-card">
+                <div class="hm-corner tl" aria-hidden="true"></div>
+                <div class="hm-corner tr" aria-hidden="true"></div>
+                <div class="hm-corner bl" aria-hidden="true"></div>
+                <div class="hm-corner br" aria-hidden="true"></div>
+                <div class="hm-step-num">03</div>
+                <div class="hm-step-icon"><i class="bi bi-bar-chart-fill" aria-hidden="true"></i></div>
+                <h3 class="hm-step-title">@messageslocalizer["Scoring"]</h3>
+                <p class="hm-step-desc">@messageslocalizer["ScoringDesc"]</p>
+                <span class="hm-step-wm">03</span>
+            </div>
+
+            @* Step 04 *@
+            <div class="hm-step-card">
+                <div class="hm-corner tl" aria-hidden="true"></div>
+                <div class="hm-corner tr" aria-hidden="true"></div>
+                <div class="hm-corner bl" aria-hidden="true"></div>
+                <div class="hm-corner br" aria-hidden="true"></div>
+                <div class="hm-step-num">04</div>
+                <div class="hm-step-icon"><i class="bi bi-clipboard2-check-fill" aria-hidden="true"></i></div>
+                <h3 class="hm-step-title">@messageslocalizer["Assessment"]</h3>
+                <p class="hm-step-desc">@messageslocalizer["AssessmentDesc"]</p>
+                <span class="hm-step-wm">04</span>
+                <div class="hm-connector-line"></div>
+                <div class="hm-connector-dot"></div>
+            </div>
+
+            @* Step 05 *@
+            <div class="hm-step-card">
+                <div class="hm-corner tl" aria-hidden="true"></div>
+                <div class="hm-corner tr" aria-hidden="true"></div>
+                <div class="hm-corner bl" aria-hidden="true"></div>
+                <div class="hm-corner br" aria-hidden="true"></div>
+                <div class="hm-step-num">05</div>
+                <div class="hm-step-icon"><i class="bi bi-coin" aria-hidden="true"></i></div>
+                <h3 class="hm-step-title">@messageslocalizer["Financement"]</h3>
+                <p class="hm-step-desc">@messageslocalizer["FinancementDesc"]</p>
+                <span class="hm-step-wm">05</span>
+                <div class="hm-connector-line"></div>
+                <div class="hm-connector-dot"></div>
+            </div>
+
+            @* Step 06 *@
+            <div class="hm-step-card">
+                <div class="hm-corner tl" aria-hidden="true"></div>
+                <div class="hm-corner tr" aria-hidden="true"></div>
+                <div class="hm-corner bl" aria-hidden="true"></div>
+                <div class="hm-corner br" aria-hidden="true"></div>
+                <div class="hm-step-num">06</div>
+                <div class="hm-step-icon"><i class="bi bi-rocket-takeoff-fill" aria-hidden="true"></i></div>
+                <h3 class="hm-step-title">@messageslocalizer["Launch"]</h3>
+                <p class="hm-step-desc">@messageslocalizer["LaunchDesc"]</p>
+                <span class="hm-step-wm">06</span>
+            </div>
+
+        </div>
+       
+    </div>
+     
+</section>
+
+
+
+
+
+<!-- ══════════════════════════════════════════════════
+separation 
+══════════════════════════════════════════════════ -->
+
+<div class="hm-section-divider">
+    <div class="hm-sdv-line"></div>
+    <div class="hm-sdv-node"></div>
+    <div class="hm-sdv-pulse"></div>
+    <div class="hm-sdv-node"></div>
+    <div class="hm-sdv-line"></div>
+</div>
+<!-- ══════════════════════════════════════════════════
+separation 
+══════════════════════════════════════════════════ -->
+
+
+
+<!-- ══════════════════════════════════════════════════
+     SECTION 0-B — DIGITAL SERVICES
+     ══════════════════════════════════════════════════ -->
+<section class="hm-srv-section">
+
+    <div class="hm-bg-grid"      aria-hidden="true"></div>
+    <div class="hm-glow-a" aria-hidden="true"></div>
+    <div class="hm-glow-b" aria-hidden="true"></div>
+    <div class="hm-lines"        aria-hidden="true"></div>
+    <div class="hm-progress-bar" id="progressBar"></div>
+
+    <h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">
+        @messageslocalizer["NesdaServicesSrOnly"]
+    </h2>
+
+    <div class="hm-srv-header">
+         <div class="hm-eyebrow" style="justify-content:center;">
+                <span class="hm-dot"></span>
+                <span class="hm-eyebrow-text">@messageslocalizer["OurServices"]</span>
+                <span class="hm-dot"></span>
+            </div>
+        <h2 class="hm-srv-title">@messageslocalizer["EverythingYouNeed"]</h2>
+        <p class="hm-srv-sub">@messageslocalizer["FiveDigitalServices"]</p>
+    </div>
+
+    <!-- ── Mobile carousel ── -->
+    <div class="hm-scroll-container" id="hm-sc">
+
+        <div class="hm-scroll-page">
+            <div class="hm-scard">
+                <div class="hm-scard-num">01 / 05</div>
+                <div class="hm-scard-icon"><i class="bi bi-clipboard-plus-fill" aria-hidden="true"></i></div>
+                <h3 class="hm-scard-title">@messageslocalizer["RegTitle"]</h3>
+                <p class="hm-scard-desc">@messageslocalizer["RegDesc"]</p>
+                <a class="hm-scard-link" href="https://myproject.nesda.dz/Home/Inscrire" target="_blank">
+                    <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> @messageslocalizer["GetStarted"]
+                </a>
+                <span class="hm-scard-big">01</span>
+            </div>
+        </div>
+
+        <div class="hm-scroll-page">
+            <div class="hm-scard">
+                <div class="hm-scard-num">02 / 05</div>
+                <div class="hm-scard-icon"><i class="bi bi-subtract"></i></div>
+                <h3 class="hm-scard-title">@messageslocalizer["TrackTitle"]</h3>
+                <p class="hm-scard-desc">@messageslocalizer["TrackDesc"]</p>
+                <a class="hm-scard-link" href="https://myproject.nesda.dz/EspacePromoteur/SuiviDossier" target="_blank">
+                    <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> @messageslocalizer["TrackNow"]
+                </a>
+                <span class="hm-scard-big">02</span>
+            </div>
+        </div>
+
+        <div class="hm-scroll-page">
+            <div class="hm-scard">
+                <div class="hm-scard-num">03 / 05</div>
+                <div class="hm-scard-icon"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i></div>
+                <h3 class="hm-scard-title">@messageslocalizer["OnlineTrainingTitle"]</h3>
+                <p class="hm-scard-desc">@messageslocalizer["OnlineTrainingDesc"]</p>
+                <a class="hm-scard-link" href="https://nesda.ufc.dz/login/index.php" target="_blank">
+                    <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> @messageslocalizer["StartLearning"]
+                </a>
+                <span class="hm-scard-big">03</span>
+            </div>
+        </div>
+
+        <div class="hm-scroll-page">
+            <div class="hm-scard">
+                <div class="hm-scard-num">04 / 05</div>
+                <div class="hm-scard-icon"><i class="bi bi-shop" aria-hidden="true"></i></div>
+                <h3 class="hm-scard-title">@messageslocalizer["HubTitle"]</h3>
+                <p class="hm-scard-desc">@messageslocalizer["HubDesc"]</p>
+                <a class="hm-scard-link" href="https://business.nesda.dz/" target="_blank">
+                    <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> @messageslocalizer["ExploreHub"]
+                </a>
+                <span class="hm-scard-big">04</span>
+            </div>
+        </div>
+
+        <div class="hm-scroll-page">
+            <div class="hm-scard">
+                <div class="hm-scard-num">05 / 05</div>
+                <div class="hm-scard-icon"><i class="bi bi-heart-fill" aria-hidden="true"></i></div>
+                <h3 class="hm-scard-title">@messageslocalizer["WataniTitle"]</h3>
+                <p class="hm-scard-desc">@messageslocalizer["WataniDesc"]</p>
+                <a class="hm-scard-link" href="https://watani.nesda.dz/" target="_blank">
+                    <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> @messageslocalizer["VisitWatani"]
+                </a>
+                <span class="hm-scard-big">05</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Dots -->
+    <div class="hm-srv-dots" id="hm-dots">
+        <div class="hm-srv-dot active" data-i="0"></div>
+        <div class="hm-srv-dot" data-i="1"></div>
+        <div class="hm-srv-dot" data-i="2"></div>
+        <div class="hm-srv-dot" data-i="3"></div>
+        <div class="hm-srv-dot" data-i="4"></div>
+    </div>
+
+    <!-- Nav buttons -->
+    <div class="hm-srv-nav">
+        <button class="hm-srv-nav-btn" id="hm-prev" aria-label="@messageslocalizer["Previous"]" disabled>
+            <i class="bi bi-chevron-left" aria-hidden="true"></i>
+        </button>
+        <button class="hm-srv-nav-btn" id="hm-next" aria-label="@messageslocalizer["Next"]">
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </button>
+    </div>
+
+    <!-- ── Desktop grid ── -->
+    <div class="hm-srv-grid-wrap">
+        <div class="hm-srv-grid">
+
+            <div class="hm-gcard">
+                <div class="hm-gcard-num">01</div>
+                <div class="hm-gcard-icon"><i class="bi bi-clipboard-plus-fill" aria-hidden="true"></i></div>
+                <h3 class="hm-gcard-title">@messageslocalizer["RegTitle"]</h3>
+                <p class="hm-gcard-desc">@messageslocalizer["RegDescShort"]</p>
+                <a class="hm-gcard-link" href="https://myproject.nesda.dz/Home/Inscrire" target="_blank">
+                    <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> @messageslocalizer["GetStarted"]
+                </a>
+                <span class="hm-gcard-big">01</span>
+            </div>
+
+            <div class="hm-gcard">
+                <div class="hm-gcard-num">02</div>
+                <div class="hm-gcard-icon"><i class="bi bi-file-earmark-search-fill" aria-hidden="true"></i></div>
+                <h3 class="hm-gcard-title">@messageslocalizer["TrackTitle"]</h3>
+                <p class="hm-gcard-desc">@messageslocalizer["TrackDescShort"]</p>
+                <a class="hm-gcard-link" href="https://myproject.nesda.dz/EspacePromoteur/SuiviDossier" target="_blank">
+                    <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> @messageslocalizer["TrackNow"]
+                </a>
+                <span class="hm-gcard-big">02</span>
+            </div>
+
+            <div class="hm-gcard">
+                <div class="hm-gcard-num">03</div>
+                <div class="hm-gcard-icon"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i></div>
+                <h3 class="hm-gcard-title">@messageslocalizer["OnlineTrainingTitle"]</h3>
+                <p class="hm-gcard-desc">@messageslocalizer["OnlineTrainingDescShort"]</p>
+                <a class="hm-gcard-link" href="https://nesda.ufc.dz/login/index.php" target="_blank">
+                    <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> @messageslocalizer["StartLearning"]
+                </a>
+                <span class="hm-gcard-big">03</span>
+            </div>
+
+            <div class="hm-gcard">
+                <div class="hm-gcard-num">04</div>
+                <div class="hm-gcard-icon"><i class="bi bi-shop" aria-hidden="true"></i></div>
+                <h3 class="hm-gcard-title">@messageslocalizer["HubTitle"]</h3>
+                <p class="hm-gcard-desc">@messageslocalizer["HubDescShort"]</p>
+                <a class="hm-gcard-link" href="https://business.nesda.dz/" target="_blank">
+                    <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> @messageslocalizer["ExploreHub"]
+                </a>
+                <span class="hm-gcard-big">04</span>
+            </div>
+
+            <div class="hm-gcard">
+                <div class="hm-gcard-num">05</div>
+                <div class="hm-gcard-icon"><i class="bi bi-heart-fill" aria-hidden="true"></i></div>
+                <h3 class="hm-gcard-title">@messageslocalizer["WataniTitle"]</h3>
+                <p class="hm-gcard-desc">@messageslocalizer["WataniDescShort"]</p>
+                <a class="hm-gcard-link" href="https://watani.nesda.dz/" target="_blank">
+                    <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> @messageslocalizer["VisitWatani"]
+                </a>
+                <span class="hm-gcard-big">05</span>
+            </div>
+
+        </div>
+    </div>
+     
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+separation 
+══════════════════════════════════════════════════ -->
+
+<div class="hm-section-divider">
+    <div class="hm-sdv-line"></div>
+    <div class="hm-sdv-node"></div>
+    <div class="hm-sdv-pulse"></div>
+    <div class="hm-sdv-node"></div>
+    <div class="hm-sdv-line"></div>
+</div>
+<!-- ══════════════════════════════════════════════════
+separation 
+══════════════════════════════════════════════════ -->
+
+
+ 
+
+<div class="hm-section-divider">
+    <div class="hm-sdv-line"></div>
+    <div class="hm-sdv-node"></div>
+    <div class="hm-sdv-pulse"></div>
+    <div class="hm-sdv-node"></div>
+    <div class="hm-sdv-line"></div>
+</div>
+<!-- ══════════════════════════════════════════════════
+     SECTION 1 — IMPACT 70
+     ══════════════════════════════════════════════════ -->
+<section class="hm-section">
+
+    <div class="hm-bg-grid" aria-hidden="true"></div>
+    <div class="hm-glow-a"  aria-hidden="true"></div>
+    <div class="hm-glow-b"  aria-hidden="true"></div>
+    <div class="hm-lines"   aria-hidden="true"></div>
+
+    <div class="hm-container">
+        <div class="hm-layout">
+
+            <!-- Text col -->
+            <div>
+                <div class="hm-eyebrow">
+                    <span class="hm-dot"></span>
+                    <span class="hm-eyebrow-text">National Program</span>
+                    <span class="hm-eyebrow-line"></span>
+                </div>
+                <p class="hm-subtitle">NESDA</p>
+                <h2 class="hm-title"><em>Impact 70</em></h2>
+                <p class="hm-lead">@messageslocalizer["Impact70Details"]</p>
+
+                <a asp-controller="Home" asp-action="Impact70" class="hm-btn">
+                    <i class="bi bi-arrow-right-circle" aria-hidden="true"></i>
+                    @messageslocalizer["lireSuite"]
+                </a>
+            </div>
+
+            <!-- Dual image col -->
+
+
+               <!-- Slider col -->
+
+<div class="hm-img-frame">
+
+    <div class="hm-corner tl" aria-hidden="true"></div>
+    <div class="hm-corner tr" aria-hidden="true"></div>
+    <div class="hm-corner bl" aria-hidden="true"></div>
+    <div class="hm-corner br" aria-hidden="true"></div>
+
+    <div class="hm-image-panel">
+
+        <div class="future-slider-container" id="impactSlider">
+            <div class="future-slider">
+                <div class="slide">
+                    <img src="~/NesdaTMP/assets/img/NesdaImg/impact2.jpg" alt="Impact 70">
+                </div>
+                
+            </div>
+            
+        </div>
+
+    </div>
+
+    <div class="hm-badge" aria-hidden="true">
+        <span class="hm-badge-dot"></span>
+        @messageslocalizer["impactBadgeText"]
+    </div>
+
+</div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+separation 
+══════════════════════════════════════════════════ -->
+
+<div class="hm-section-divider">
+    <div class="hm-sdv-line"></div>
+    <div class="hm-sdv-node"></div>
+    <div class="hm-sdv-pulse"></div>
+    <div class="hm-sdv-node"></div>
+    <div class="hm-sdv-line"></div>
+</div>
+<!-- ══════════════════════════════════════════════════
+separation 
+══════════════════════════════════════════════════ -->
+<!-- ══════════════════════════════════════════════════
+     SECTION 2 — CALL CENTER
+     ══════════════════════════════════════════════════ -->
+<section class="hm-section alt">
+
+    <div class="hm-bg-grid" aria-hidden="true"></div>
+    <div class="hm-glow-a"  aria-hidden="true"></div>
+    <div class="hm-glow-b"  aria-hidden="true"></div>
+    <div class="hm-lines"   aria-hidden="true"></div>
+
+    <div class="hm-container">
+        <div class="hm-layout reverse">
+
+            <!-- Image col -->
+            <div class="hm-img-stack">
+
+                <div class="hm-img-frame">
+                    <div class="hm-corner tl" aria-hidden="true"></div>
+                    <div class="hm-corner tr" aria-hidden="true"></div>
+                    <div class="hm-corner bl" aria-hidden="true"></div>
+                    <div class="hm-corner br" aria-hidden="true"></div>
+
+                    <div class="hm-image-panel">
+                        <img src="~/NesdaTMP/assets/img/NesdaImg/call-center.jpg"
+                             alt="Call Center NESDA"
+                             class="hm-img">
+                    </div>
+
+                    <div class="hm-badge" aria-hidden="true">
+                        <span class="hm-badge-dot"></span>
+                        @messageslocalizer["CentreComunication"]
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Text col -->
+            <div>
+                <div class="hm-eyebrow">
+                    <span class="hm-dot"></span>
+                    <span class="hm-eyebrow-text">Support &amp; Guidance</span>
+                    <span class="hm-eyebrow-line"></span>
+                </div>
+                <p class="hm-subtitle">NESDA</p>
+                <h2 class="hm-title">@messageslocalizer["CentreComunication"]</h2>
+                <p class="hm-lead">@messageslocalizer["CentreComunicationD1"]</p>
+                <p class="hm-lead" style="margin-top:-.8rem;">@messageslocalizer["CentreComunicationD2"]</p>
+
+                <!-- Phone card -->
+                <div class="hm-phone">
+                    <div class="hm-phone-icon">
+                        <i class="bi bi-telephone-fill" aria-hidden="true"></i>
+                    </div>
+                    <div>
+                        <div class="hm-phone-num">0770 033 033</div>
+                        <div class="hm-phone-lbl">@messageslocalizer["ContactUs"]</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+<!-- ══════════════════════════════════════════════════
+separation 
+══════════════════════════════════════════════════ -->
+
+<div class="hm-section-divider">
+    <div class="hm-sdv-line"></div>
+    <div class="hm-sdv-node"></div>
+    <div class="hm-sdv-pulse"></div>
+    <div class="hm-sdv-node"></div>
+    <div class="hm-sdv-line"></div>
+</div>
+<!-- ══════════════════════════════════════════════════
+separation 
+══════════════════════════════════════════════════ -->
+<!-- ══════════════════════════════════════════════════
+     SECTION 3 — FAQ
+     ══════════════════════════════════════════════════ -->
+<section class="hm-section">
+
+    <div class="hm-bg-grid" aria-hidden="true"></div>
+    <div class="hm-glow-a"  aria-hidden="true"></div>
+    <div class="hm-glow-b"  aria-hidden="true"></div>
+    <div class="hm-lines"   aria-hidden="true"></div>
+
+    <div class="hm-container">
+
+        <!-- Header -->
+        <div class="hm-faq-header">
+            <div class="hm-eyebrow" style="justify-content:center;">
+                <span class="hm-dot"></span>
+                <span class="hm-eyebrow-text">Support</span>
+                <span class="hm-dot"></span>
+            </div>
+            <h2 class="hm-faq-title">
+                @messageslocalizer["question"] <em>@messageslocalizer["frequente"]</em>
+            </h2>
+            <p class="hm-faq-sub">@messageslocalizer["reponse"]</p>
+        </div>
+
+        <!-- FAQ items -->
+        <div class="hm-faq-list">
+
+            @foreach (var faq in new[] {
+                new { Q = "Q1",  A = "R1"  },
+                new { Q = "Q2",  A = "R2"  },
+                new { Q = "Q3",  A = "R3"  },
+                new { Q = "Q4",  A = "R4"  },
+                new { Q = "Q5",  A = "R5"  },
+                new { Q = "Q6",  A = "R6"  },
+                new { Q = "Q7",  A = "R7"  },
+                new { Q = "Q8",  A = "R8"  },
+                new { Q = "Q9",  A = "R9"  },
+                new { Q = "Q10", A = "R10" },
+                new { Q = "Q11", A = "R11" },
+                new { Q = "Q12", A = "R12" },
+                new { Q = "Q13", A = "R13" },
+                new { Q = "Q14", A = "R14" },
+                new { Q = "Q15", A = "R15" },
+                new { Q = "Q16", A = "R16" },
+                new { Q = "Q17", A = "R17" },
+            })
+            {
+                <div class="hm-faq-item">
+                    <div class="hm-corner tl" aria-hidden="true"></div>
+                    <div class="hm-corner tr" aria-hidden="true"></div>
+                    <div class="hm-corner bl" aria-hidden="true"></div>
+                    <div class="hm-corner br" aria-hidden="true"></div>
+                    <button class="hm-faq-question" aria-expanded="false">
+                        <h5>@messageslocalizer[faq.Q]</h5>
+                        <div class="hm-faq-chevron">
+                            <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                        </div>
+                    </button>
+                    <div class="hm-faq-answer">
+                        <div class="hm-faq-answer-inner">@messageslocalizer[faq.A]</div>
+                    </div>
+                </div>
+            }
+
+        </div>
+
+
+
+<!-- ══════════════════════════════════════════════════
+separation 
+══════════════════════════════════════════════════ -->
+        <!-- CTA card -->
+        <div class="hm-faq-cta" >
+            <div class="hm-corner tl" aria-hidden="true"></div>
+            <div class="hm-corner tr" aria-hidden="true"></div>
+            <div class="hm-corner bl" aria-hidden="true"></div>
+            <div class="hm-corner br" aria-hidden="true"></div>
+            <div class="hm-faq-cta-icon">
+                <i class="bi bi-envelope" aria-hidden="true"></i>
+            </div>
+            <h3>@messageslocalizer["responseNotFound"]</h3>
+            <p>@messageslocalizer["askUs"]</p>
+            <a asp-controller="Contactus" asp-action="Index" class="hm-btn">
+                <i class="bi bi-arrow-right-circle" aria-hidden="true"></i>
+                @messageslocalizer["ContactUs"]
+            </a>
+        </div>
+
+    </div>
+     
+
+<!-- ══════════════════════════════════════════════════
+separation 
+══════════════════════════════════════════════════ -->
+
+
+<!-- ══════════════════════════════════════════════════
+separation 
+══════════════════════════════════════════════════ -->
+
+
+<script>
+(function () {
+    const el = document.querySelector('#impactSlider .future-slider');
+    if (!el) return;
+    let isDown = false, startX, scrollLeft;
+
+    el.addEventListener('mousedown', e => {
+        isDown = true;
+        el.closest('.future-slider-container').style.cursor = 'grabbing';
+        startX = e.pageX - el.offsetLeft;
+        scrollLeft = el.scrollLeft;
+    });
+    ['mouseleave', 'mouseup'].forEach(evt =>
+        el.addEventListener(evt, () => {
+            isDown = false;
+            el.closest('.future-slider-container').style.cursor = 'grab';
+        })
+    );
+    el.addEventListener('mousemove', e => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - el.offsetLeft;
+        el.scrollLeft = scrollLeft - (x - startX) * 1.5;
+    });
+})();
+</script>

@@ -1,435 +1,187 @@
 ﻿@using System.Globalization
 @{
-    ViewData["Title"] = messageslocalizer["InscriptionsCNRC"];
+    ViewData["Title"] = messageslocalizer["InscriptionsCNRCTitle"].Value;
 }
+@section head {
+    <link href="~/NesdaTMP/assets/css/cnrc.css"
+          rel="stylesheet"
+          asp-append-version="true" />
+          <link href="~/NesdaTMP/assets/css/cnrc.css"
+          rel="stylesheet"
+          asp-append-version="true" />
 
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-<style>
-    :root {
-        --default-font: "Noto Kufi Arabic", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-        --heading-font: "Noto Kufi Arabic", sans-serif;
-        --nav-font: "Noto Kufi Arabic", sans-serif;
+          <link href="~/NesdaTMP/assets/css/hero-section2.css" rel="stylesheet" asp-append-version="true" />
+
+
+}
+@await Html.PartialAsync("Components/PartialHero/_PageTitle",
+    new PageTitleViewModel
+    {
+        Title = @ViewData["Title"]?.ToString() ,
+        BackgroundImage = "/NesdaTMP/assets/img/NesdaImg/dgpg.png"
+    })
+@await Html.PartialAsync("Components/PartialHero/_PageAbout2", new Ansej.Sidjeme.Web.Models.PageTitleViewModel2
+{
+    ImageSrc = Url.Content("~/NesdaTMP/assets/img/NesdaImg/cnrc.jpeg"),
+    BadgeText = messageslocalizer["Cnrc_Card02_Eyebrow"]?.Value,
+    EyebrowText = messageslocalizer["Cnrc_Card02_Eyebrow"]?.Value,
+    Subtitle = messageslocalizer["Cnrc_Card02_Title"]?.Value,
+    Title = messageslocalizer["Cnrc_Hero_Title"]?.Value,
+    LeadText = messageslocalizer["Cnrc_Hero_Lead"]?.Value,
+    Pills = new List<Ansej.Sidjeme.Web.Models.PillItem>
+    {
+        new() { Icon = "bi bi-journal-check", Label = messageslocalizer["Cnrc_Tag_Registration"]?.Value },
+        new() { Icon = "bi bi-cash-coin", Label = messageslocalizer["Cnrc_Tag_Taxes"]?.Value },
+        new() { Icon = "bi bi-shield-check", Label = messageslocalizer["Cnrc_Tag_Security"]?.Value }
     }
+})
 
-    :root {
-        --background-color: #f1f5f4;
-        --default-color: #212529;
-        --heading-color: #2d465e;
-        --accent-color: #41c1ba;
-        --surface-color: #ffffff;
-        --contrast-color: #ffffff;
-    }
-
-    body {
-        font-family: var(--default-font);
-        background-color: var(--background-color);
-        color: var(--default-color);
-        direction: rtl;
-    }
-
-    .cnrc-section {
-        padding-top: 60px;
-        padding-bottom: 60px;
-    }
-
-        .cnrc-section .display-6 {
-            line-height: 1.2;
-        }
-
-            .cnrc-section .display-6 span {
-                position: relative;
-                color: var(--accent-color);
-            }
-
-                .cnrc-section .display-6 span:after {
-                    content: "";
-                    position: absolute;
-                    width: 100%;
-                    height: 10px;
-                    background-color: color-mix(in srgb, var(--accent-color), transparent 85%);
-                    left: 0;
-                    bottom: 5px;
-                    z-index: -1;
-                }
-
-        .cnrc-section .lead {
-            color: color-mix(in srgb, var(--default-color), transparent 20%);
-            font-size: 1.125rem;
-            text-align: justify;
-            line-height: 1.7;
-        }
-
-    .info-card {
-        background-color: var(--surface-color);
-        border-radius: 15px;
-        margin-bottom: 2rem;
-        transition: all 0.3s ease;
-        position: relative;
-        overflow: hidden;
-        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-        z-index: 1;
-        border-bottom: 3px solid var(--accent-color);
-        padding: 2rem;
-    }
-
-        .info-card:before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 0;
-            background-color: color-mix(in srgb, var(--accent-color), transparent 95%);
-            transition: height 0.5s ease;
-            z-index: -1;
-        }
-
-        .info-card:hover {
-            transform: translateY(-5px);
-        }
-
-            .info-card:hover:before {
-                height: 100%;
-            }
-
-        .info-card h3 {
-            color: var(--heading-color);
-            font-weight: 700;
-            margin-bottom: 1.5rem;
-            font-size: 1.5rem;
-        }
-
-        .info-card p {
-            color: color-mix(in srgb, var(--default-color), transparent 20%);
-            text-align: justify;
-            line-height: 1.6;
-            margin-bottom: 1rem;
-        }
-
-    .register-link {
-        display: inline-flex;
-        align-items: center;
-        background-color: var(--accent-color);
-        color: var(--contrast-color);
-        padding: 0.75rem 1.5rem;
-        border-radius: 25px;
-        text-decoration: none;
-        font-weight: 600;
-        transition: all 0.3s ease;
-        margin-top: 1rem;
-    }
-
-        .register-link:hover {
-            color: var(--contrast-color);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(65, 193, 186, 0.3);
-        }
-
-        .register-link i {
-            margin-left: 0.5rem;
-        }
-
-    .faq-item {
-        background-color: var(--surface-color);
-        border-radius: 15px;
-        margin-bottom: 1.5rem;
-        transition: all 0.3s ease;
-        position: relative;
-        overflow: hidden;
-        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-        z-index: 1;
-        border-bottom: 3px solid var(--accent-color);
-    }
-
-        .faq-item:before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 0;
-            background-color: color-mix(in srgb, var(--accent-color), transparent 95%);
-            transition: height 0.5s ease;
-            z-index: -1;
-        }
-
-        .faq-item:hover {
-            transform: translateY(-5px);
-        }
-
-            .faq-item:hover:before {
-                height: 100%;
-            }
-
-    .faq-question {
-        padding: 1.5rem 2rem;
-        cursor: pointer;
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        background: none;
-        border: none;
-        width: 100%;
-        text-align: right;
-        transition: all 0.3s ease;
-    }
-
-        .faq-question h5 {
-            margin: 0;
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--heading-color);
-            flex: 1;
-        }
-
-        .faq-question .faq-icon {
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background-color: color-mix(in srgb, var(--accent-color), transparent 90%);
-            border-radius: 50%;
-            margin-left: 1rem;
-            transition: all 0.3s ease;
-            flex-shrink: 0;
-        }
-
-            .faq-question .faq-icon i {
-                font-size: 1rem;
-                color: var(--accent-color);
-                transition: all 0.3s ease;
-            }
-
-    .faq-item:hover .faq-question .faq-icon {
-        background-color: var(--accent-color);
-    }
-
-        .faq-item:hover .faq-question .faq-icon i {
-            color: var(--contrast-color);
-        }
-
-    .faq-answer {
-        padding: 0 2rem 1.5rem 2rem;
-        max-height: 0;
-        overflow: hidden;
-        transition: all 0.4s ease;
-        opacity: 0;
-    }
-
-        .faq-answer p {
-            margin: 0;
-            color: color-mix(in srgb, var(--default-color), transparent 20%);
-            text-align: justify;
-            line-height: 1.6;
-        }
-
-    .faq-item.active .faq-answer {
-        max-height: 300px;
-        opacity: 1;
-        padding-top: 0;
-    }
-
-    .faq-item.active .faq-question .faq-icon i {
-        transform: rotate(180deg);
-    }
-
-    .section-number {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 40px;
-        height: 40px;
-        background-color: var(--accent-color);
-        color: var(--contrast-color);
-        border-radius: 50%;
-        font-weight: 700;
-        font-size: 1.2rem;
-        margin-left: 1rem;
-    }
-
-    .partners-list {
-        list-style: none;
-        padding: 0;
-        margin: 1.5rem 0;
-    }
-
-        .partners-list li {
-            padding: 0.5rem 0;
-            padding-right: 2rem;
-            position: relative;
-            color: color-mix(in srgb, var(--default-color), transparent 20%);
-        }
-
-            .partners-list li:before {
-                content: "▪";
-                /*position: absolute;*/
-                margin-inline:8px;
-                right: 0;
-                color: var(--accent-color);
-                font-weight: bold;
-                font-size: 1.2rem;
-            }
-
-    @@media (max-width: 768px) {
-        .info-card {
-            padding: 1.5rem;
-        }
-
-        .faq-question {
-            padding: 1rem 1.5rem;
-        }
-
-        .faq-answer {
-            padding: 0 1.5rem 1rem 1.5rem;
-        }
-
-        .faq-question h5 {
-            font-size: 1.1rem;
-        }
-    }
-</style>
-
-<div class="page-title dark-background" style="background-image: url(/NesdaTMP/assets/img/NesdaImg/accpg.jpg); ">
-    <div class="container position-relative">
-        <h1>@ViewData["Title"]</h1>
-
-        <nav class="breadcrumbs">
-            <ol>
-                <li><a asp-controller="home" asp-action="Index">@messageslocalizer["Principal"]</a></li>
-                <li class="current"> @ViewData["Title"]</li>
-            </ol>
-        </nav>
-    </div>
-</div><!-- End Page Title -->
-<section id="campus-facilities" class="campus-facilities section">
-
-    <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <!-- Introduction -->
-        <div class="intro-row">
-            <div class="row align-items-center">
-                <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
-                    <div class="intro-content">
-                        <h2 class="fw-bold">
-                            @localizer["Inscription_CNRC_Titre"]
-                        </h2>
-                        <p class="lead">
-                            @messageslocalizer["Inscription_CNRC_Text"]
-                        </p>
-
-                    </div>
-                </div>
-                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
-                    <div class="intro-image-container">
-                        <div class="intro-image main-image">
-                            <img src="~/NesdaTMP/assets/img/NesdaImg/cnrc.jpeg" alt="cnrcnesda " class="img-fluid rounded">
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-        </div>
-
-    </div>
-
-</section>
 <section class="cnrc-section">
-    <div class="container">
 
+    <div class="cnrc-bg-grid"   aria-hidden="true"></div>
+    <div class="cnrc-bg-glow-a" aria-hidden="true"></div>
+    <div class="cnrc-bg-glow-b" aria-hidden="true"></div>
 
-        <!-- Main Information -->
-        <div class="row justify-content-center">
-            <div class="col-lg-12">
+    <div class="cnrc-container">
 
+        <article class="cnrc-card">
+            <div class="cnrc-card-shimmer" aria-hidden="true"></div>
+            <div class="cnrc-card-bar"     aria-hidden="true"></div>
 
-                <!-- Electronic Portal Information -->
-                <div class="info-card">
-                    <h3>
-                        <i class="fas fa-globe" style="color: var(--accent-color); margin-left: 1rem;"></i>
-                        @localizer["Portail_Inscription_CNRC_Titre"]
-                    </h3>
-                    <p>
-                        @messageslocalizer["Portail_Inscription_CNRC_Text"]
-                    </p>
-                    <ul class="partners-list">
-                        <li>
-                            @localizer["Portail_Inscription_CNRC_Coordination_01"]
-                        </li>
-                        <li>
-                            @localizer["Portail_Inscription_CNRC_Coordination_02"]
-                        </li>
-                        <li>
-                            @localizer["Portail_Inscription_CNRC_Coordination_03"]
-                        </li>
-                        <li>
-                            @localizer["Portail_Inscription_CNRC_Coordination_04"]
-                        </li>
-                    </ul>
+            <header class="cnrc-card-header">
+                <div class="cnrc-card-icon">
+                    <i class="bi bi-globe" aria-hidden="true"></i>
                 </div>
-
-                <!-- Portal Services -->
-                <div class="info-card">
-                    <h3>
-                        <i class="fas fa-cogs" style="color: var(--accent-color); margin-left: 1rem;"></i>
-                        @localizer["Portail_Services_Titre"]
-                    </h3>
-                    <p>
-                        @messageslocalizer["Portail_Services_Texte_01"]
-                    </p>
-                    <p>
-                        @messageslocalizer["Portail_Services_Texte_02"]
-                    </p>
+                <div class="cnrc-card-heading">
+                    <span class="cnrc-card-eyebrow">@messageslocalizer["Cnrc_Card01_Eyebrow"]?.Value</span>
+                    <h2 class="cnrc-card-title">@messageslocalizer["Cnrc_Card01_Title"]?.Value</h2>
                 </div>
+                <div class="cnrc-card-num" aria-hidden="true">01</div>
+            </header>
 
-                <!-- Registration Link -->
-                <div class="info-card">
-                    <h3>
-                        <i class="fas fa-link" style="color: var(--accent-color); margin-left: 1rem;"></i>
-                        @localizer["Portail_Electronique_Titre"]
-                    </h3>
-                    <p>
-                        @localizer["Portail_Electronique_Texte"]
-                    </p>
-                    <a href="https://sidjilcom-entreprise.cnrc.dz/ar/acceuil2" target="_blank" class="register-link">
-                        <i class="fas fa-external-link-alt"></i>
-                        @localizer["Portail_Electronique_lien"]
-                    </a>
+            <div class="cnrc-card-body">
+                <p class="cnrc-text">
+                    @messageslocalizer["Cnrc_Card01_BodyText"]?.Value
+                </p>
+
+                <div class="cnrc-partners">
+                    <div class="cnrc-partner">
+                        <div class="cnrc-partner-dot" aria-hidden="true"></div>
+                        <div>
+                            <span class="cnrc-partner-abbr">DGI</span>
+                            <span class="cnrc-partner-name">@messageslocalizer["Cnrc_Partner_Dgi"]?.Value</span>
+                        </div>
+                    </div>
+                    <div class="cnrc-partner">
+                        <div class="cnrc-partner-dot" aria-hidden="true"></div>
+                        <div>
+                            <span class="cnrc-partner-abbr">CASNOS</span>
+                            <span class="cnrc-partner-name">@messageslocalizer["Cnrc_Partner_Casnos"]?.Value</span>
+                        </div>
+                    </div>
+                    <div class="cnrc-partner">
+                        <div class="cnrc-partner-dot" aria-hidden="true"></div>
+                        <div>
+                            <span class="cnrc-partner-abbr">CNAS</span>
+                            <span class="cnrc-partner-name">@messageslocalizer["Cnrc_Partner_Cnas"]?.Value</span>
+                        </div>
+                    </div>
+                    <div class="cnrc-partner">
+                        <div class="cnrc-partner-dot" aria-hidden="true"></div>
+                        <div>
+                            <span class="cnrc-partner-abbr">ONS</span>
+                            <span class="cnrc-partner-name">@messageslocalizer["Cnrc_Partner_Ons"]?.Value</span>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
+        </article>
+
+        <article class="cnrc-card">
+            <div class="cnrc-card-shimmer" aria-hidden="true"></div>
+            <div class="cnrc-card-bar"     aria-hidden="true"></div>
+
+            <header class="cnrc-card-header">
+                <div class="cnrc-card-icon">
+                    <i class="bi bi-cpu" aria-hidden="true"></i>
+                </div>
+                <div class="cnrc-card-heading">
+                    <span class="cnrc-card-eyebrow">@messageslocalizer["Cnrc_Card02_Eyebrow"]?.Value</span>
+                    <h2 class="cnrc-card-title">@messageslocalizer["Cnrc_Card02_Title"]?.Value</h2>
+                </div>
+                <div class="cnrc-card-num" aria-hidden="true">02</div>
+            </header>
+
+            <div class="cnrc-card-body">
+                <p class="cnrc-text">
+                    @messageslocalizer["Cnrc_Card02_Body1"]?.Value
+                </p>
+                <p class="cnrc-text">
+                    @messageslocalizer["Cnrc_Card02_Body2"]?.Value
+                </p>
+
+                <div class="cnrc-tags">
+                    <span class="cnrc-tag">
+                        <i class="bi bi-clipboard-check" aria-hidden="true"></i>
+                        @messageslocalizer["Cnrc_Tag_Registration"]?.Value
+                    </span>
+                    <span class="cnrc-tag">
+                        <i class="bi bi-receipt" aria-hidden="true"></i>
+                        @messageslocalizer["Cnrc_Tag_Taxes"]?.Value
+                    </span>
+                    <span class="cnrc-tag">
+                        <i class="bi bi-heart-pulse" aria-hidden="true"></i>
+                        @messageslocalizer["Cnrc_Tag_Security"]?.Value
+                    </span>
+                    <span class="cnrc-tag">
+                        <i class="bi bi-bar-chart-line" aria-hidden="true"></i>
+                        @messageslocalizer["Cnrc_Tag_Stats"]?.Value
+                    </span>
+                </div>
+            </div>
+        </article>
+
+        <article class="cnrc-card cnrc-card--link">
+            <div class="cnrc-card-shimmer" aria-hidden="true"></div>
+            <div class="cnrc-card-bar"     aria-hidden="true"></div>
+
+            <header class="cnrc-card-header">
+                <div class="cnrc-card-icon">
+                    <i class="bi bi-link-45deg" aria-hidden="true"></i>
+                </div>
+                <div class="cnrc-card-heading">
+                    <span class="cnrc-card-eyebrow">@messageslocalizer["Cnrc_Card03_Eyebrow"]?.Value</span>
+                    <h2 class="cnrc-card-title">@messageslocalizer["Cnrc_Card03_Title"]?.Value</h2>
+                </div>
+                <div class="cnrc-card-num" aria-hidden="true">03</div>
+            </header>
+
+            <div class="cnrc-card-body">
+                <p class="cnrc-text">
+                    @messageslocalizer["Cnrc_Card03_BodyText"]?.Value
+                </p>
+
+                <a
+                    href="https://sidjilcom-entreprise.cnrc.dz/ar/acceuil2"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="cnrc-portal-link"
+                >
+                    <div class="cnrc-portal-link-icon">
+                        <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                    </div>
+                    <div class="cnrc-portal-link-content">
+                        <span class="cnrc-portal-link-label">@messageslocalizer["Cnrc_Link_Label"]?.Value</span>
+                        <span class="cnrc-portal-link-url">sidjilcom-entreprise.cnrc.dz</span>
+                    </div>
+                    <div class="cnrc-portal-link-arrow">
+                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </div>
+                    <div class="cnrc-portal-link-scan" aria-hidden="true"></div>
+                </a>
+
+            </div>
+        </article>
 
     </div>
 </section>
-
-<script>
-    function toggleFaq(element) {
-        // Close all other FAQ items
-        const allFaqItems = document.querySelectorAll('.faq-item');
-        allFaqItems.forEach(item => {
-            if (item !== element) {
-                item.classList.remove('active');
-            }
-        });
-
-        // Toggle the clicked item
-        element.classList.toggle('active');
-    }
-
-    // Add hover effects for buttons
-    document.addEventListener('DOMContentLoaded', function () {
-        const buttons = document.querySelectorAll('.register-link, a[href*="sidjilcom-entreprise"]');
-        buttons.forEach(button => {
-            button.addEventListener('mouseenter', function () {
-                this.style.transform = 'translateY(-2px)';
-                this.style.boxShadow = '0 8px 25px rgba(65, 193, 186, 0.3)';
-            });
-
-            button.addEventListener('mouseleave', function () {
-                this.style.transform = 'translateY(0)';
-                this.style.boxShadow = 'none';
-            });
-        });
-    });
-</script>

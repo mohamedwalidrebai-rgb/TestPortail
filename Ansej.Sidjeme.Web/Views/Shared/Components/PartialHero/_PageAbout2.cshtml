@@ -1,0 +1,92 @@
+﻿@model Ansej.Sidjeme.Web.Models.PageTitleViewModel2
+
+<!-- ══════════════════════════════════════════════════
+separation 
+══════════════════════════════════════════════════ -->
+
+<div class="hm-section-divider">
+    <div class="hm-sdv-line"></div>
+    <div class="hm-sdv-node"></div>
+    <div class="hm-sdv-pulse"></div>
+    <div class="hm-sdv-node"></div>
+    <div class="hm-sdv-line"></div>
+</div>
+<!-- ══════════════════════════════════════════════════
+separation 
+══════════════════════════════════════════════════ -->
+<div class="hs-wrap">
+
+    <!-- BG decorations -->
+  
+    <div class="hs-inner">
+
+        <!-- ── LEFT: Image frame ── -->
+        <div class="hs-img-col">
+            <div class="hs-img-frame">
+
+                <div class="hs-image-panel">
+                    <img src="@Model.ImageSrc"
+                         alt="@Model.BadgeText"
+                         class="hs-img">
+                    <div class="hs-scan" aria-hidden="true"></div>
+                </div>
+
+                <div class="hs-corner tl" aria-hidden="true"></div>
+                <div class="hs-corner tr" aria-hidden="true"></div>
+                <div class="hs-corner bl" aria-hidden="true"></div>
+                <div class="hs-corner br" aria-hidden="true"></div>
+
+                <div class="hs-badge" aria-hidden="true">
+                    <span class="hs-badge-dot"></span>
+                    @Model.BadgeText
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ── RIGHT: Text ── -->
+        <div class="hs-text-col">
+
+            <div class="hs-eyebrow">
+                <span class="hs-dot"></span>
+                <span class="hs-eyebrow-text">@Model.EyebrowText</span>
+                <span class="hs-eyebrow-line"></span>
+            </div>
+
+            <p class="hs-subtitle">@Model.Subtitle</p>
+
+            <h1 class="hs-title">@Html.Raw(Model.Title)</h1>
+
+            <p class="hs-lead">@Model.LeadText</p>
+
+            @if (Model.Pills != null && Model.Pills.Any())
+            {
+                <div class="hs-pills">
+                    @foreach (var pill in Model.Pills)
+                    {
+                        <span class="hs-pill">
+                            <i class="@pill.Icon" aria-hidden="true"></i>
+                            @pill.Label
+                        </span>
+                    }
+                </div>
+            }
+
+        </div><!-- /hs-text-col -->
+
+    </div><!-- /hs-inner -->
+</div><!-- /hs-wrap -->
+<!-- ══════════════════════════════════════════════════
+separation 
+══════════════════════════════════════════════════ -->
+
+<div class="hm-section-divider">
+    <div class="hm-sdv-line"></div>
+    <div class="hm-sdv-node"></div>
+    <div class="hm-sdv-pulse"></div>
+    <div class="hm-sdv-node"></div>
+    <div class="hm-sdv-line"></div>
+</div>
+<!-- ══════════════════════════════════════════════════
+separation 
+══════════════════════════════════════════════════ -->

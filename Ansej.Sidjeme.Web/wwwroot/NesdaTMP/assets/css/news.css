@@ -1,0 +1,207 @@
+/* ═══════════════════════════════════════════════
+   NESDA — news.css
+   Depends on: init.css (tokens)
+   ═══════════════════════════════════════════════ */
+
+/* ── Section wrapper ── */
+.recent-news {
+    background: var(--section-bg);
+    padding: 3rem 1.5rem 2.5rem;
+}
+
+/* ── Section title ── */
+.recent-news .section-title {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+.recent-news .section-title h2 {
+    font-size: clamp(22px, 4vw, 30px);
+    font-weight: 500;
+    color: var(--text-hi);
+    margin-bottom: 0.4rem;
+    position: relative;
+    display: inline-block;
+}
+.recent-news .section-title h2::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 2px;
+    background: var(--teal);
+    margin: 0.5rem auto 0;
+    border-radius: 2px;
+    opacity: 0.7;
+}
+.recent-news .section-title p {
+    font-size: 13px;
+    color: rgba(180, 230, 228, 0.5);
+    margin-top: 0.4rem;
+}
+
+/* ── Grid ── */
+.recent-news .col-lg-4,
+.recent-news .col-md-6 {
+    display: contents;
+}
+.recent-news .row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+}
+
+/* ── Article card ── */
+.recent-news article {
+    background: var(--bg-card);
+    border: 1px solid var(--teal-border);
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: border-color var(--transition), background var(--transition), transform var(--transition);
+}
+.recent-news article:hover {
+    border-color: rgba(65, 193, 186, 0.55);
+    background: rgba(65, 193, 186, 0.07);
+    transform: translateY(-3px);
+}
+/* Shimmer top line */
+.recent-news article::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--teal-border-hi), transparent);
+}
+
+/* ── Thumbnail ── */
+.recent-news .post-img {
+    width: 100%;
+    height: 160px;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(65, 193, 186, 0.12);
+    flex-shrink: 0;
+    background: rgba(65, 193, 186, 0.06);
+}
+.recent-news .post-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+.recent-news article:hover .post-img img { transform: scale(1.04); }
+
+/* ── Inner spacing ── */
+.recent-news article > .title,
+.recent-news article > .post-category,
+.recent-news article > .d-flex {
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+}
+
+/* ── Title ── */
+.recent-news .title {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-title);
+    line-height: 1.45;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.recent-news .title a            { color: inherit; text-decoration: none; }
+.recent-news .title a:hover      { color: var(--teal); }
+
+/* ── Excerpt ── */
+.recent-news .post-category {
+    font-size: 11.5px;
+    color: rgba(160, 215, 212, 0.5);
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 0.9rem;
+    flex: 1;
+}
+
+/* ── Read-more pill ── */
+.recent-news .read-more-link {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px !important;
+    color: var(--teal) !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    padding: 0.25rem 0.7rem;
+    border: 1px solid rgba(65, 193, 186, 0.35);
+    border-radius: var(--radius-pill);
+    background: rgba(65, 193, 186, 0.08);
+    margin-right: 0 !important;
+    transition: background var(--transition);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.recent-news .read-more-link:hover {
+    background: var(--teal-hover);
+    text-decoration: none !important;
+}
+
+/* ── Author / date row ── */
+.recent-news .d-flex {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 0.75rem;
+    padding-bottom: 1rem;
+    border-top: 1px solid rgba(65, 193, 186, 0.1);
+    margin-top: auto;
+}
+.recent-news .post-author-img {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    object-fit: contain;
+    flex-shrink: 0;
+    background: rgba(65, 193, 186, 0.12);
+    border: 1px solid var(--teal-border);
+    padding: 2px;
+}
+.recent-news .post-meta  { display: flex; flex-direction: column; gap: 1px; }
+.recent-news .post-author {
+    font-size: 11px;
+    color: rgba(160, 215, 212, 0.6);
+    font-weight: 500;
+    margin: 0;
+}
+.recent-news .post-date {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: rgba(65, 193, 186, 0.45);
+    text-transform: uppercase;
+    margin: 0;
+}
+
+/* ── "Read more" CTA button ── */
+.recent-news + div .btn-lg,
+.recent-news ~ div .btn-lg,
+#recent-news ~ div .btn-lg,
+.recent-news .btn-lg {
+    background: rgba(65, 193, 186, 0.12) !important;
+    border: 1px solid rgba(65, 193, 186, 0.4) !important;
+    border-radius: var(--radius-pill) !important;
+    color: var(--teal) !important;
+    font-weight: 500;
+    padding: 0.75rem 2.2rem !important;
+    transition: background var(--transition), border-color var(--transition);
+}
+.recent-news + div .btn-lg:hover,
+.recent-news ~ div .btn-lg:hover,
+#recent-news ~ div .btn-lg:hover,
+.recent-news .btn-lg:hover {
+    background: var(--teal-hover) !important;
+    border-color: rgba(65, 193, 186, 0.7) !important;
+}

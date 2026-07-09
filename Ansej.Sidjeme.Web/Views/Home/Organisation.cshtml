@@ -1,357 +1,308 @@
 ﻿@using System.Globalization
 @{
-    ViewData["Title"] = messageslocalizer["Organisation"];
+    ViewData["Title"] = messageslocalizer["Organisation"].Value;
 }
 
-<style>
-
-
-    .aboutOrg {
-        padding-top: 0px;
-        padding-bottom: 60px;
-    }
-
-        .aboutOrg .display-6 {
-            line-height: 1.2;
-        }
-
-            .aboutOrg .display-6 span {
-                position: relative;
-                color: var(--accent-color);
-            }
-
-                .aboutOrg .display-6 span:after {
-                    content: "";
-                    position: absolute;
-                    width: 100%;
-                    height: 10px;
-                    background-color: color-mix(in srgb, var(--accent-color), transparent 85%);
-                    left: 0;
-                    bottom: 5px;
-                    z-index: -1;
-                }
-
-        .aboutOrg .lead {
-            color: color-mix(in srgb, var(--default-color), transparent 20%);
-            font-size: 1.125rem;
-            text-align: justify;
-        }
-
-        .aboutOrg .stat-box {
-            display: flex;
-            flex-direction: column;
-            background-color: var(--surface-color);
-            padding: 1rem 1.5rem;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            min-width: 110px;
-            border-bottom: 3px solid var(--accent-color);
-            transition: transform 0.3s ease;
-        }
-
-            .aboutOrg .stat-box:hover {
-                transform: translateY(-5px);
-            }
-
-            .aboutOrg .stat-box .stat-number {
-                font-size: 2rem;
-                font-weight: 700;
-                line-height: 1;
-                color: var(--heading-color);
-            }
-
-            .aboutOrg .stat-box .stat-label {
-                font-size: 0.875rem;
-                color: color-mix(in srgb, var(--default-color), transparent 30%);
-                text-transform: uppercase;
-                letter-spacing: 1px;
-                margin-top: 5px;
-            }
-
-        .aboutOrg .signature-block {
-            border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 85%);
-            padding-top: 1.5rem;
-        }
-
-            .aboutOrg .signature-block img {
-                transition: transform 0.3s ease;
-            }
-
-                .aboutOrg .signature-block img:hover {
-                    transform: scale(1.05);
-                }
-
-        .aboutOrg .image-stack {
-            position: relative;
-            height: 500px;
-        }
-
-    @@media (max-width: 992px) {
-        .aboutOrg .image-stack {
-            height: 400px;
-            margin-top: 3rem;
-        }
-    }
-
-    @@media (max-width: 576px) {
-        .aboutOrg .image-stack {
-            height: 350px;
-        }
-    }
-
-    .aboutOrg .image-stack .image-stack-item {
-        position: absolute;
-        width: 80%;
-        height: auto;
-        transition: transform 0.5s ease;
-    }
-
-        .aboutOrg .image-stack .image-stack-item:hover {
-            transform: translateY(-10px);
-        }
-
-        .aboutOrg .image-stack .image-stack-item img {
-            object-fit: cover;
-            width: 100%;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-        }
-
-    .aboutOrg .image-stack .image-stack-item-top {
-        z-index: 1;
-        top: 0;
-        left: 0;
-    }
-
-    .aboutOrg .image-stack .image-stack-item-bottom {
-        z-index: 2;
-        bottom: 0;
-        right: 0;
-    }
-
-    .aboutOrg .mission-vision-row {
-        margin-top: 2rem;
-    }
-
-        .aboutOrg .mission-vision-row .value-card {
-            background-color: var(--surface-color);
-            border-radius: 15px;
-            padding: 2rem;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-            z-index: 1;
-            height: 100%;
-        }
-
-            .aboutOrg .mission-vision-row .value-card:before {
-                content: "";
-                position: absolute;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 0;
-                background-color: color-mix(in srgb, var(--accent-color), transparent 95%);
-                transition: height 0.5s ease;
-                z-index: -1;
-            }
-
-            .aboutOrg .mission-vision-row .value-card:hover {
-                transform: translateY(-10px);
-            }
-
-                .aboutOrg .mission-vision-row .value-card:hover:before {
-                    height: 100%;
-                }
-
-                .aboutOrg .mission-vision-row .value-card:hover .card-icon {
-                    background-color: var(--accent-color);
-                }
-
-                    .aboutOrg .mission-vision-row .value-card:hover .card-icon i {
-                        color: var(--contrast-color);
-                    }
-
-            .aboutOrg .mission-vision-row .value-card .card-icon {
-                width: 60px;
-                height: 60px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                background-color: color-mix(in srgb, var(--accent-color), transparent 90%);
-                border-radius: 50%;
-                margin-bottom: 1.5rem;
-                transition: all 0.3s ease;
-            }
-
-                .aboutOrg .mission-vision-row .value-card .card-icon i {
-                    font-size: 1.75rem;
-                    color: var(--accent-color);
-                    transition: color 0.3s ease;
-                }
-
-            .aboutOrg .mission-vision-row .value-card h3 {
-                margin-bottom: 1rem;
-                font-size: 1.5rem;
-                font-weight: 700;
-                color: var(--heading-color);
-            }
-
-            .aboutOrg .mission-vision-row .value-card p {
-                margin-bottom: 0;
-                color: color-mix(in srgb, var(--default-color), transparent 20%);
-                text-align: justify;
-            }
-
-    .organization-content {
-        background-color: var(--surface-color);
-        border-radius: 15px;
-        padding: 2.5rem;
-        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-        margin-bottom: 2rem;
-    }
-
-    .section-title {
-        color: var(--accent-color);
-        font-weight: 700;
-        margin-bottom: 1.5rem;
-        border-bottom: 2px solid var(--accent-color);
-        padding-bottom: 0.5rem;
-        display: inline-block;
-    }
-
-    .list-item {
-        margin-bottom: 0.5rem;
-        padding-right: 1rem;
-        position: relative;
-    }
-
-        .list-item:before {
-            content: "•";
-            color: var(--accent-color);
-            font-weight: bold;
-            margin-inline:8px;
-            /*position: absolute;*/
-            right: 0;
-        }
-
-    .members-list {
-        background-color: color-mix(in srgb, var(--accent-color), transparent 95%);
-        border-radius: 10px;
-        padding: 1.5rem;
-        margin: 1rem 0;
-    }
-</style>
+@section head {
+    <link href="~/NesdaTMP/assets/css/organisation.css"
+          rel="stylesheet"
+          asp-append-version="true" />
+          <link href="~/NesdaTMP/assets/css/hero-section2.css"
+          rel="stylesheet"
+          asp-append-version="true" />
+}
 
 <!-- Page Title -->
-<div class="page-title dark-background" style="background-image: url(/NesdaTMP/assets/img/NesdaImg/7.png);">
-    <div class="container position-relative">
-        <h1>@ViewData["Title"]</h1>
-        <p>@messageslocalizer["NesdaNomination"]</p>
+@await Html.PartialAsync("Components/PartialHero/_PageTitle",
+    new PageTitleViewModel
+    {
+        Title = @ViewData["Title"]?.ToString() ?? "",
+        BackgroundImage = "/NesdaTMP/assets/img/NesdaImg/dgpg.png"
+    })
 
+        
+<!-- End Page Title -->
+<!-- Srar Page Title -->
+@await Html.PartialAsync("Components/PartialHero/_PageAbout2",
+    new Ansej.Sidjeme.Web.Models.PageTitleViewModel2
+    {
+        // Correspondance de l'image (ImageAbout -> ImageSrc)
+        ImageSrc = Url.Content("~/NesdaTMP/assets/img/NesdaImg/Organisation.png"),
+        
+        // Configuration des badges et surtitres du thème
+        BadgeText = "Governance",
+        EyebrowText = "ORGANIZATION",
+        Subtitle = "Agency Governance",
+        
+        // Titre principal enrichi de balises HTML (interprétées par Html.Raw)
+        Title = "The National <em>Entrepreneurship</em><br>Support &amp; Development<br>Agency's Organization",
+        
+        // Correspondance du texte (LeadTextAbout -> LeadText)
+        LeadText = "In accordance with the provisions of Executive Decree n°96-296 dated 24 Rabi' al-Thani 1417 corresponding to September 8, 1996, as amended and supplemented, the National Entrepreneurship Support and Development Agency is governed by a Board of Directors, managed by a Director General and supported by a Supervisory Committee that ensures proper implementation of its missions and strategic objectives.",
 
-        <nav class="breadcrumbs">
-            <ol>
-                <li><a asp-controller="home" asp-action="Index">@messageslocalizer["Principal"]</a></li>
-                <li class="current"> @ViewData["Title"]</li>
-            </ol>
-        </nav>
-    </div>
-</div><!-- End Page Title -->
-<!-- Academics Section -->
-<section id="academics" class="academics section">
+        // Optionnel : Ajout de capsules technologiques (Pills) si vous souhaitez remplir l'espace du thème
+        Pills = new List<Ansej.Sidjeme.Web.Models.PillItem>
+        {
+            new() { Icon = "bi bi-diagram-3", Label = "Board of Directors" },
+            new() { Icon = "bi bi-person-workspace", Label = "Director General" },
+            new() { Icon = "bi bi-shield-check", Label = "Supervisory Committee" }
+        }
+    })
+    
+<!-- ORGANISATION SECTION (MV TEMPLATE) -->
+<section id="organisation" class="org-section">
+    <div class="org-container">
 
-    <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <!-- ══════════════════════════════════════
+             HERO — title + image
+        ══════════════════════════════════════ -->
+        <div class="org-hero">
 
-        <div class="intro-wrapper">
-            <div class="row align-items-center">
-                <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right" data-aos-delay="200">
-                    <div class="intro-image">
-                        <img src="~/NesdaTMP/assets/img/NesdaImg/Organisation.png" alt="OrganisationNesda" class="img-fluid rounded-lg shadow">
-                        <div class="accent-shape"></div>
-                    </div>
+            <!-- Left: text -->
+            <div class="org-hero-text">
+
+                
+
+                <div class="org-eyebrow">
+                    <div class="org-dot"></div>
+                    <span class="org-eyebrow-text">@messageslocalizer["AgencyGovernance"]</span>
+                    <div class="org-eyebrow-line"></div>
                 </div>
-                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
-                    <section class="about">
-                        <div class="container">
 
-                            <h1 class="display-6 fw-bold mb-4">
-                                @localizer["organisationNesda"]
-                            </h1>
-                            <p class="lead">
-                               @messageslocalizer["organisationNesdaText"] 
-                            </p>
-                        </div>
-                    </section>
-                </div>
-            </div>
-        </div>
+                <p class="org-subtitle">NESDA</p>
 
-
-
-    </div>
-
-</section><!-- /Academics Section -->
-
-
-<section class="aboutOrg">
-    <div class="container">
-
-        <!-- Organization Cards -->
-        <div class="row mission-vision-row">
-            <div class="col-lg-6 mb-4">
-                <div class="value-card">
-                    <div class="card-icon">
-                        <i class="bi bi-people-fill"></i>
-                    </div>
-                    <h3>@localizer["ConseilAdministration"]</h3>
-                    <p>@messageslocalizer["ConseilAdministration"]</p>
-                </div>
-            </div>
-            <div class="col-lg-6 mb-4">
-                <div class="value-card">
-                    <div class="card-icon">
-                        <i class="bi bi-person-workspace"></i>
-                    </div>
-                    <h3>@localizer["ComiteSuivi"]</h3>
-                    <p>
-                        @messageslocalizer["ComiteSuivi"]
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Detailed Content -->
-        <div class="organization-content">
-            <h2 class="section-title">@localizer["CompositionConseilAdmin"]</h2>
-            <div class="members-list">
-                <div class="margin-inline-start list-item">@localizer["CompositionConseilAdmin1"]</div>
-                <div class="list-item">@localizer["CompositionConseilAdmin2"]</div>
-                <div class="list-item">@localizer["CompositionConseilAdmin3"]</div>
-                <div class="list-item">@localizer["CompositionConseilAdmin4"]</div>
-                <div class="list-item">@localizer["CompositionConseilAdmin5"]</div>
-                <div class="list-item">@localizer["CompositionConseilAdmin6"]</div>
-                <div class="list-item">@localizer["CompositionConseilAdmin7"]</div>
-                <div class="list-item">@localizer["CompositionConseilAdmin8"]</div>
-                <div class="list-item">@localizer["CompositionConseilAdmin9"]</div>
-                <div class="list-item">@localizer["CompositionConseilAdmin10"]</div>
-                <div class="list-item">@localizer["CompositionConseilAdmin11"]</div>
                 
             </div>
 
-            <h3 class="section-title mt-4">@localizer["ReunionConseilAdmin"]</h3>
-            <p>@messageslocalizer["ReunionConseilAdmin"]</p>
+           
 
-            <h3 class="section-title mt-4">@localizer["MissionConseilSuivi"]</h3>
-            <div class="members-list">
-                <div class="list-item">@localizer["MissionConseilSuivi1"]</div>
-                <div class="list-item">@localizer["MissionConseilSuivi2"]</div>
-                <div class="list-item">@localizer["MissionConseilSuivi3"]</div>
-                <div class="list-item">@localizer["MissionConseilSuivi4"]</div>
-                <div class="list-item">@localizer["MissionConseilSuivi5"]</div>
+        </div><!-- /org-hero -->
+
+
+        <!-- ── Stats bar ── -->
+        <div class="org-stats">
+            <div class="org-stat">
+                <div class="org-stat-num">13</div>
+                <div class="org-stat-lbl">@messageslocalizer["BoardMembers"]</div>
+            </div>
+            <div class="org-stat">
+                <div class="org-stat-num">4+</div>
+                <div class="org-stat-lbl">@messageslocalizer["AnnualSessions"]</div>
+            </div>
+            <div class="org-stat">
+                <div class="org-stat-num">5</div>
+                <div class="org-stat-lbl">@messageslocalizer["CommitteeTasks"]</div>
             </div>
         </div>
-    </div>
+
+
+        <!-- ── Divider ── -->
+        <div class="org-divider">
+            <div class="org-divider-line l"></div>
+            <span class="org-divider-label">@messageslocalizer["GovernanceBodies"]</span>
+            <div class="org-divider-line r"></div>
+        </div>
+
+
+        <!-- ══════════════════════════════════════
+             GOVERNANCE CARDS
+        ══════════════════════════════════════ -->
+        <div class="org-gov-grid">
+
+            <div class="org-gov-card">
+                <div class="org-gov-card-icon">
+                    <i class="bi bi-people-fill"></i>
+                </div>
+                <div class="org-gov-card-label">@messageslocalizer["DeliberativeBody"]</div>
+                <h2 class="org-gov-card-title">@messageslocalizer["ConseilAdministration"]</h2>
+                <p class="org-gov-card-body">
+                    @messageslocalizer["ConseilAdministration"]
+                </p>
+                <div class="org-gov-wm">BD</div>
+            </div>
+
+            <div class="org-gov-card">
+                <div class="org-gov-card-icon">
+                    <i class="bi bi-person-workspace"></i>
+                </div>
+                <div class="org-gov-card-label">@messageslocalizer["OversightBody"]</div>
+                <h2 class="org-gov-card-title">@messageslocalizer["ComiteSuivi"]</h2>
+                <p class="org-gov-card-body">
+                    @messageslocalizer["ComiteSuivi"]
+                </p>
+                <div class="org-gov-wm">MC</div>
+            </div>
+
+        </div><!-- /org-gov-grid -->
+
+
+        <!-- ── Divider ── -->
+        <div class="org-divider">
+            <div class="org-divider-line l"></div>
+            <span class="org-divider-label">@messageslocalizer["BoardComposition"]</span>
+            <div class="org-divider-line r"></div>
+        </div>
+
+
+        <!-- ══════════════════════════════════════
+             BOARD COMPOSITION
+        ══════════════════════════════════════ -->
+        <div class="org-composition">
+
+            <div class="org-comp-header">
+                <div class="org-comp-title-block">
+                    <p class="org-comp-label">@messageslocalizer["Members"]</p>
+                    <h2 class="org-comp-title">
+                        @messageslocalizer["CompositionConseilAdmin"]
+                    </h2>
+                </div>
+                <div class="org-comp-count">
+                    <span class="org-comp-count-num">13</span>
+                    <span class="org-comp-count-lbl">@messageslocalizer["Members"]</span>
+                </div>
+            </div>
+
+            <div class="org-members-grid">
+
+                <div class="org-member-item">
+                    <div class="org-member-bullet"><i class="bi bi-person-fill"></i></div>
+                    <p class="org-member-text">
+                        @messageslocalizer["CompositionConseilAdmin1"]
+                    </p>
+                </div>
+
+                <div class="org-member-item">
+                    <div class="org-member-bullet"><i class="bi bi-person-fill"></i></div>
+                    <p class="org-member-text">
+                        @messageslocalizer["CompositionConseilAdmin2"]
+                    </p>
+                </div>
+
+                <div class="org-member-item">
+                    <div class="org-member-bullet"><i class="bi bi-person-fill"></i></div>
+                    <p class="org-member-text">
+                        @messageslocalizer["CompositionConseilAdmin3"]
+                    </p>
+                </div>
+
+                <div class="org-member-item">
+                    <div class="org-member-bullet"><i class="bi bi-person-fill"></i></div>
+                    <p class="org-member-text">
+                        @messageslocalizer["CompositionConseilAdmin4"]
+                    </p>
+                </div>
+
+                <div class="org-member-item">
+                    <div class="org-member-bullet"><i class="bi bi-person-fill"></i></div>
+                    <p class="org-member-text">
+                        @messageslocalizer["CompositionConseilAdmin5"]
+                    </p>
+                </div>
+
+                <div class="org-member-item">
+                    <div class="org-member-bullet"><i class="bi bi-person-fill"></i></div>
+                    <p class="org-member-text">
+                        @messageslocalizer["CompositionConseilAdmin6"]
+                    </p>
+                </div>
+
+                <div class="org-member-item">
+                    <div class="org-member-bullet"><i class="bi bi-person-fill"></i></div>
+                    <p class="org-member-text">
+                        @messageslocalizer["CompositionConseilAdmin7"]
+                    </p>
+                </div>
+
+                <div class="org-member-item">
+                    <div class="org-member-bullet"><i class="bi bi-person-fill"></i></div>
+                    <p class="org-member-text">
+                        @messageslocalizer["CompositionConseilAdmin8"]
+                    </p>
+                </div>
+
+                <div class="org-member-item">
+                    <div class="org-member-bullet"><i class="bi bi-bank"></i></div>
+                    <p class="org-member-text">
+                        @messageslocalizer["CompositionConseilAdmin9"]
+                    </p>
+                </div>
+
+                <div class="org-member-item">
+                    <div class="org-member-bullet"><i class="bi bi-building"></i></div>
+                    <p class="org-member-text">
+                        @messageslocalizer["CompositionConseilAdmin10"]
+                    </p>
+                </div>
+
+                <div class="org-member-item">
+                    <div class="org-member-bullet"><i class="bi bi-people"></i></div>
+                    <p class="org-member-text">
+                        @messageslocalizer["CompositionConseilAdmin11"]
+                    </p>
+                </div>
+
+            </div><!-- /org-members-grid -->
+
+        </div><!-- /org-composition -->
+
+
+        <!-- ── Divider ── -->
+        <div class="org-divider">
+            <div class="org-divider-line l"></div>
+            <span class="org-divider-label">@messageslocalizer["OperationsOversight"]</span>
+            <div class="org-divider-line r"></div>
+        </div>
+
+
+        <!-- ══════════════════════════════════════
+             MEETINGS + TASKS
+        ══════════════════════════════════════ -->
+        <div class="org-detail-grid">
+
+            <div class="org-detail-card">
+                <div class="org-detail-icon">
+                    <i class="bi bi-calendar3"></i>
+                </div>
+                <div class="org-detail-label">@messageslocalizer["Frequency"]</div>
+                <h3 class="org-detail-title">@messageslocalizer["BoardMeetings"]</h3>
+                <p class="org-detail-body">
+                    @messageslocalizer["ReunionConseilAdmin"]
+                </p>
+            </div>
+
+            <div class="org-detail-card">
+                <div class="org-detail-icon">
+                    <i class="bi bi-clipboard2-check"></i>
+                </div>
+                <div class="org-detail-label">@messageslocalizer["Responsibilities"]</div>
+                <h3 class="org-detail-title">@messageslocalizer["TasksMonitoringCommittee"]</h3>
+                <ul class="org-task-list">
+                    <li class="org-task-item">
+                        <div class="org-task-dot"></div>
+                        <span class="org-task-text">@messageslocalizer["MissionConseilSuivi1"]</span>
+                    </li>
+                    <li class="org-task-item">
+                        <div class="org-task-dot"></div>
+                        <span class="org-task-text">@messageslocalizer["MissionConseilSuivi2"]</span>
+                    </li>
+                    <li class="org-task-item">
+                        <div class="org-task-dot"></div>
+                        <span class="org-task-text">@messageslocalizer["MissionConseilSuivi3"]</span>
+                    </li>
+                    <li class="org-task-item">
+                        <div class="org-task-dot"></div>
+                        <span class="org-task-text">@messageslocalizer["MissionConseilSuivi4"]</span>
+                    </li>
+                    <li class="org-task-item">
+                        <div class="org-task-dot"></div>
+                        <span class="org-task-text">@messageslocalizer["MissionConseilSuivi5"]</span>
+                    </li>
+                </ul>
+            </div>
+
+        </div><!-- /org-detail-grid -->
+
+    </div><!-- /org-container -->
+
 </section>
 

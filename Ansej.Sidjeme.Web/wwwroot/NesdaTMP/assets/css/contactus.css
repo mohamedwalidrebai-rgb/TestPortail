@@ -1,0 +1,671 @@
+﻿/* ═══════════════════════════════════════════════
+   NESDA — contact.css
+   Depends on: variables.css, init.css
+   Tokens scoped to .ct-page
+   ═══════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════
+   PAGE WRAPPER
+══════════════════════════════════════════ */
+.ct-page {
+    font-family: var(--font-sans);
+    color: var(--text-hi);
+}
+
+/* ══════════════════════════════════════════
+   MAIN CONTENT BACKGROUND
+══════════════════════════════════════════ */
+.ct-main {
+    position: relative;
+    background: var(--gradient-bg);
+    padding: 5rem 0 5rem;
+    overflow: hidden;
+    
+}
+
+    /* BG grid */
+    .ct-main::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background-image: linear-gradient(var(--teal-bg) 1px, transparent 1px), linear-gradient(90deg, var(--teal-bg) 1px, transparent 1px);
+        background-size: 52px 52px;
+        mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.5) 10%, rgba(0,0,0,.5) 90%, transparent 100%);
+        -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.5) 10%, rgba(0,0,0,.5) 90%, transparent 100%);
+    }
+
+    /* Ambient glows */
+    .ct-main::after {
+        content: '';
+        position: absolute;
+        top: -120px;
+        left: -80px;
+        width: 520px;
+        height: 520px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(65,193,186,.09) 0%, transparent 65%);
+        z-index: 0;
+        pointer-events: none;
+    }
+
+.ct-glow-b {
+    position: absolute;
+    bottom: -80px;
+    right: -60px;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,180,255,.06) 0%, transparent 65%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Vertical accent lines */
+.ct-lines {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+    .ct-lines::before,
+    .ct-lines::after {
+        content: '';
+        position: absolute;
+        width: 1px;
+        height: 100%;
+        background: linear-gradient(180deg, transparent, var(--teal-dim), transparent);
+    }
+
+    .ct-lines::before {
+        left: 8%;
+    }
+
+    .ct-lines::after {
+        right: 8%;
+    }
+
+.ct-main .container {
+    position: relative;
+    z-index: 1;
+    width: 80%;
+    margin: 0 auto;
+}
+
+/* ══════════════════════════════════════════
+   BLOCK SPACING
+══════════════════════════════════════════ */
+.ct-block {
+    margin-bottom: 4.5rem;
+}
+
+/* ══════════════════════════════════════════
+   SECTION TYPOGRAPHY
+══════════════════════════════════════════ */
+.ct-section-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(65,193,186,.70);
+    font-weight: 500;
+    margin-bottom: .5rem;
+}
+
+.ct-section-title {
+    font-family: var(--font-serif);
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 700;
+    color: var(--text-hi);
+    line-height: 1.2;
+    margin-bottom: .8rem;
+    position: relative;
+    display: inline-block;
+}
+
+    .ct-section-title em {
+        font-style: italic;
+        color: var(--teal);
+    }
+
+    .ct-section-title::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: -10px;
+        width: 40px;
+        height: 2px;
+        background: var(--teal);
+        border-radius: 2px;
+        opacity: .8;
+    }
+
+.ct-section-text {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.85;
+    margin-top: 1.2rem;
+    margin-bottom: 2rem;
+    max-width: 640px;
+}
+
+/* Section divider */
+.ct-divider {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 3.5rem 0;
+}
+
+.ct-divider-line {
+    flex: 1;
+    height: 1px;
+}
+
+    .ct-divider-line.l {
+        background: linear-gradient(90deg, transparent, var(--teal-border));
+    }
+
+    .ct-divider-line.r {
+        background: linear-gradient(90deg, var(--teal-border), transparent);
+    }
+
+.ct-divider-label {
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ══════════════════════════════════════════
+   CONTACT INFO CARDS
+══════════════════════════════════════════ */
+.ct-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+}
+
+.ct-card {
+    position: relative;
+    background: var(--teal-bg-card);
+    border: 1px solid var(--teal-border);
+    border-radius: var(--radius-lg);
+    padding: 2.2rem 1.8rem;
+    text-align: center;
+    overflow: hidden;
+    transition: border-color .3s, background .3s, transform .3s;
+}
+
+    .ct-card:hover {
+        border-color: var(--teal-border-hi);
+        background: var(--teal-bg);
+        transform: translateY(-5px);
+        box-shadow: 0 16px 40px rgba(0,0,0,.25);
+    }
+
+    .ct-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--teal-glow), transparent);
+    }
+
+    .ct-card::after {
+        content: '';
+        position: absolute;
+        bottom: -50px;
+        right: -50px;
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(65,193,186,.07) 0%, transparent 70%);
+        pointer-events: none;
+    }
+
+.ct-card-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--teal-bg);
+    border: 1px solid var(--teal-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.4rem;
+    transition: background .3s, border-color .3s, transform .3s;
+}
+
+.ct-card:hover .ct-card-icon {
+    background: var(--teal-bg-hi);
+    border-color: var(--teal-border-hi);
+    transform: scale(1.1);
+}
+
+.ct-card-icon i {
+    font-size: 1.5rem;
+    color: var(--teal);
+}
+
+.ct-card-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-hi);
+    margin-bottom: .6rem;
+    letter-spacing: .3px;
+}
+
+.ct-card-info {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.65;
+}
+
+    .ct-card-info a {
+        color: var(--teal);
+        text-decoration: none;
+        transition: color .2s;
+    }
+
+        .ct-card-info a:hover {
+            color: var(--text-hi);
+        }
+
+    .ct-card-info h3 {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--teal);
+        margin: 0;
+    }
+
+/* ══════════════════════════════════════════
+   CONTACT FORM
+══════════════════════════════════════════ */
+.ct-form-wrap {
+    position: relative;
+    background: var(--teal-bg-card);
+    border: 1px solid var(--teal-border);
+    border-radius: var(--radius-xl);
+    padding: 2.5rem 2.2rem;
+    overflow: hidden;
+    height: 100%;
+}
+
+    .ct-form-wrap::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--teal-glow), transparent);
+    }
+
+    .ct-form-wrap::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 3px;
+        background: linear-gradient(180deg, transparent, var(--teal) 25%, rgba(0,180,255,.45) 75%, transparent);
+    }
+
+/* Form inputs */
+.ct-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-dim);
+    margin-bottom: .45rem;
+    letter-spacing: .3px;
+}
+
+.ct-input {
+    width: 100%;
+    background: rgba(255,255,255,.025);
+    border: 1px solid var(--teal-border);
+    border-radius: var(--radius-md);
+    padding: .75rem 1rem;
+    font-size: 13.5px;
+    color: var(--text-hi);
+    transition: border-color .25s, box-shadow .25s, background .25s;
+    font-family: var(--font-sans);
+}
+
+    .ct-input:focus {
+        border-color: var(--teal);
+        box-shadow: 0 0 0 3px var(--teal-dim);
+        background: rgba(65,193,186,.04);
+        outline: none;
+        color: var(--text-hi);
+    }
+
+    .ct-input::placeholder {
+        color: var(--text-muted);
+    }
+
+/* Select2 overrides */
+.select2-container--default .select2-selection--single {
+    background: rgba(255,255,255,.025) !important;
+    border: 1px solid var(--teal-border) !important;
+    border-radius: var(--radius-md) !important;
+    height: auto !important;
+    padding: .75rem 1rem !important;
+    color: var(--text-hi) !important;
+}
+
+    .select2-container--default .select2-selection--single .select2-selection__rendered {
+        color: var(--text-hi) !important;
+        line-height: 1.5 !important;
+        padding: 0 !important;
+    }
+
+    .select2-container--default .select2-selection--single .select2-selection__arrow {
+        top: 50% !important;
+        transform: translateY(-50%);
+    }
+
+.select2-dropdown {
+    background: #0a1f2e !important;
+    border: 1px solid var(--teal-border) !important;
+    border-radius: var(--radius-md) !important;
+}
+
+.select2-container--default .select2-results__option {
+    color: var(--text-dim) !important;
+    font-size: 13px;
+}
+
+.select2-container--default .select2-results__option--highlighted {
+    background: var(--teal-bg) !important;
+    color: var(--teal) !important;
+}
+
+/* Checkbox */
+.ct-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: .7rem;
+    font-size: 12.5px;
+    color: var(--text-dim);
+    cursor: pointer;
+}
+
+    .ct-checkbox input[type="checkbox"] {
+        accent-color: var(--teal);
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    .ct-checkbox a {
+        color: var(--teal);
+        text-decoration: none;
+    }
+
+        .ct-checkbox a:hover {
+            color: var(--text-hi);
+        }
+
+/* Submit button */
+.ct-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: .9rem 2rem;
+    background: var(--teal-bg);
+    border: 1px solid rgba(65,193,186,.4);
+    border-radius: var(--radius-pill);
+    color: var(--teal);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: .4px;
+    transition: background .25s, border-color .25s, transform .2s, box-shadow .25s;
+    font-family: var(--font-sans);
+}
+
+    .ct-submit:hover:not(:disabled) {
+        background: var(--teal-bg-hi);
+        border-color: var(--teal-border-hi);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 28px rgba(65,193,186,.2);
+    }
+
+    .ct-submit:disabled {
+        opacity: .38;
+        cursor: not-allowed;
+    }
+
+    .ct-submit i {
+        font-size: 17px;
+    }
+
+/* Form row spacing */
+.ct-form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.ct-form-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+}
+
+/* ══════════════════════════════════════════
+   MAP PANEL
+══════════════════════════════════════════ */
+.ct-map-col {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.ct-map-wrap {
+    position: relative;
+    flex: 1;
+    background: var(--teal-bg-card);
+    border: 1px solid var(--teal-border);
+    border-radius: var(--radius-xl);
+    padding: 1.5rem;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .ct-map-wrap::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--teal-glow), transparent);
+    }
+
+svg#algeria-map {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+    svg#algeria-map path {
+        fill: rgba(65,193,186,.10);
+        stroke: rgba(65,193,186,.40);
+        stroke-width: 1;
+        cursor: pointer;
+        transition: fill .25s, stroke .25s;
+    }
+
+        svg#algeria-map path:hover {
+            fill: rgba(65,193,186,.30);
+            stroke: var(--teal);
+        }
+
+        svg#algeria-map path.selected {
+            fill: var(--teal);
+            stroke: #fff;
+            filter: drop-shadow(0 0 10px rgba(65,193,186,.7));
+        }
+
+/* Tooltip */
+#tooltip {
+    position: fixed;
+    background: rgba(6,15,30,.92);
+    border: 1px solid var(--teal-border);
+    color: var(--text-hi);
+    padding: 5px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    letter-spacing: 1px;
+    pointer-events: none;
+    display: none;
+    z-index: 9999;
+    transform: translate(-50%, -130%);
+    white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(0,0,0,.4);
+}
+
+/* ══════════════════════════════════════════
+   FORM FEEDBACK (success / error alerts)
+══════════════════════════════════════════ */
+.ct-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 1rem 1.2rem;
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 1.2rem;
+}
+
+    .ct-alert.success {
+        background: rgba(65,193,186,.08);
+        border: 1px solid rgba(65,193,186,.35);
+        color: var(--teal);
+    }
+
+    .ct-alert.error {
+        background: rgba(255,80,80,.06);
+        border: 1px solid rgba(255,80,80,.25);
+        color: #ff8080;
+    }
+
+    .ct-alert i {
+        font-size: 18px;
+        flex-shrink: 0;
+        margin-top: 1px;
+    }
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media (max-width: 992px) {
+    .ct-form-cols {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .ct-main {
+        padding: 3rem 0;
+    }
+
+    .ct-block {
+        margin-bottom: 3rem;
+    }
+
+    .ct-cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ct-map-wrap {
+        min-height: 320px;
+    }
+}
+
+@media (max-width: 480px) {
+    .ct-form-wrap {
+        padding: 1.75rem 1.25rem;
+    }
+}
+/* ══════════════════════════════════════════
+           SVG INTERACTIVE MAP & TOOLTIP ENGINE
+        ══════════════════════════════════════════ */
+#algeria-map {
+    width: 100%;
+    height: auto;
+    max-height: 520px;
+    display: block;
+}
+
+    #algeria-map path {
+        fill: rgba(65, 193, 186, 0.10);
+        stroke: rgba(65, 193, 186, 0.40);
+        stroke-width: 1;
+        cursor: pointer;
+        transition: fill 0.2s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.2s ease;
+    }
+
+        /* Hover effect across wilaya boundaries */
+        #algeria-map path:hover {
+            fill: rgba(65, 193, 186, 0.35) !important;
+            stroke: var(--teal, #41c1ba);
+        }
+
+        /* Active highlight status from click or dropdown selection */
+        #algeria-map path.selected {
+            fill: var(--teal, #41c1ba) !important;
+            stroke: #ffffff !important;
+            stroke-width: 1.5;
+            filter: drop-shadow(0 0 12px rgba(65, 193, 186, 0.65));
+        }
+
+/* Fixed coordinate tracking window element */
+#tooltip {
+    position: fixed;
+    background: rgba(10, 31, 46, 0.96);
+    border: 1px solid var(--teal-border, rgba(65, 193, 186, 0.3));
+    color: var(--text-hi, #ffffff);
+    padding: 6px 14px;
+    border-radius: var(--radius-sm, 4px);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    pointer-events: none; /* Prevents visual stuttering on cursor hover tracking */
+    display: none;
+    z-index: 9999;
+    transform: translate(-50%, -135%);
+    white-space: nowrap;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    font-family: var(--font-sans), sans-serif;
+}
+
+/* Custom Framework Columns Grid Configuration (No Bootstrap) */
+.ct-main-layout-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: stretch;
+}
+
+@media (max-width: 992px) {
+    .ct-main-layout-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}

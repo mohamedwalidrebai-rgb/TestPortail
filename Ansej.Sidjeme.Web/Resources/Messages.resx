@@ -118,294 +118,2860 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="ACCOMPAGNEMENT" xml:space="preserve">
-    <value>ACCOMPAGNEMENT</value>
+    <value>Accompaniment</value>
   </data>
   <data name="ACCOMPAGNEMENTDETAILS" xml:space="preserve">
-    <value>Un accompagnement durant tout le processus de création et d'exploitation de votre microentreprise</value>
+    <value>The Agency ensures support to idea holders and owners of investment projects in micro-enterprises at all stages from the conception of the entrepreneurial idea to the launch of the micro-enterprise, and even beyond</value>
   </data>
-  <data name="ActDetails1" xml:space="preserve">
-    <value>Durant le mois sacré du Ramadhan, Nesda organise des expo-vente des microentreprises.</value>
+  <data name="AccompagnementT1" xml:space="preserve">
+    <value>Project Accompaniment</value>
   </data>
-  <data name="ActDetails2" xml:space="preserve">
-    <value>Signature d'une convention de partenariat entre NESDA et CNMA.</value>
-  </data>
-  <data name="ActDetails3" xml:space="preserve">
-    <value>Le Wali de Tissemsilt inaugaure le nouveau siège de l'Antenne locale de Tissemsilt.</value>
-  </data>
-  <data name="Activite" xml:space="preserve">
-    <value>Activité</value>
-  </data>
-  <data name="Actualités" xml:space="preserve">
-    <value>Actualités</value>
-  </data>
-  <data name="AgenceWAntennes" xml:space="preserve">
-    <value>Agences Wilaya
-et Antennes Locales</value>
-  </data>
-  <data name="Agricole" xml:space="preserve">
-    <value>Secteur agricole</value>
-  </data>
-  <data name="AgricoleT1" xml:space="preserve">
-    <value>Cultivez Succès &amp;</value>
-  </data>
-  <data name="AgricoleT2" xml:space="preserve">
-    <value>Faites Grandir.</value>
+  <data name="AccompagnementT2" xml:space="preserve">
+    <value>Tailored guidance for project holders throughout their entrepreneurial journey</value>
   </data>
   <data name="Années" xml:space="preserve">
     <value>Années</value>
   </data>
-  <data name="AntenneTissemsilt" xml:space="preserve">
-    <value>Antenne Tissemsilt</value>
-  </data>
-  <data name="Apropos" xml:space="preserve">
-    <value>Définition / À propos de l'agence</value>
-  </data>
   <data name="AproposD2" xml:space="preserve">
-    <value>hjhjkqsdhjqshdjkqhsjkdhqsjkhdjkqshdjkqhdjhqsjkdhqksjdhkjqshdjkqsd</value>
+    <value>The Agency and its mechanism have recently undergone significant and important developments, reflecting a series of reforms aimed at a radical shift from a purely administrative approach in processing files to a coherent economic approach, in addition to improving efficiency and performance in management, particularly regarding financial risk management, as well as raising awareness of entrepreneurial thinking and enhancing the skills and competencies of young people. The aim is to encourage the creation of high-performing micro-enterprises that are resilient and generate sustainable added value in the national economy.</value>
   </data>
   <data name="AproposD3" xml:space="preserve">
-    <value>hjhjkqsdhjqshdjkqhsjkdhqsjkhdjkqshdjkqhdjhqsjkdhqksjdhkjqshdjkqsd</value>
+    <value>The National Entrepreneurship Support and Development Agency comprises 51 wilaya agencies, as well as many branches distributed across the national territory, with more than 170 local branches. In addition, there are presence points through more than 200 Entrepreneurship Development Centers, distributed across various universities, institutes, and schools in the higher education sector, as well as institutes and institutions in the vocational education and training sector.</value>
   </data>
   <data name="Aproposdetails" xml:space="preserve">
-    <value>Promouvoir un écosystème entrepreneurial favorisant la création,                 le financement et le développement de microentreprises performantes,
- résilientes et créatrices de valeur ajoutée durable pour les citoyens
- et pour la nation.</value>
+    <value>The National Entrepreneurship Support and Development Agency is a government body of a special nature, placed under the tutelage of the Ministry of Knowledge Economy, Start-ups, and Micro-Enterprises. It manages a mechanism with an economic approach, aimed at supporting project holders in creating and expanding micro-enterprises in the production of goods and services, with the goal of generating wealth and sustainable employment opportunities. The Agency’s tasks focus on the following core activities</value>
   </data>
-  <data name="Avantage" xml:space="preserve">
-    <value>Avantages</value>
+  <data name="CDECardDesc" xml:space="preserve">
+    <value>Intensive structural qualifications hosted directly inside university hubs and entrepreneurship centers.</value>
   </data>
-  <data name="Avril2025" xml:space="preserve">
-    <value>Avril 2025</value>
+  <data name="CDECardTitle" xml:space="preserve">
+    <value>Business Development Centers</value>
   </data>
-  <data name="BienvenueFAQ" xml:space="preserve">
-    <value>Bienvenue dans notre section FAQ</value>
+  <data name="CDELi1" xml:space="preserve">
+    <value>Feasibility and market integration studies</value>
   </data>
-  <data name="BTP" xml:space="preserve">
-    <value>Secteur du Bâtiment et des Travaux Publics</value>
+  <data name="CDELi2" xml:space="preserve">
+    <value>Financial structuring and legal validation</value>
   </data>
-  <data name="BTPT1" xml:space="preserve">
-    <value>Votre vision</value>
+  <data name="CDELi3" xml:space="preserve">
+    <value>Coaching by authorized university supervisors</value>
   </data>
-  <data name="BTPT2" xml:space="preserve">
-    <value>notre fondation</value>
+  <data name="CDELi4" xml:space="preserve">
+    <value>Direct administrative registration paths</value>
   </data>
-  <data name="commentpeut-onvousaider?" xml:space="preserve">
-    <value>comment peut-on vous aider?</value>
+  <data name="RegTitle" xml:space="preserve">
+    <value>Online Registration</value>
   </data>
-  <data name="Contact" xml:space="preserve">
-    <value>Contact</value>
+  <data name="RegDescShort" xml:space="preserve">
+    <value>Submit your application quickly and securely through our digital portal.</value>
   </data>
-  <data name="Coopérations" xml:space="preserve">
-    <value>Coopérations</value>
+  <data name="GetStarted" xml:space="preserve">
+    <value>Get started</value>
   </data>
-  <data name="CreationAgence" xml:space="preserve">
-    <value>la création de l'Agence</value>
+  <data name="TrackTitle" xml:space="preserve">
+    <value>Track your application</value>
   </data>
-  <data name="CSVF" xml:space="preserve">
-    <value>CSVF</value>
+  <data name="TrackDescShort" xml:space="preserve">
+    <value>Follow your dossier status in real time at every stage.</value>
   </data>
-  <data name="Depuis" xml:space="preserve">
-    <value>Depuis</value>
+  <data name="TrackNow" xml:space="preserve">
+    <value>Track now</value>
   </data>
-  <data name="desExpo-Vente" xml:space="preserve">
-    <value>des Expo-Vente</value>
+  <data name="OnlineTrainingTitle" xml:space="preserve">
+    <value>Online Training</value>
   </data>
-  <data name="Enligne" xml:space="preserve">
-    <value>En ligne</value>
+  <data name="OnlineTrainingDescShort" xml:space="preserve">
+    <value>Structured courses to build the skills your business needs.</value>
   </data>
-  <data name="Etapes" xml:space="preserve">
-    <value>Principales étapes</value>
+  <data name="StartLearning" xml:space="preserve">
+    <value>learning</value>
   </data>
-  <data name="Evaluation" xml:space="preserve">
-    <value>Evaluation</value>
+  <data name="HubTitle" xml:space="preserve">
+    <value>Small Business Hub</value>
+  </data>
+  <data name="HubDescShort" xml:space="preserve">
+    <value>Resources and tools for small business owners to thrive.</value>
+  </data>
+  <data name="ExploreHub" xml:space="preserve">
+    <value>Explore hub</value>
+  </data>
+  <data name="WataniTitle" xml:space="preserve">
+    <value>Al Tawte — Watani</value>
+  </data>
+  <data name="WataniDescShort" xml:space="preserve">
+    <value>National solidarity platform connecting communities and entrepreneurs.</value>
+  </data>
+  <data name="VisitWatani" xml:space="preserve">
+    <value>Visit Watani</value>
+  </data>
+  <data name="CDELi5" xml:space="preserve">
+    <value>Continuous mentoring workshops</value>
+  </data>
+  <data name="CDESessionsTitle" xml:space="preserve">
+    <value>Local Ecosystem Sessions</value>
+  </data>
+  <data name="CDEType" xml:space="preserve">
+    <value>CDE</value>
+  </data>
+  <data name="CentreComunicationD1" xml:space="preserve">
+    <value>Nasda’s call center provides a direct communication channel, and works to respond quickly to your concerns and guidance</value>
+  </data>
+  <data name="CentreComunicationD2" xml:space="preserve">
+    <value>Through this channel, we seek to enhance transparency and improve the user experience</value>
+  </data>
+  <data name="ChoisissezProgramme" xml:space="preserve">
+    <value>Choose the program that matches your current stage of development.</value>
+  </data>
+  <data name="ComiteSuivi" xml:space="preserve">
+    <value>The Monitoring Committee is tasked with exercising post-implementation oversight of the Board of Directors’ decisions. It meets at the end of each quarter and provides useful observations and recommendations on the best ways to implement the programs and projects initiated by the agency.</value>
+  </data>
+  <data name="ConseilAdministration" xml:space="preserve">
+    <value>The Board of Directors deliberates, in accordance with applicable laws and regulations, on the Agency’s activity program, estimated budget, the Agency’s organization and internal regulations, the annual plan for financing the Agency’s activities, as well as the use of financial means, the creation of annexes and the completion of investments.</value>
+  </data>
+  <data name="ContactUs" xml:space="preserve">
+    <value>Contact Us Now – Our team is ready to serve you around the clock</value>
+  </data>
+  <data name="DescriptionAgenceP1" xml:space="preserve">
+    <value>has undergone a significant momentum, marking a crucial turning point in the national system for supporting micro-enterprise creation. This reflects a major strategic shift, moving from an administrative model focused on youth employment to an economic mechanism centered on the creation of successful and sustainable micro-enterprises. This new approach is based on providing greater support to project holders, aiming to help their ideas emerge, mature, and transform into profitable and viable projects.</value>
+  </data>
+  <data name="DescriptionAgenceP2" xml:space="preserve">
+    <value>positions itself as a real engine of economic transformation, by contributing effectively to the efforts of public authorities to reduce the import bill, diversify the economy, increase its resilience and generate high value-added job opportunities</value>
+  </data>
+  <data name="DescriptionAgenceP2,1" xml:space="preserve">
+    <value>The strategic shift in the agency’s role has required a number of adjustments, on the one hand, on the external level, through the establishment of strategic partnerships with key sectors in the entrepreneurial ecosystem, namely higher education and scientific research, as well as vocational training, to create and promote</value>
+  </data>
+  <data name="DescriptionAgenceP2,2" xml:space="preserve">
+    <value>) throughout the country, in addition to important partnerships with social and economic actors in key sectors such as Employment, Insurance and Agriculture</value>
+  </data>
+  <data name="DescriptionAgenceP3,1" xml:space="preserve">
+    <value>On the internal front, the agency strengthened its project evaluation and risk management capabilities by implementing training programs for its staff and adopting a new internal organization that ensures a coherent strategy and reinforces the agency's core functions, such as planning, support, evaluation, collection, and resource management. In addition, the agency has launched digital tools such as a</value>
+  </data>
+  <data name="DescriptionAgenceP3,2" xml:space="preserve">
+    <value>digital platforms such as</value>
+  </data>
+  <data name="DescriptionAgenceP3,3" xml:space="preserve">
+    <value>project evaluation platform and</value>
+  </data>
+  <data name="DescriptionAgenceP3,4" xml:space="preserve">
+    <value>performance monitoring platform, in addition to its existing website</value>
+  </data>
+  <data name="DescriptionAgenceP4" xml:space="preserve">
+    <value>The agency intends to continue the dynamic development and transformation of its operational framework, aiming to enhance the "trust" of project holders and encourage the integration of micro and small enterprises into national value chains. The ultimate goal is to enable the agency to fully play its role as a catalyst for economic transformation in service of national development.</value>
+  </data>
+  <data name="DigitalLearning" xml:space="preserve">
+    <value>E-Learning</value>
   </data>
   <data name="Expérience" xml:space="preserve">
     <value>Expérience</value>
   </data>
-  <data name="FCMG" xml:space="preserve">
-    <value>Fonds de Garantie</value>
-  </data>
-  <data name="Financement" xml:space="preserve">
-    <value>FINANCEMENT</value>
-  </data>
-  <data name="FinancementAlloue" xml:space="preserve">
-    <value>Financement alloué aux Microentreprises</value>
+  <data name="FINANCEMENT" xml:space="preserve">
+    <value>Financing</value>
   </data>
   <data name="FINANCEMENTDETAIS" xml:space="preserve">
-    <value>Des formules de financement par des prêts non rémunérés (PNR)
- adaptées pour la création et l'extension de votre activité microentreprise</value>
+    <value>The Agency grants financial subsidies according to various financing formulas, in collaboration with its partners from the public banking sector, in addition to tax privileges to the beneficiaries of the Agency's mechanism, in accordance with the legislative regulation in force</value>
   </data>
   <data name="FORMATION" xml:space="preserve">
-    <value>FORMATION</value>
+    <value>Training</value>
   </data>
   <data name="FORMATIONDETAILS" xml:space="preserve">
-    <value>Des formations sur l'entreprenariat et la gestion
-des microentreprises à travers les CDE</value>
+    <value>Through its training programs, the Agency aims to promote and spread the entrepreneurial thinking among young people by organizing training sessions, in collaboration with its partners, within Entrepreneurship Development Centers, on skills and knowledge related to entrepreneurship and the creation and management of micro-enterprises</value>
   </data>
-  <data name="Formationenligne" xml:space="preserve">
-    <value>Formation en ligne</value>
+  <data name="ILOCardDesc" xml:space="preserve">
+    <value>Global management and business validation methods certified by the International Labour Organization.</value>
   </data>
-  <data name="Impact70" xml:space="preserve">
-    <value>Impact 70</value>
+  <data name="ILOCardTitle" xml:space="preserve">
+    <value>ILO Training</value>
+  </data>
+  <data name="ILOLi1" xml:space="preserve">
+    <value>Generate Your Business Idea (GYB)</value>
+  </data>
+  <data name="ILOLi2" xml:space="preserve">
+    <value>Start Your Business (SYB)</value>
+  </data>
+  <data name="ILOLi3" xml:space="preserve">
+    <value>Certified international certificates</value>
+  </data>
+  <data name="ILOLi4" xml:space="preserve">
+    <value>Standardized evaluation methodology</value>
+  </data>
+  <data name="ILOSessionsTitle" xml:space="preserve">
+    <value>International Sessions</value>
+  </data>
+  <data name="ILOType" xml:space="preserve">
+    <value>ILO</value>
   </data>
   <data name="Impact70Details" xml:space="preserve">
-    <value>Le programme national de NESDA destiné à la microentreprise engagée dans le développement local</value>
+    <value>The program was implemented in accordance with the commitments made by President of the republic Mr. Abdelmadjid Tebboune, to develop “a new economic model based on diversified growth and knowledge economy.” Those commitments reflect a strong dedication to youth empowerment and the promotion of entrepreneurship, encouraging young people to realize their projects. They are consistent with his strategic vision to raise the challenge for economic resurgence in order to build a productive, diversified economy—one that generates value, provides quality jobs, and drives sustainable local development. 
+The programme is a contribution to strengthening the role of local communities as a locomotive in national development</value>
   </data>
-  <data name="Inaugurationnouveausiège" xml:space="preserve">
-    <value>Inauguration nouveau siège</value>
+  <data name="InternationallyCertified" xml:space="preserve">
+    <value>Internationally Certified</value>
   </data>
-  <data name="Industrie" xml:space="preserve">
-    <value>Secteur de l'Industrie</value>
+  <data name="Mag" xml:space="preserve">
+    <value>NESDA Magazine</value>
   </data>
-  <data name="IndustrieT1" xml:space="preserve">
-    <value>Innovez &amp;</value>
+  <data name="MagText" xml:space="preserve">
+    <value>The National entrepreneurship support and development Agency (NESDA) announces the official release of the first issue of its specialized magazine, making it the first comprehensive magazine of entrepreneurship field in Algeria. This strategic move is part of the agency’s commitment to promoting a culture of entrepreneurship and providing a knowledge base and interactive platform for all actors in the entrepreneurship ecosystem.</value>
   </data>
-  <data name="IndustrieT2" xml:space="preserve">
-    <value>Produisez Local.</value>
+  <data name="MissionP1" xml:space="preserve">
+    <value>The National Entrepreneurship Support and Development Agency relies on the directives of the President of the Republic, Mr. Abdelmadjid Tebboune, to raise the challenge for economic resurgence in order to build a productive, diversified economy—one that generates value, provides quality job opportunities, within the framework of developing a new economic model based on diversified growth and knowledge economy.</value>
   </data>
-  <data name="Inscription" xml:space="preserve">
-    <value>Inscription</value>
+  <data name="MissionP2" xml:space="preserve">
+    <value>The Agency's strategic directions are based on the following:</value>
   </data>
-  <data name="Inscriptionenligne" xml:space="preserve">
-    <value>Inscription en ligne</value>
-  </data>
-  <data name="InscriptionsCDE" xml:space="preserve">
-    <value>Inscriptions CDE</value>
-  </data>
-  <data name="InscriptionsCNRC" xml:space="preserve">
-    <value>Inscriptions CNRC</value>
-  </data>
-  <data name="Inscriptionsdispositif" xml:space="preserve">
-    <value>Inscriptions dispositif</value>
-  </data>
-  <data name="InscriptionsMPDZ" xml:space="preserve">
-    <value>Inscription portail marchés publics</value>
-  </data>
-  <data name="Lancement" xml:space="preserve">
-    <value>Lancement</value>
-  </data>
-  <data name="Lesmisesàjourrécentes" xml:space="preserve">
-    <value>Les mises à jour récentes</value>
-  </data>
-  <data name="lireSuite" xml:space="preserve">
-    <value>Lire la suite</value>
-  </data>
-  <data name="Marketplace" xml:space="preserve">
-    <value>Market place</value>
-  </data>
-  <data name="Mars2025" xml:space="preserve">
-    <value>Mars 2025</value>
-  </data>
-  <data name="MdDA" xml:space="preserve">
-    <value>MdDA</value>
-  </data>
-  <data name="MessageDG" xml:space="preserve">
-    <value>Mot du Directeur Général</value>
-  </data>
-  <data name="Mission" xml:space="preserve">
-    <value>Missions et vision</value>
-  </data>
-  <data name="NESDA" xml:space="preserve">
-    <value>NESDA</value>
-  </data>
-  <data name="NesdaExtension" xml:space="preserve">
-    <value>Nesda Extension</value>
+  <data name="NationwideNetwork" xml:space="preserve">
+    <value>Nationwide Network</value>
   </data>
   <data name="NesdaNomination" xml:space="preserve">
-    <value>Agence Nationale d'Appui et de Développement de l'Entreprenariat</value>
+    <value>The National Entrepreneurship Support and Development Agency</value>
   </data>
-  <data name="Nesdaorganise" xml:space="preserve">
-    <value>Nesda organise</value>
+  <data name="NotreOffre" xml:space="preserve">
+    <value>Our Offer</value>
   </data>
-  <data name="NosPartenaires" xml:space="preserve">
-    <value>Nos Partenaires</value>
+  <data name="P1L1" xml:space="preserve">
+    <value>Identifying and refining the project idea</value>
   </data>
-  <data name="Nosservices" xml:space="preserve">
-    <value>Nos services</value>
+  <data name="P1L2" xml:space="preserve">
+    <value>Conducting initial market studies and feasibility assessments</value>
   </data>
-  <data name="Organigramme" xml:space="preserve">
-    <value>Organigramme</value>
+  <data name="P1L3" xml:space="preserve">
+    <value>Structuring the business plan outline</value>
   </data>
-  <data name="Organisation" xml:space="preserve">
-    <value>Organisation</value>
+  <data name="P1Text" xml:space="preserve">
+    <value>This phase focuses on turning your idea into a viable business model before official registration.</value>
   </data>
-  <data name="Partenariat" xml:space="preserve">
-    <value>Partenariat</value>
+  <data name="P2L1" xml:space="preserve">
+    <value>Guidance through administrative and registration procedures</value>
   </data>
-  <data name="Partenariats" xml:space="preserve">
-    <value>Partenariats</value>
+  <data name="P2L2" xml:space="preserve">
+    <value>Support in preparing the final funding application</value>
   </data>
-  <data name="PLT1" xml:space="preserve">
-    <value>Expertise Libre,</value>
+  <data name="P2L3" xml:space="preserve">
+    <value>Assistance in obtaining necessary technical approvals or licenses</value>
   </data>
-  <data name="PLT2" xml:space="preserve">
-    <value>Réussite Assurée.</value>
+  <data name="P2L4" xml:space="preserve">
+    <value>Connection with institutional and university ecosystems</value>
   </data>
-  <data name="Politique" xml:space="preserve">
-    <value>Politique</value>
+  <data name="P2Text" xml:space="preserve">
+    <value>This phase covers legal registration and setting up the foundations of the micro-enterprise.</value>
+  </data>
+  <data name="P3L1" xml:space="preserve">
+    <value>Continuous field follow-up and operational monitoring</value>
+  </data>
+  <data name="P3L2" xml:space="preserve">
+    <value>Technical guidance and specialized operational advice</value>
+  </data>
+  <data name="P3L3" xml:space="preserve">
+    <value>Facilitating access to subcontracting networks and markets</value>
+  </data>
+  <data name="P3L4" xml:space="preserve">
+    <value>Assistance in scaling and expanding business operations</value>
+  </data>
+  <data name="P3Text" xml:space="preserve">
+    <value>A comprehensive post-launch follow-up designed to guarantee long-term stability and business growth.</value>
+  </data>
+  <data name="ParcoursAdaptes" xml:space="preserve">
+    <value>Pathways tailored to your vision</value>
+  </data>
+  <data name="Partenaire1P1" xml:space="preserve">
+    <value>Partnership with institutions in the higher education and scientific research sector, under the supervision of the tutelage ministry, falls within the framework of opening Entrepreneurship Development Centers across the university network. The goal is to coordinate their management and organize training sessions, conducted jointly by university professors and trainers from the Agency according to the planned work programs.</value>
+  </data>
+  <data name="Partenaire1P2" xml:space="preserve">
+    <value>These Entrepreneurship Development Centers play a vital role in promoting entrepreneurship in universities through training, awareness, and support activities they provide.</value>
+  </data>
+  <data name="Partenaire2P1" xml:space="preserve">
+    <value>In order to expand the experience of Entrepreneurship Development Centers to the network of education and vocational training institutions, this partnership, under the supervision of the tutelage ministry, aims to coordinate the opening of these Centers, regulate their management, organize training sessions, in addition to training trainers from the sector with the support of Agency trainers.</value>
+  </data>
+  <data name="Partenaire2P2" xml:space="preserve">
+    <value>These centers are considered a key factor in promoting entrepreneurial thinking and entrepreneurship within education and vocational training through their training, awareness, and support activities.</value>
+  </data>
+  <data name="Partenaire3P1" xml:space="preserve">
+    <value>The partnership with public banking institutions falls within the framework of the Agency’s mechanism and is reflected in the triangular financing structure, under which the bank loan represents 70% of the investment, in addition to a 100% rebate interest bank. This acts as an incentive to create micro-enterprises and expanding their activities.</value>
+  </data>
+  <data name="Partenaire3P2" xml:space="preserve">
+    <value>Bank financing plays a pivotal role in the Agency’s mechanism due to its importance in the process of setting up micro-enterprises and expanding their activities.</value>
+  </data>
+  <data name="Partenaire4P1" xml:space="preserve">
+    <value>Within the framework of accompanying micro-enterprises and supporting their activities, the Agency collaborates with both public and private economic operators to promote goods and services of micro-enterprises and the advantages they provide through the economic value chain, including supplying inputs, auxiliary services, and subcontracting.</value>
+  </data>
+  <data name="Partenaire4P2" xml:space="preserve">
+    <value>These partnerships allow micro-enterprises to get closer to economic operators, exchange expertise, and exploit business opportunities from supplying raw materials to subcontracting certain activities.</value>
+  </data>
+  <data name="Partenaire4P3" xml:space="preserve">
+    <value>In this regard, the Agency ensures the signing of partnership agreements with various economic operators, with several agreements concluded at the local and national levels, including:</value>
+  </data>
+  <data name="Partenaire4P3,1" xml:space="preserve">
+    <value>Regional branches of the Algerian Economic Renewal Council</value>
+  </data>
+  <data name="Partenaire4P3,2" xml:space="preserve">
+    <value>National Fund for Agricultural Cooperation</value>
+  </data>
+  <data name="Partenaire4P3,3" xml:space="preserve">
+    <value>Algerian Water and Sanitation Company – SEAAL (Société des Eaux et de l’Assainissement d’Alger)</value>
+  </data>
+  <data name="Partenaire4P3,4" xml:space="preserve">
+    <value>Algerian Water Company</value>
+  </data>
+  <data name="Partenaire4P3,5" xml:space="preserve">
+    <value>Local economic companies in the food industry, manufacturing, and services</value>
+  </data>
+  <data name="Partenaire5P1" xml:space="preserve">
+    <value>To ensure continuous coordination with various public institutions and bodies involved in supporting micro-enterprises throughout their creation and operation, and in order to establish a stimulating entrepreneurial ecosystem that fosters opportunities. The Agency aims through these partnerships to simplify and improve procedures, exchange experiences and data, and coordinate activities, especially those related to awareness, communication, and support, in accordance with the legislation and regulations in force.</value>
+  </data>
+  <data name="Partenaire5P2" xml:space="preserve">
+    <value>In this context, the Agency ensures the signing of partnership agreements with various public institutions and bodies, including:</value>
+  </data>
+  <data name="Partenaire5P2,1" xml:space="preserve">
+    <value>National Agency for Microcredit Management (ANGEM)</value>
+  </data>
+  <data name="Partenaire5P2,2" xml:space="preserve">
+    <value>Agency for the Development of Small and Medium Enterprises and Innovation Promotion (ADPMEPI)</value>
+  </data>
+  <data name="Partenaire5P2,3" xml:space="preserve">
+    <value>National Employment Agency (ANEM)</value>
+  </data>
+  <data name="PartenariatContact" xml:space="preserve">
+    <value>Contact for partnership</value>
+  </data>
+  <data name="PartenariatInfo" xml:space="preserve">
+    <value>Contact us to explore partnership and collaboration opportunities in supporting entrepreneurship.</value>
+  </data>
+  <data name="PartenariatQuestion" xml:space="preserve">
+    <value>Would you like to develop a partnership with us?</value>
+  </data>
+  <data name="Phase1" xml:space="preserve">
+    <value>Phase 1: Pre-Creation</value>
+  </data>
+  <data name="Phase2" xml:space="preserve">
+    <value>Phase 2: Creation &amp; Launch</value>
+  </data>
+  <data name="Phase3" xml:space="preserve">
+    <value>Phase 3: Post-Creation Support</value>
+  </data>
+  <data name="PlatformDesc" xml:space="preserve">
+    <value>Access our distance learning platform in partnership with the University of Continuing Education (UFC).</value>
+  </data>
+  <data name="PlatformTitle" xml:space="preserve">
+    <value>NESDA E-Learning</value>
   </data>
   <data name="Principal" xml:space="preserve">
     <value>Principal</value>
   </data>
-  <data name="Professionslibérales" xml:space="preserve">
-    <value>Professions libérales</value>
-  </data>
-  <data name="ProjetsFinancees" xml:space="preserve">
-    <value>Projets Microentreprises Financés</value>
-  </data>
-  <data name="Q1" xml:space="preserve">
-    <value>Quelles sont les conditions d'éligibilité pour le dispositif NESDA ?</value>
-  </data>
-  <data name="Q2" xml:space="preserve">
-    <value>Quelles sont les démarches nécessaires pour créer une microentreprise ?</value>
-  </data>
-  <data name="Q3" xml:space="preserve">
-    <value>Quels sont les documents composant le dossier à déposer à NESDA ?</value>
-  </data>
-  <data name="Q4" xml:space="preserve">
-    <value>Quelles sont les conditions pour bénéficier de l'extension de mon activité ?</value>
-  </data>
-  <data name="R1" xml:space="preserve">
-    <value>Les conditions d'éligibilité au dispositif de NESDA sont
-                                        : l'âge, la compétence reconnue (formation CDE, attestation.)</value>
-  </data>
-  <data name="R2" xml:space="preserve">
-    <value>Pour la création d'une microentreprise : formation CDE, inscription en ligne, dépôt dossier et entretien, CSVF.</value>
-  </data>
-  <data name="R3" xml:space="preserve">
-    <value>Le dossier est composé des documents suivants : business plan, facture proforma.</value>
-  </data>
-  <data name="R4" xml:space="preserve">
-    <value>Les conditions communes pour bénéficier de l'extension d'activité sont : l'âge, la justification de 2 années d'activité effective.</value>
+  <data name="ReunionConseilAdmin" xml:space="preserve">
+    <value>The Board of Directors meets in ordinary session at least four times a year, upon the summons of its Chairman, who sets the agenda based on a proposal from the Director General of the Agency. It may also meet in extraordinary session upon the summons of its Chairman, or at the request of the supervisory authority, the Director General of the Agency, or a majority of its members.</value>
   </data>
   <data name="Scoring" xml:space="preserve">
     <value>Scoring</value>
   </data>
-  <data name="Services" xml:space="preserve">
-    <value>Secteur des services</value>
+  <data name="SectorSpecific" xml:space="preserve">
+    <value>Sector-Specific</value>
   </data>
-  <data name="Servicesdigitaux" xml:space="preserve">
-    <value>Services digitaux</value>
+  <data name="THM" xml:space="preserve">
+    <value>THM</value>
   </data>
-  <data name="ServicesT1" xml:space="preserve">
-    <value>Offrez Solution &amp;</value>
+  <data name="THMLi1" xml:space="preserve">
+    <value>Public procurement regulations and application preparation</value>
   </data>
-  <data name="ServicesT2" xml:space="preserve">
-    <value>Facilitez la Vie</value>
+  <data name="THMLi2" xml:space="preserve">
+    <value>Taxation and corporate financial duties</value>
   </data>
-  <data name="SimulateurBP" xml:space="preserve">
-    <value>Simulateur Busines Plan</value>
+  <data name="THMLi3" xml:space="preserve">
+    <value>Agricultural projects and green economy models</value>
   </data>
-  <data name="Sous-traitence" xml:space="preserve">
-    <value>Sous-traitence</value>
+  <data name="THMLi4" xml:space="preserve">
+    <value>Strategic supply-chain management and subcontracting</value>
   </data>
-  <data name="SousTraitance" xml:space="preserve">
-    <value>Nesda Sous-Traitance</value>
+  <data name="ThematicCardDesc" xml:space="preserve">
+    <value>Focused technical modules designed to strengthen micro-enterprises in navigating specialized legal frameworks.</value>
   </data>
-  <data name="Suivivotredemande" xml:space="preserve">
-    <value>Suivi votre demande</value>
+  <data name="ThematicCardTitle" xml:space="preserve">
+    <value>Specialized Training</value>
+  </data>
+  <data name="ThematicType" xml:space="preserve">
+    <value>Thematic Workshops</value>
+  </data>
+  <data name="askUs" xml:space="preserve">
+    <value>Reach out to us directly—we’ll be glad to answer all your questions.</value>
+  </data>
+  <data name="axesStrategiqueP1" xml:space="preserve">
+    <value>Continuing and strengthening support for young project holders and developing ways to provide assistance, in terms of specialized training programs, as well as diversifying funding methods and including quality and innovative solutions.</value>
+  </data>
+  <data name="axesStrategiqueP2" xml:space="preserve">
+    <value>Intensify joint efforts with various actors from governmental bodies and institutions, public and private institutions, social partners and civil society, with the aim of developing a stable and sustainable entrepreneurial and micro-enterprise ecosystem; which would enhance the ability of micro-enterprises to grow and thrive, especially in terms of competitiveness.</value>
+  </data>
+  <data name="axesStrategiqueP3" xml:space="preserve">
+    <value>Developing the Agency and supporting its operational capabilities through reviewing the work plan and evaluating projects, improving user skills, digitalizing services, and enhancing the means and facilities to improve working and reception conditions, which will be reflected in its performance.</value>
+  </data>
+  <data name="date" xml:space="preserve">
+    <value>Since 2024</value>
+  </data>
+  <data name="lireSuite" xml:space="preserve">
+    <value>Read more</value>
+  </data>
+  <data name="mission1" xml:space="preserve">
+    <value>Upgrading an entrepreneurial ecosystem that encourages the creation, financing and development of high-performing, resilient micro-enterprises that create sustainable added value for citizens and the nation.</value>
+  </data>
+  <data name="reponse" xml:space="preserve">
+    <value>We have answered the most common questions below. If you do not find the information you are looking for, please do not hesitate to contact us</value>
+  </data>
+  <data name="responseNotFound" xml:space="preserve">
+    <value>Didn’t you find an answer to your question?</value>
   </data>
   <data name="Àpropos" xml:space="preserve">
-    <value>À propos</value>
+    <value>About the Agency</value>
+  </data>
+  <data name="Assessment" xml:space="preserve">
+    <value>Assessment</value>
+  </data>
+  <data name="AssessmentDesc" xml:space="preserve">
+    <value>Deep analysis to measure progress and identify growth opportunities for your enterprise.</value>
+  </data>
+  <data name="Cde_Card01_Body1" xml:space="preserve">
+    <value>The Entrepreneurship Development Centers (CDE) established in various higher education and scientific research institutions — universities, institutes, and higher schools — are part of the government program aimed at promoting entrepreneurship in the university environment. They provide student entrepreneurs with a favorable environment to realize their business ideas and projects, equipped with modern resources and facilities to support the development of entrepreneurial skills.</value>
+  </data>
+  <data name="Cde_Card01_Body2" xml:space="preserve">
+    <value>Training at entrepreneurship development centers (CDE) is considered one of the basic conditions for establishing a micro-enterprise within the framework of the National Entrepreneurship Support and Development Agency (NESDA) and benefiting from the financing formulas it provides.</value>
+  </data>
+  <data name="Cde_Card01_Body3" xml:space="preserve">
+    <value>Registration at CDE centers in the higher education and scientific research sector is exclusively online via the following link:</value>
+  </data>
+  <data name="Cde_Card01_Label" xml:space="preserve">
+    <value>Higher Education &amp; Scientific Research</value>
+  </data>
+  <data name="Cde_Card01_LinkText" xml:space="preserve">
+    <value>Registration Link: www.cde.dz</value>
+  </data>
+  <data name="Cde_Card01_Title" xml:space="preserve">
+    <value>Entrepreneurship Development Centers (CDE) in the Higher Education and Scientific Research sector</value>
+  </data>
+  <data name="Cde_Card02_Body1" xml:space="preserve">
+    <value>The Entrepreneurship Development Centers (CDE) established in various vocational education and training institutions, institutes, and training schools are part of the government program aimed at promoting an entrepreneurial culture. They provide trainee entrepreneurs with a favorable environment to realize their commercial ideas and projects, equipped with modern resources and facilities that support the development of their entrepreneurial skills.</value>
+  </data>
+  <data name="Cde_Card02_Body2" xml:space="preserve">
+    <value>Training at entrepreneurship development centers (CDE) is considered one of the basic conditions for establishing a micro-enterprise within the framework of the National Agency for Supporting and Developing Entrepreneurship and benefiting from the financing formulas it provides.</value>
+  </data>
+  <data name="Cde_Card02_Body3" xml:space="preserve">
+    <value>Registration at CDE centers in the vocational education and training sector is exclusively online via the following link:</value>
+  </data>
+  <data name="Cde_Card02_Label" xml:space="preserve">
+    <value>Vocational Education &amp; Training</value>
+  </data>
+  <data name="Cde_Card02_LinkText" xml:space="preserve">
+    <value>Registration Link: www.fp.cde.dz</value>
+  </data>
+  <data name="Cde_Card02_Title" xml:space="preserve">
+    <value>Entrepreneurship Development Centers (CDE) in the Vocational Education and Training sector</value>
+  </data>
+  <data name="Cde_Eyebrow" xml:space="preserve">
+    <value>NESDA · Training mechanism</value>
+  </data>
+  <data name="Cde_Faq_A1" xml:space="preserve">
+    <value>The registration process and application review are done electronically without the need to travel to Entrepreneurship Development Centers (CDE).</value>
+  </data>
+  <data name="Cde_Faq_A2" xml:space="preserve">
+    <value>Programs may include entrepreneurship sessions, project management, marketing, and others, and usually include practical training.</value>
+  </data>
+  <data name="Cde_Faq_A3" xml:space="preserve">
+    <value>The student must graduate to register at Entrepreneurship Development Centers (CDE).</value>
+  </data>
+  <data name="Cde_Faq_A4" xml:space="preserve">
+    <value>Registration at Entrepreneurship Development Centers (CDE) is possible regardless of the training institute where you studied. This depends on the center's policy and registration rules.</value>
+  </data>
+  <data name="Cde_Faq_Divider" xml:space="preserve">
+    <value>FAQ</value>
+  </data>
+  <data name="Cde_Faq_Q1" xml:space="preserve">
+    <value>Is it possible to register online or is it required to attend in person?</value>
+  </data>
+  <data name="Cde_Faq_Q2" xml:space="preserve">
+    <value>What sessions or programs are available at the center? Does the center provide practical training?</value>
+  </data>
+  <data name="Cde_Faq_Q3" xml:space="preserve">
+    <value>Can all students register at CDE centers, or is it limited to graduates only?</value>
+  </data>
+  <data name="Cde_Faq_Q4" xml:space="preserve">
+    <value>Should registration at centers be based on the training wilaya?</value>
+  </data>
+  <data name="Cde_Faq_SupportLabel" xml:space="preserve">
+    <value>Support</value>
+  </data>
+  <data name="Cde_Sectors_Divider" xml:space="preserve">
+    <value>CDE sectors</value>
+  </data>
+  <data name="Cde_Subtitle" xml:space="preserve">
+    <value>CDE centers provide project holders with the environment, tools, and accredited training needed to turn their ideas into viable micro-enterprises within the NESDA framework.</value>
+  </data>
+  <data name="Coop_Divider_Programs" xml:space="preserve">
+    <value>COOPERATION PROGRAMS</value>
+  </data>
+  <data name="Coop_Hero_Eyebrow" xml:space="preserve">
+    <value>INTERNATION	AL PARTNERSHIPS</value>
+  </data>
+  <data name="Coop_Hero_Lead1" xml:space="preserve">
+    <value>Within the framework of promoting the entrepreneurship spirit and strengthening the skills of micro-enterprises, the National Entrepreneurship Support and Development Agency is committed to enhancing its capacities by establishing cooperation ties with accredited international and regional organizations.</value>
+  </data>
+  <data name="Coop_Hero_Lead2" xml:space="preserve">
+    <value>Through these partnerships, NESDA benefits from expertise and successful experiences, promotes innovation, and contributes as an active partner in numerous international cooperation programs implemented in Algeria.</value>
+  </data>
+  <data name="Coop_Hero_Subtitle" xml:space="preserve">
+    <value>NESDA PROGRAM</value>
+  </data>
+  <data name="Coop_Hero_Title" xml:space="preserve">
+    <value>Cooperation Programs</value>
+  </data>
+  <data name="Coop_Img_Alt" xml:space="preserve">
+    <value>Cooperation Program</value>
+  </data>
+  <data name="Coop_Img_BadgeText" xml:space="preserve">
+    <value>ACTIVE PARTNERSHIPS</value>
+  </data>
+  <data name="Coop_Partner_AVenture" xml:space="preserve">
+    <value>A-Venture</value>
+  </data>
+  <data name="Coop_Partner_BNEDER" xml:space="preserve">
+    <value>BNEDER</value>
+  </data>
+  <data name="Coop_Partner_DGNEAR" xml:space="preserve">
+    <value>DG NEAR</value>
+  </data>
+  <data name="Coop_Partner_EU" xml:space="preserve">
+    <value>EU</value>
+  </data>
+  <data name="Coop_Partner_IFAD" xml:space="preserve">
+    <value>IFAD</value>
+  </data>
+  <data name="Coop_Partner_ILO" xml:space="preserve">
+    <value>ILO</value>
+  </data>
+  <data name="Coop_Partner_NESDA" xml:space="preserve">
+    <value>NESDA</value>
+  </data>
+  <data name="Coop_Partner_SSE" xml:space="preserve">
+    <value>SSE</value>
+  </data>
+  <data name="Coop_Partner_UNDP" xml:space="preserve">
+    <value>UNDP</value>
+  </data>
+  <data name="Coop_Pill_Entrepreneurship" xml:space="preserve">
+    <value>Entrepreneurship</value>
+  </data>
+  <data name="Coop_Pill_Exchange" xml:space="preserve">
+    <value>Knowledge Exchange</value>
+  </data>
+  <data name="Coop_Pill_Innovation" xml:space="preserve">
+    <value>Innovation</value>
+  </data>
+  <data name="Coop_Pill_International" xml:space="preserve">
+    <value>International Cooperation</value>
+  </data>
+  <data name="Coop_Prog01_Tag" xml:space="preserve">
+    <value>Agriculture</value>
+  </data>
+  <data name="Coop_Prog01_Text1" xml:space="preserve">
+    <value>This regional program aims to support youth entrepreneurship in the agricultural sector by enabling young people to develop innovative and sustainable projects capable of creating employment opportunities in promising agricultural sectors throughout Algeria.</value>
+  </data>
+  <data name="Coop_Prog01_Text2" xml:space="preserve">
+    <value>The program is implemented by the International Labour Organization (ILO) and funded by the International Fund for Agricultural Development (IFAD) of the United Nations. NESDA participates as a key partner alongside BNEDER, A-Venture, ANGEM and ANEM.</value>
+  </data>
+  <data name="Coop_Prog01_Text3" xml:space="preserve">
+    <value>During 2024, NESDA contributed to organizing business plan competitions dedicated to project owners in agricultural value chains including potatoes in Mostaganem, aquaculture in Biskra and dairy production in Guelma.</value>
+  </data>
+  <data name="Coop_Prog01_Text4" xml:space="preserve">
+    <value>Participants benefited from technical support, entrepreneurial coaching and business plan development workshops that strengthened their skills and improved the viability of their projects.</value>
+  </data>
+  <data name="Coop_Prog01_Title" xml:space="preserve">
+    <value>Empowerment Program for Youth Entrepreneurs in the Agricultural Sector (ProAgro YOUTH)</value>
+  </data>
+  <data name="Coop_Prog02_ListItem1" xml:space="preserve">
+    <value>Developing comprehensive policies for the transition to the formal economy.</value>
+  </data>
+  <data name="Coop_Prog02_ListItem2" xml:space="preserve">
+    <value>Strengthening national training systems and skills recognition with a focus on youth and women.</value>
+  </data>
+  <data name="Coop_Prog02_Tag" xml:space="preserve">
+    <value>Employability</value>
+  </data>
+  <data name="Coop_Prog02_Text1" xml:space="preserve">
+    <value>SOLIFEM is a regional project implemented by the International Labour Organization and funded by the Directorate-General for Neighborhood Policy and Enlargement Negotiations (DG NEAR) of the European Commission.</value>
+  </data>
+  <data name="Coop_Prog02_Text2" xml:space="preserve">
+    <value>The initiative supports the transition from the informal economy to the formal economy through tripartite social dialogue in Algeria, Egypt, Lebanon and Palestine.</value>
+  </data>
+  <data name="Coop_Prog02_Title" xml:space="preserve">
+    <value>Social Dialogue Program for Formalization and Employability (SOLIFEM)</value>
+  </data>
+  <data name="Coop_Prog03_ListItem1" xml:space="preserve">
+    <value>Strengthening the social and solidarity economy ecosystem.</value>
+  </data>
+  <data name="Coop_Prog03_ListItem2" xml:space="preserve">
+    <value>Supporting the creation and development of social and solidarity economy enterprises.</value>
+  </data>
+  <data name="Coop_Prog03_Tag" xml:space="preserve">
+    <value>Social Economy</value>
+  </data>
+  <data name="Coop_Prog03_Text1" xml:space="preserve">
+    <value>The Social and Solidarity Economy Program seeks to encourage youth employment and wealth creation through the establishment of a supportive ecosystem dedicated to social and solidarity economy enterprises.</value>
+  </data>
+  <data name="Coop_Prog03_Text2" xml:space="preserve">
+    <value>Implemented under the United Nations Development Programme (UNDP), the project benefits from NESDA's support in accompanying entrepreneurs and expanding micro-enterprises aligned with social and solidarity economy objectives.</value>
+  </data>
+  <data name="Coop_Prog03_Title" xml:space="preserve">
+    <value>Social and Solidarity Economy Program</value>
+  </data>
+  <data name="Currency_DZD" xml:space="preserve">
+    <value>DZD</value>
+  </data>
+  <data name="EverythingYouNeed" xml:space="preserve">
+    <value>Everything you need, online</value>
+  </data>
+  <data name="Expansion_Acc1_Li1" xml:space="preserve">
+    <value>Development of a main activity or launching a subsidiary activity: new production line, new machine, new complementary product or related to the main activity.</value>
+  </data>
+  <data name="Expansion_Acc1_Li2" xml:space="preserve">
+    <value>Launch of a completely new activity — different from the existing one — by the same enterprise owner.</value>
+  </data>
+  <data name="Expansion_Acc1_ListHeader" xml:space="preserve">
+    <value>The Expansion of activity includes various economic sectors and comprises:</value>
+  </data>
+  <data name="Expansion_Acc1_P1" xml:space="preserve">
+    <value>The program aims to enhance the expansion of micro-enterprise activities and give them more opportunities for development and success, within the framework of the Agency's reform efforts, taking into account the criteria for entrepreneurship training and the control of risks related to activity financing.</value>
+  </data>
+  <data name="Expansion_Acc1_P2" xml:space="preserve">
+    <value>The program covers owners of micro-enterprises who have previously benefited from the Agency's support during the creation phase, as well as those who have not previously benefited from it, such as those who started their activities through the National Agency for Microcredit Management (ANGEM) or the National Unemployment Insurance Fund (CNAC), in addition to farmers, artisans, or holders of licenses and/or commercial registers.</value>
+  </data>
+  <data name="Expansion_Acc1_Title" xml:space="preserve">
+    <value>Program Framework and Context</value>
+  </data>
+  <data name="Expansion_Acc2_Li1_Part1" xml:space="preserve">
+    <value>Project financing may reach up to</value>
+  </data>
+  <data name="Expansion_Acc2_Li1_Part2" xml:space="preserve">
+    <value>10,000,000 DZD</value>
+  </data>
+  <data name="Expansion_Acc2_Li2_Part1" xml:space="preserve">
+    <value>A</value>
+  </data>
+  <data name="Expansion_Acc2_Li2_Part2" xml:space="preserve">
+    <value>5-day</value>
+  </data>
+  <data name="Expansion_Acc2_Li2_Part3" xml:space="preserve">
+    <value>entrepreneurship training session at the Agency.</value>
+  </data>
+  <data name="Expansion_Acc2_Li3" xml:space="preserve">
+    <value>Joint financing formulas — mixed (project owner + Agency) and triangular (project owner + Agency + Bank).</value>
+  </data>
+  <data name="Expansion_Acc2_Li4_Part1" xml:space="preserve">
+    <value>Loans with</value>
+  </data>
+  <data name="Expansion_Acc2_Li4_Part2" xml:space="preserve">
+    <value>100%</value>
+  </data>
+  <data name="Expansion_Acc2_Li4_Part3" xml:space="preserve">
+    <value>interest rebate.</value>
+  </data>
+  <data name="Expansion_Acc2_Li5" xml:space="preserve">
+    <value>Attractive loan repayment terms.</value>
+  </data>
+  <data name="Expansion_Acc2_Li6" xml:space="preserve">
+    <value>Tax benefits in accordance with the conditions specified in the current tax legislation.</value>
+  </data>
+  <data name="Expansion_Acc2_Title" xml:space="preserve">
+    <value>Program Advantages</value>
+  </data>
+  <data name="Expansion_Acc3_Title" xml:space="preserve">
+    <value>Modes of Financing</value>
+  </data>
+  <data name="Expansion_Acc4_CommonLi1" xml:space="preserve">
+    <value>Aged between 20 and 58 years.</value>
+  </data>
+  <data name="Expansion_Acc4_CommonLi2" xml:space="preserve">
+    <value>Have been active during the last two years with proof of this (accounting records, tax declarations G12, C20, …).</value>
+  </data>
+  <data name="Expansion_Acc4_CommonTitle" xml:space="preserve">
+    <value>Common Conditions:</value>
+  </data>
+  <data name="Expansion_Acc4_Intro" xml:space="preserve">
+    <value>To benefit from the Agency's Activity Expansion program, the enterprise owner must meet the following conditions:</value>
+  </data>
+  <data name="Expansion_Acc4_S11Li1" xml:space="preserve">
+    <value>Must not be removed from the Commercial Register, Artisan Card, licence, etc.</value>
+  </data>
+  <data name="Expansion_Acc4_S11Li2" xml:space="preserve">
+    <value>Must be committed to the loan repayment schedule (bank loan and unremunerated loan), without being more than five years behind the repayment timetable.</value>
+  </data>
+  <data name="Expansion_Acc4_S11Li3" xml:space="preserve">
+    <value>Must have fully repaid the bank loan and/or the unremunerated loan, depending on the financing type.</value>
+  </data>
+  <data name="Expansion_Acc4_S11Li4" xml:space="preserve">
+    <value>Must own all necessary equipment for the activity, whether acquired during the creation phase or replaced during operation.</value>
+  </data>
+  <data name="Expansion_Acc4_S12Li1" xml:space="preserve">
+    <value>Must possess qualifications (manager, partner, or employee) in the field of requested expansion.</value>
+  </data>
+  <data name="Expansion_Acc4_S12Li2" xml:space="preserve">
+    <value>Must have fully repaid bank and/or unremunerated loans related to the creation of the activity.</value>
+  </data>
+  <data name="Expansion_Acc4_S12Li3" xml:space="preserve">
+    <value>Must currently be in operation for the main or another activity created within the Agency's mechanism.</value>
+  </data>
+  <data name="Expansion_Acc4_S2Li1" xml:space="preserve">
+    <value>Have not benefited from subsidies and advantages for activity expansion provided by any other public support agency (ANGEM or CNAC).</value>
+  </data>
+  <data name="Expansion_Acc4_S2Li2" xml:space="preserve">
+    <value>Have not benefited from subsidies for activity creation within the framework of the Algerian Investment Agency (AAPI).</value>
+  </data>
+  <data name="Expansion_Acc4_S2Li3" xml:space="preserve">
+    <value>Possess qualifications related to the activity being expanded (manager, partner, or worker).</value>
+  </data>
+  <data name="Expansion_Acc4_Sect1Title" xml:space="preserve">
+    <value>1. Previous beneficiaries of the Agency's mechanism</value>
+  </data>
+  <data name="Expansion_Acc4_Sect2Title" xml:space="preserve">
+    <value>2. Previous non-beneficiaries of the Agency's mechanism</value>
+  </data>
+  <data name="Expansion_Acc4_Sub1Title" xml:space="preserve">
+    <value>1.1 Conditions for "Expansion of the same or subsidiary activity":</value>
+  </data>
+  <data name="Expansion_Acc4_Sub2Title" xml:space="preserve">
+    <value>1.2 Conditions for "New activity expansion":</value>
+  </data>
+  <data name="Expansion_Acc4_Title" xml:space="preserve">
+    <value>Program Eligibility Requirements</value>
+  </data>
+  <data name="Expansion_Acc5_Title" xml:space="preserve">
+    <value>Steps to Benefit from the Program</value>
+  </data>
+  <data name="Expansion_Cta_Body" xml:space="preserve">
+    <value>Contact us for further details about the Activity Expansion Program and how to benefit from its services.</value>
+  </data>
+  <data name="Expansion_Cta_Btn" xml:space="preserve">
+    <value>Contact us</value>
+  </data>
+  <data name="Expansion_Cta_Title" xml:space="preserve">
+    <value>Do you need more information?</value>
+  </data>
+  <data name="Expansion_Step1_Link" xml:space="preserve">
+    <value>Electronic registration link</value>
+  </data>
+  <data name="Expansion_Step1_Text" xml:space="preserve">
+    <value>Electronic registration via the Agency's digital platform.</value>
+  </data>
+  <data name="Expansion_Step2_Li1" xml:space="preserve">
+    <value>Efficiency analysis</value>
+  </data>
+  <data name="Expansion_Step2_Li2" xml:space="preserve">
+    <value>Financing capacity assessment</value>
+  </data>
+  <data name="Expansion_Step2_Li3_Part1" xml:space="preserve">
+    <value>Project holder directed to training if the score exceeds</value>
+  </data>
+  <data name="Expansion_Step2_Li3_Part2" xml:space="preserve">
+    <value>50%</value>
+  </data>
+  <data name="Expansion_Step2_Text" xml:space="preserve">
+    <value>Evaluation of the activity expansion project by the Agency's services using a risk assessment system (scoring), based on criteria related to feasibility:</value>
+  </data>
+  <data name="Expansion_Step3_Text1" xml:space="preserve">
+    <value>Special training on management skills and fundamentals for</value>
+  </data>
+  <data name="Expansion_Step3_Text2" xml:space="preserve">
+    <value>5 days</value>
+  </data>
+  <data name="Expansion_Step3_Text3" xml:space="preserve">
+    <value>at the Agency.</value>
+  </data>
+  <data name="Expansion_Step4_Text" xml:space="preserve">
+    <value>Presentation of the expansion project by its owner to the Committee for the Selection, Approval and Financing of Investment Projects at the wilaya level.</value>
+  </data>
+  <data name="Expansion_Step5_Li1" xml:space="preserve">
+    <value>Various administrative services (taxes, social security, etc.)</value>
+  </data>
+  <data name="Expansion_Step5_Li2" xml:space="preserve">
+    <value>Suppliers (premises, equipment, etc.)</value>
+  </data>
+  <data name="Expansion_Step5_Text" xml:space="preserve">
+    <value>Issuance of the Eligibility and Financing Certificate by the Agency's services if the committee approves the project, and initiation of administrative procedures with:</value>
+  </data>
+  <data name="Expansion_Step6_Text" xml:space="preserve">
+    <value>Start of the new activity after completing all procedures with the Agency's services.</value>
+  </data>
+  <data name="Expansion_Td_Mixed" xml:space="preserve">
+    <value>Mixed financing</value>
+  </data>
+  <data name="Expansion_Td_Self" xml:space="preserve">
+    <value>Self-financing</value>
+  </data>
+  <data name="Expansion_Td_Triangular" xml:space="preserve">
+    <value>Triangular financing</value>
+  </data>
+  <data name="Expansion_Th_Agency" xml:space="preserve">
+    <value>Agency Contribution (unremunerated loan)</value>
+  </data>
+  <data name="Expansion_Th_Bank" xml:space="preserve">
+    <value>Bank Contribution (bank loan)</value>
+  </data>
+  <data name="Expansion_Th_Mode" xml:space="preserve">
+    <value>Financing mode</value>
+  </data>
+  <data name="Expansion_Th_Personal" xml:space="preserve">
+    <value>Personal Contribution</value>
+  </data>
+  <data name="Fcmg_Card01_Feat1" xml:space="preserve">
+    <value>The equipment pledge is made first in favor of the bank, then in favor of NESDA.</value>
+  </data>
+  <data name="Fcmg_Card01_Feat2" xml:space="preserve">
+    <value>Pledge of movable equipment.</value>
+  </data>
+  <data name="Fcmg_Card01_Feat3" xml:space="preserve">
+    <value>Comprehensive insurance covering all project equipment against various risks.</value>
+  </data>
+  <data name="Fcmg_Card01_Lead" xml:space="preserve">
+    <value>The guarantee fund is a tool for reducing the financial risks associated with financing micro-enterprises. It provides additional guarantees to banks, alongside those offered by the entrepreneurs themselves, which include:</value>
+  </data>
+  <data name="Fcmg_Card01_Title" xml:space="preserve">
+    <value>Tasks of the Guarantee Fund</value>
+  </data>
+  <data name="Fcmg_Card02_Nested1" xml:space="preserve">
+    <value>The fund conducts a field visit.</value>
+  </data>
+  <data name="Fcmg_Card02_Nested3" xml:space="preserve">
+    <value>It carries out follow-up with the micro-enterprise in difficulty.</value>
+  </data>
+  <data name="Fcmg_Card02_Step1" xml:space="preserve">
+    <value>The micro-enterprise is enrolled after bank approval.</value>
+  </data>
+  <data name="Fcmg_Card02_Step4_Title" xml:space="preserve">
+    <value>In case of payment default (3 unpaid six-month installments):</value>
+  </data>
+  <data name="Fcmg_Card02_Title" xml:space="preserve">
+    <value>Enrollment in the Guarantee Fund</value>
+  </data>
+  <data name="Fcmg_Card03_Lead" xml:space="preserve">
+    <value>The Mutual Caution Fund intervenes when a repayment default is recorded, according to a series of organized procedures:</value>
+  </data>
+  <data name="Fcmg_Card03_Step1" xml:space="preserve">
+    <value>The fund receives a formal request from the bank after declaring non-payment of three six-month installments.</value>
+  </data>
+  <data name="Fcmg_Card03_Step2" xml:space="preserve">
+    <value>The fund conducts a field visit to verify the micro-enterprise's situation and its inability to repay.</value>
+  </data>
+  <data name="Fcmg_Card03_Step4" xml:space="preserve">
+    <value>After compensation, the bank transfers the remaining debt rights to the fund.</value>
+  </data>
+  <data name="Fcmg_Card03_Step5" xml:space="preserve">
+    <value>After compensation, the fund undertakes accompanying and monitoring the micro-enterprise in difficulty to restore its activity and enable it to repay its obligations.</value>
+  </data>
+  <data name="Fcmg_Card03_Title" xml:space="preserve">
+    <value>How the Guarantee Fund Works</value>
+  </data>
+  <data name="Fcmg_Cta_Body" xml:space="preserve">
+    <value>Contact us for more details about the Guarantee Fund and how to benefit from its services.</value>
+  </data>
+  <data name="Fcmg_Cta_BtnText" xml:space="preserve">
+    <value>Contact us now</value>
+  </data>
+  <data name="Fcmg_Cta_Title" xml:space="preserve">
+    <value>Do you need more information?</value>
+  </data>
+  <data name="Fcmg_Eyebrow" xml:space="preserve">
+    <value>NESDA — FCMG</value>
+  </data>
+  <data name="Fcmg_ImgAlt" xml:space="preserve">
+    <value>Guarantee Fund</value>
+  </data>
+  <data name="Fcmg_Lead" xml:space="preserve">
+    <value>The Mutual Caution Fund to Guarantee Credits Risks of the Project Holders works to cover the risks associated with bank loans granted to micro-enterprises financed within the framework of the National Entrepreneurship Support and Development Agency. The fund constitutes a complementary guarantee for banks, in addition to the guarantees provided by micro-enterprises, which contributes to strengthening banks' confidence in financing entrepreneurial projects.</value>
+  </data>
+  <data name="Fcmg_Stat01_Lbl" xml:space="preserve">
+    <value>Enterprise contribution</value>
+  </data>
+  <data name="Fcmg_Stat01_Val" xml:space="preserve">
+    <value>0.35%</value>
+  </data>
+  <data name="Fcmg_Stat02_Lbl" xml:space="preserve">
+    <value>Bank contribution</value>
+  </data>
+  <data name="Fcmg_Stat02_Val" xml:space="preserve">
+    <value>1%</value>
+  </data>
+  <data name="Fcmg_Stat03_Lbl" xml:space="preserve">
+    <value>Bank compensation</value>
+  </data>
+  <data name="Fcmg_Stat03_Val" xml:space="preserve">
+    <value>70%</value>
+  </data>
+  <data name="FinancementDesc" xml:space="preserve">
+    <value>Securing the right funding formula to fuel your micro-enterprise creation journey.</value>
+  </data>
+  <data name="Financing_Condition_Label" xml:space="preserve">
+    <value>Condition:</value>
+  </data>
+  <data name="Financing_Eyebrow" xml:space="preserve">
+    <value>Financing Mechanism</value>
+  </data>
+  <data name="Financing_Feat1" xml:space="preserve">
+    <value>Unremunerated loan to finance the creation of micro-enterprises and the expansion of their activities</value>
+  </data>
+  <data name="Financing_Feat3" xml:space="preserve">
+    <value>Mixed and triangular joint financing between project owner, Agency, and bank</value>
+  </data>
+  <data name="Financing_Feat5" xml:space="preserve">
+    <value>Attractive and flexible loan repayment terms adapted to project cash flow</value>
+  </data>
+  <data name="Financing_Feat6" xml:space="preserve">
+    <value>Additional unremunerated loan available for renting premises and operational needs</value>
+  </data>
+  <data name="Financing_FeaturesDivider" xml:space="preserve">
+    <value>Key Features</value>
+  </data>
+  <data name="Financing_FeaturesLabel" xml:space="preserve">
+    <value>What we offer</value>
+  </data>
+  <data name="Financing_FeaturesSub" xml:space="preserve">
+    <value>The financing solutions offered by the agency are designed to be accessible, flexible, and structured for every type of project holder.</value>
+  </data>
+  <data name="Financing_Formula01_Body" xml:space="preserve">
+    <value>The project owner finances the entire investment independently, without resorting to external sources. Full ownership, full control.</value>
+  </data>
+  <data name="Financing_Formula01_Contrib" xml:space="preserve">
+    <value>Personal contribution — 100%</value>
+  </data>
+  <data name="Financing_Formula01_Lbl" xml:space="preserve">
+    <value>Formula 01</value>
+  </data>
+  <data name="Financing_Formula01_Title" xml:space="preserve">
+    <value>Self-Financing</value>
+  </data>
+  <data name="Financing_Formula02_Body" xml:space="preserve">
+    <value>Both the project owner and the Agency each contribute 50% of the total investment amount. A balanced partnership for growing your project.</value>
+  </data>
+  <data name="Financing_Formula02_Contrib" xml:space="preserve">
+    <value>Personal contribution — 50% · Agency — 50%</value>
+  </data>
+  <data name="Financing_Formula02_Lbl" xml:space="preserve">
+    <value>Formula 02</value>
+  </data>
+  <data name="Financing_Formula02_Title" xml:space="preserve">
+    <value>Mixed Financing</value>
+  </data>
+  <data name="Financing_Formula03_Body" xml:space="preserve">
+    <value>The project holder contributes 5–15%, the Agency contributes 15–25%, and the bank covers the remaining 70%. The most accessible formula for most applicants.</value>
+  </data>
+  <data name="Financing_Formula03_Contrib" xml:space="preserve">
+    <value>Personal · Agency · Bank (70%)</value>
+  </data>
+  <data name="Financing_Formula03_Lbl" xml:space="preserve">
+    <value>Formula 03</value>
+  </data>
+  <data name="Financing_Formula03_Title" xml:space="preserve">
+    <value>Triangular Financing</value>
+  </data>
+  <data name="Financing_FormulasDivider" xml:space="preserve">
+    <value>Financing Formulas</value>
+  </data>
+  <data name="Financing_FormulasLabel" xml:space="preserve">
+    <value>3 financial structures</value>
+  </data>
+  <data name="Financing_FormulasSub" xml:space="preserve">
+    <value>The agency offers three financing options for creating and expanding micro-enterprises, each tailored to different profiles and regions.</value>
+  </data>
+  <data name="Financing_ImgBadge" xml:space="preserve">
+    <value>NESDA — FINANCE</value>
+  </data>
+  <data name="Financing_Lead" xml:space="preserve">
+    <value>The National Entrepreneurship Support and Development Agency plays a pivotal role in financing micro-enterprises — accompanying entrepreneurial idea holders who wish to transform their ideas into real projects that generate wealth and create jobs, within a comprehensive economic approach aimed at strengthening financing mechanisms and managing related risks for national development.</value>
+  </data>
+  <data name="Financing_LoanOp_Body1" xml:space="preserve">
+    <value>Project holders can exceptionally benefit from an additional unremunerated operating loan to cover exploitation and operational expenses critical to the launch and early growth of the enterprise.</value>
+  </data>
+  <data name="Financing_LoanOp_Nature" xml:space="preserve">
+    <value>Exceptional loan designed to cover operational and cash-flow needs during the critical early phase of the enterprise.</value>
+  </data>
+  <data name="Financing_LoanOp_Title" xml:space="preserve">
+    <value>Additional Unremunerated Operating Loan</value>
+  </data>
+  <data name="Financing_LoanRent_Body1" xml:space="preserve">
+    <value>Project holders can benefit from an additional unremunerated loan to cover rent for premises or berths at ports designated for the creation of goods and services activities, excluding non-sedentary activities.</value>
+  </data>
+  <data name="Financing_LoanRent_Condition" xml:space="preserve">
+    <value>This loan is only granted when project holders apply for bank financing at the creation phase of the activity.</value>
+  </data>
+  <data name="Financing_LoanRent_Title" xml:space="preserve">
+    <value>Additional Unremunerated Loan for Renting Premises</value>
+  </data>
+  <data name="Financing_LoansDivider" xml:space="preserve">
+    <value>Additional Loans</value>
+  </data>
+  <data name="Financing_LoansLabel" xml:space="preserve">
+    <value>Operational support</value>
+  </data>
+  <data name="Financing_Nature_Label" xml:space="preserve">
+    <value>Nature:</value>
+  </data>
+  <data name="Financing_Subtitle" xml:space="preserve">
+    <value>Self · Mixed · Triangular</value>
+  </data>
+  <data name="Financing_TableDivider" xml:space="preserve">
+    <value>Contribution Ratios</value>
+  </data>
+  <data name="Financing_TableLabel" xml:space="preserve">
+    <value>Detailed breakdown</value>
+  </data>
+  <data name="Financing_TableSub" xml:space="preserve">
+    <value>Contribution ratios for each type of available financing formula</value>
+  </data>
+  <data name="Financing_Td_Mixed" xml:space="preserve">
+    <value>Mixed financing</value>
+  </data>
+  <data name="Financing_Td_Self" xml:space="preserve">
+    <value>Self-financing</value>
+  </data>
+  <data name="Financing_Td_Triangular_Others" xml:space="preserve">
+    <value>Triangular — non-unemployed (other regions)</value>
+  </data>
+  <data name="Financing_Td_Triangular_Plateaus" xml:space="preserve">
+    <value>Triangular — non-unemployed (High Plateaus &amp; Special Regions)</value>
+  </data>
+  <data name="Financing_Td_Triangular_South" xml:space="preserve">
+    <value>Triangular — non-unemployed (Southern regions)</value>
+  </data>
+  <data name="Financing_Td_Triangular_Students" xml:space="preserve">
+    <value>Triangular — students &amp; unemployed</value>
+  </data>
+  <data name="Financing_Th_Agency" xml:space="preserve">
+    <value>Agency (unremunerated loan)</value>
+  </data>
+  <data name="Financing_Th_Bank" xml:space="preserve">
+    <value>Bank Loan</value>
+  </data>
+  <data name="Financing_Th_Personal" xml:space="preserve">
+    <value>Personal Contribution</value>
+  </data>
+  <data name="Financing_Th_Type" xml:space="preserve">
+    <value>Type of Financing</value>
+  </data>
+  <data name="FiveDigitalServices" xml:space="preserve">
+    <value>Five digital services to support your entrepreneurial journey with NESDA.</value>
+  </data>
+  <data name="HubDesc" xml:space="preserve">
+    <value>A dedicated space for small business owners — resources, tools, and guidance.</value>
+  </data>
+  <data name="Impact_Acc1_P1" xml:space="preserve">
+    <value>This is the new program of the National Entrepreneurship Support and Development Agency (NESDA) for micro-enterprises interested in local development, called IMPACT 70.</value>
+  </data>
+  <data name="Impact_Acc1_P2" xml:space="preserve">
+    <value>The name derives from the impact that a micro-enterprise has on its environment: economic (creating added value, processing raw materials, etc.), social (job creation, local services, etc.), and individual (self-fulfillment, entrepreneurship, etc.). The number 70 commemorates the anniversary of the outbreak of the glorious November 1, 1954 Revolution, which coincided with the launch of the program.</value>
+  </data>
+  <data name="Impact_Acc1_Title" xml:space="preserve">
+    <value>Presentation of the IMPACT 70 Program</value>
+  </data>
+  <data name="Impact_Acc2_P1" xml:space="preserve">
+    <value>The program implements the commitments of the President of the Republic, Mr. Abdelmadjid Tebboune, to develop a "new economic model based on diversified growth and the knowledge economy." These commitments stem from his dedication and interest in youth, the promotion of entrepreneurship among them, and his support for their projects.</value>
+  </data>
+  <data name="Impact_Acc2_P2" xml:space="preserve">
+    <value>It translates high-level directives aimed at meeting the challenge of economic recovery by building a productive and diversified economy that creates value, quality, and sustainable local development.</value>
+  </data>
+  <data name="Impact_Acc2_P3" xml:space="preserve">
+    <value>The program also contributes to strengthening the role of local authorities as a driving force for national development.</value>
+  </data>
+  <data name="Impact_Acc2_Title" xml:space="preserve">
+    <value>Program Framework</value>
+  </data>
+  <data name="Impact_Acc3_Intro" xml:space="preserve">
+    <value>The program is structured around the following five axes, which also represent its main objectives:</value>
+  </data>
+  <data name="Impact_Acc3_Title" xml:space="preserve">
+    <value>Program Axes and Activities</value>
+  </data>
+  <data name="Impact_Acc4_IntroList" xml:space="preserve">
+    <value>It takes into account the characteristics and specific features of each Wilaya, including:</value>
+  </data>
+  <data name="Impact_Acc4_Li1" xml:space="preserve">
+    <value>Investment opportunities</value>
+  </data>
+  <data name="Impact_Acc4_Li2" xml:space="preserve">
+    <value>Economic potential</value>
+  </data>
+  <data name="Impact_Acc4_Li3" xml:space="preserve">
+    <value>Strategic and priority sectors</value>
+  </data>
+  <data name="Impact_Acc4_Li4" xml:space="preserve">
+    <value>Development needs</value>
+  </data>
+  <data name="Impact_Acc4_P1" xml:space="preserve">
+    <value>The program covers all economic sectors related to local development such as agriculture, construction and public works, industry, fishing, irrigation, services, transport, maintenance, liberal professions, and traditional crafts.</value>
+  </data>
+  <data name="Impact_Acc4_P2" xml:space="preserve">
+    <value>With the aim of laying the foundations for sustainable and equitable development across the entire national territory, in line with the adopted territorial planning schemes — coastal structure plans, the High Plateaus, the southern regions, priority intervention and border development zones, attractiveness hubs, and integrated industrial development zones.</value>
+  </data>
+  <data name="Impact_Acc4_Title" xml:space="preserve">
+    <value>Program Scope</value>
+  </data>
+  <data name="Impact_Acc5_P1" xml:space="preserve">
+    <value>The program is based on a holistic approach that brings together the various stakeholders of the local entrepreneurial ecosystem: the Wilaya, the Commune, decentralized services, and the relevant bodies and institutions.</value>
+  </data>
+  <data name="Impact_Acc5_P2" xml:space="preserve">
+    <value>The success of the program depends on the combined efforts of all local development actors, in order to implement the directives of the President of the Republic aimed at creating 450,000 jobs and establishing sustainable local development, with the goal of reaching the year 2027 — a decisive milestone for Algeria, marked by the completion of the digitization process and the reaping of the benefits of developing the national economy.</value>
+  </data>
+  <data name="Impact_Acc5_Title" xml:space="preserve">
+    <value>Program Goal</value>
+  </data>
+  <data name="Impact_Axis01_Desc" xml:space="preserve">
+    <value>Raise awareness about the importance of entrepreneurship and the role of micro-enterprises in local economic development, instilling a new perception of the opportunities offered by the Agency's updated mechanism.</value>
+  </data>
+  <data name="Impact_Axis01_Name" xml:space="preserve">
+    <value>Perception</value>
+  </data>
+  <data name="Impact_Axis01_Num" xml:space="preserve">
+    <value>Axis 01</value>
+  </data>
+  <data name="Impact_Axis02_Desc" xml:space="preserve">
+    <value>Develop entrepreneurial thinking among young people from different categories and educational levels, encouraging their entrepreneurial spirit and equipping them with essential knowledge.</value>
+  </data>
+  <data name="Impact_Axis02_Name" xml:space="preserve">
+    <value>Mindset</value>
+  </data>
+  <data name="Impact_Axis02_Num" xml:space="preserve">
+    <value>Axis 02</value>
+  </data>
+  <data name="Impact_Axis03_Desc" xml:space="preserve">
+    <value>Support the creation of micro-enterprises across various economic sectors related to local development, in line with the specificities, capacities, and needs of each wilaya.</value>
+  </data>
+  <data name="Impact_Axis03_Name" xml:space="preserve">
+    <value>Creation</value>
+  </data>
+  <data name="Impact_Axis03_Num" xml:space="preserve">
+    <value>Axis 03</value>
+  </data>
+  <data name="Impact_Axis04_Desc" xml:space="preserve">
+    <value>Support the development of micro-enterprises by expanding their activities across various economic sectors for local development, exploiting the resources and potential available in the entrepreneurial ecosystem.</value>
+  </data>
+  <data name="Impact_Axis04_Name" xml:space="preserve">
+    <value>Development</value>
+  </data>
+  <data name="Impact_Axis04_Num" xml:space="preserve">
+    <value>Axis 04</value>
+  </data>
+  <data name="Impact_Axis05_Desc" xml:space="preserve">
+    <value>Highlight the contribution of micro-enterprises to the local labor market by generating direct and indirect jobs based on the characteristics of value chains in various economic sectors.</value>
+  </data>
+  <data name="Impact_Axis05_Name" xml:space="preserve">
+    <value>Employment</value>
+  </data>
+  <data name="Impact_Axis05_Num" xml:space="preserve">
+    <value>Axis 05</value>
+  </data>
+  <data name="Impact_Banner_Quote" xml:space="preserve">
+    <value>Promoting local micro-enterprises means enhancing the national production value chain and paving the way towards self-sufficiency, in order to achieve "Algerian production for Algerians."</value>
+  </data>
+  <data name="Launch" xml:space="preserve">
+    <value>Launch</value>
+  </data>
+  <data name="LaunchDesc" xml:space="preserve">
+    <value>Going live with full NESDA support and continuous post-launch monitoring.</value>
+  </data>
+  <data name="Legal_Cancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="Legal_Cat1_Count" xml:space="preserve">
+    <value>5 texts</value>
+  </data>
+  <data name="Legal_Cat1_Sub" xml:space="preserve">
+    <value>Youth employment support</value>
+  </data>
+  <data name="Legal_Cat1_Title" xml:space="preserve">
+    <value>Presidential Decrees</value>
+  </data>
+  <data name="Legal_Cat2_Count" xml:space="preserve">
+    <value>9 texts</value>
+  </data>
+  <data name="Legal_Cat2_Sub" xml:space="preserve">
+    <value>Establishment of the Agency</value>
+  </data>
+  <data name="Legal_Cat2_Title" xml:space="preserve">
+    <value>Executive Decrees</value>
+  </data>
+  <data name="Legal_Cat3_Count" xml:space="preserve">
+    <value>3 texts</value>
+  </data>
+  <data name="Legal_Cat3_Sub" xml:space="preserve">
+    <value>Conditions and levels of assistance to project holders</value>
+  </data>
+  <data name="Legal_Cat3_Title" xml:space="preserve">
+    <value>Executive Decrees</value>
+  </data>
+  <data name="Legal_Cta_Body" xml:space="preserve">
+    <value>Contact us for assistance or legal advice regarding these texts.</value>
+  </data>
+  <data name="Legal_Cta_Btn" xml:space="preserve">
+    <value>Contact us</value>
+  </data>
+  <data name="Legal_Cta_Title" xml:space="preserve">
+    <value>Do you need more information?</value>
+  </data>
+  <data name="Legal_Decree_1_1" xml:space="preserve">
+    <value>Presidential Decree n°96-234 dated 16 Safar 1417, corresponding to 2 July 1996, relating to youth employment support.</value>
+  </data>
+  <data name="Legal_Decree_1_2" xml:space="preserve">
+    <value>Executive Decree n°96-296 dated 24 Rabi' al-Thani 1417, corresponding to 8 September 1996, includes the establishment of the National Entrepreneurship Support and Development Agency and defining its statutes.</value>
+  </data>
+  <data name="Legal_Decree_1_3" xml:space="preserve">
+    <value>Executive Decree n°03-290 dated 9 Rajab 1424, corresponding to 6 September 2003, defines the conditions and levels of assistance provided to project holders.</value>
+  </data>
+  <data name="Legal_Decree_2_1" xml:space="preserve">
+    <value>Presidential Decree n°03-300 dated 14 Rajab 1424, corresponding to 11 September 2003, relating to youth employment support.</value>
+  </data>
+  <data name="Legal_Decree_2_2" xml:space="preserve">
+    <value>Executive Decree n°98-231 dated 19 Rabi' al-Awwal 1419, corresponding to 13 July 1998, includes the establishment of the National Entrepreneurship Support and Development Agency and defining its statutes.</value>
+  </data>
+  <data name="Legal_Decree_2_3" xml:space="preserve">
+    <value>Executive Decree n°10-157 dated 7 Rajab 1431, corresponding to 20 June 2010, defines the conditions and levels of assistance provided to project holders.</value>
+  </data>
+  <data name="Legal_Decree_3_1" xml:space="preserve">
+    <value>Presidential Decree n°11-100 dated the first of Rabi' al-Thani 1432, corresponding to 6 March 2011, relating to youth employment support.</value>
+  </data>
+  <data name="Legal_Decree_3_2" xml:space="preserve">
+    <value>Executive Decree n°01-162 dated 18 Rabi' al-Thani 1422, corresponding to 10 July 2001, includes the establishment of the National Entrepreneurship Support and Development Agency and defining its statutes.</value>
+  </data>
+  <data name="Legal_Decree_4_1" xml:space="preserve">
+    <value>Presidential Decree n°20-441 dated 15 Jumada al-Ula 1442, corresponding to 30 December 2020, relating to supporting youth employment.</value>
+  </data>
+  <data name="Legal_Decree_4_2" xml:space="preserve">
+    <value>Executive Decree n°03-288 dated 09 Rajab 1424, corresponding to 6 September 2003, includes the establishment of the National Entrepreneurship Support and Development Agency and defining its statutes.</value>
+  </data>
+  <data name="Legal_Decree_5_1" xml:space="preserve">
+    <value>Presidential Decree n°22-42 dated 16 Jumada al-Thania 1443, corresponding to 19 January 2022, relating to youth employment support.</value>
+  </data>
+  <data name="Legal_Decree_5_2" xml:space="preserve">
+    <value>Executive Decree n°11-102 dated the first of Rabi' al-Thani 1432, corresponding to 6 March 2011, includes the establishment of the National Entrepreneurship Support and Development Agency and defining its statutes.</value>
+  </data>
+  <data name="Legal_Decree_6_2" xml:space="preserve">
+    <value>Executive Decree n°18-201 dated 20 Dhu al-Qi'dah 1439, corresponding to 2 August 2018, includes the establishment of the National Entrepreneurship Support and Development Agency and defining its statutes.</value>
+  </data>
+  <data name="Legal_Decree_7_2" xml:space="preserve">
+    <value>Executive Decree n°20-329 dated 6 Rabi' al-Thani 1442, corresponding to 22 November 2020, includes the establishment of the National Entrepreneurship Support and Development Agency and defining its statutes.</value>
+  </data>
+  <data name="Legal_Decree_8_2" xml:space="preserve">
+    <value>Executive Decree n°23-330 dated the first of Rabi' al-Awwal 1445, corresponding to 17 September 2023, includes the establishment of the National Entrepreneurship Support and Development Agency and defining its statutes.</value>
+  </data>
+  <data name="Legal_Decree_9_2" xml:space="preserve">
+    <value>Executive Decree n°24-197 dated 05 Dhu al-Hijjah 1445, corresponding to 11 June 2024, includes the establishment of the National Entrepreneurship Support and Development Agency and defining its statutes.</value>
+  </data>
+  <data name="Legal_Decree_Cancelled" xml:space="preserve">
+    <value>Executive Decree n°96-297 dated 24 Rabi' al-Thani 1417, corresponding to 8 September 1996, defines the conditions and levels of assistance provided to project holders.</value>
+  </data>
+  <data name="Legal_Download" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="Legal_Eyebrow" xml:space="preserve">
+    <value>NESDA — Reference</value>
+  </data>
+  <data name="Legal_Subtitle" xml:space="preserve">
+    <value>A comprehensive collection of legal texts related to the Agency and its mechanism, available for download and view.</value>
+  </data>
+  <data name="Legal_Title" xml:space="preserve">
+    <value>Legal Texts</value>
+  </data>
+  <data name="Mpdz_Card01_Eyebrow" xml:space="preserve">
+    <value>Portal — Purpose</value>
+  </data>
+  <data name="Mpdz_Card01_Obj1" xml:space="preserve">
+    <value>Implementing more modern and simplified procedures in dealing with the situation</value>
+  </data>
+  <data name="Mpdz_Card01_Obj2" xml:space="preserve">
+    <value>Ensuring equality among all candidates and stakeholders</value>
+  </data>
+  <data name="Mpdz_Card01_Obj3" xml:space="preserve">
+    <value>Providing full transparency in all procedures</value>
+  </data>
+  <data name="Mpdz_Card01_Obj4" xml:space="preserve">
+    <value>Facilitating access to public demand for all users</value>
+  </data>
+  <data name="Mpdz_Card01_Obj5" xml:space="preserve">
+    <value>Accelerating contracting and public tendering processes</value>
+  </data>
+  <data name="Mpdz_Card01_Title" xml:space="preserve">
+    <value>Objectives</value>
+  </data>
+  <data name="Mpdz_Card02_Eyebrow" xml:space="preserve">
+    <value>Portal — Capabilities</value>
+  </data>
+  <data name="Mpdz_Card02_Svc1" xml:space="preserve">
+    <value>Access to all public consultations and transactions at the national level</value>
+  </data>
+  <data name="Mpdz_Card02_Svc2" xml:space="preserve">
+    <value>Follow up on various calls for competition and ongoing tenders</value>
+  </data>
+  <data name="Mpdz_Card02_Svc3" xml:space="preserve">
+    <value>Download all required specifications and documents</value>
+  </data>
+  <data name="Mpdz_Card02_Svc4" xml:space="preserve">
+    <value>Submitting bids and participating in tenders electronically</value>
+  </data>
+  <data name="Mpdz_Card02_Svc5" xml:space="preserve">
+    <value>Follow up on the status of bids submitted and results</value>
+  </data>
+  <data name="Mpdz_Card02_Title" xml:space="preserve">
+    <value>Available Services</value>
+  </data>
+  <data name="Mpdz_Card03_Ben1" xml:space="preserve">
+    <value>Direct access to all government business opportunities</value>
+  </data>
+  <data name="Mpdz_Card03_Ben2" xml:space="preserve">
+    <value>Save time and effort searching for tenders</value>
+  </data>
+  <data name="Mpdz_Card03_Ben3" xml:space="preserve">
+    <value>Ensure that no important investment opportunity is missed</value>
+  </data>
+  <data name="Mpdz_Card03_Ben4" xml:space="preserve">
+    <value>Easy submission of bids and electronic follow-up</value>
+  </data>
+  <data name="Mpdz_Card03_Ben5" xml:space="preserve">
+    <value>Get instant notifications for new tenders</value>
+  </data>
+  <data name="Mpdz_Card03_Eyebrow" xml:space="preserve">
+    <value>Portal — Value</value>
+  </data>
+  <data name="Mpdz_Card03_Title" xml:space="preserve">
+    <value>Registration Benefits</value>
+  </data>
+  <data name="Mpdz_Card04_Eyebrow" xml:space="preserve">
+    <value>Portal — Process</value>
+  </data>
+  <data name="Mpdz_Card04_Step1" xml:space="preserve">
+    <value>Access the electronic portal of public procurement</value>
+  </data>
+  <data name="Mpdz_Card04_Step2" xml:space="preserve">
+    <value>Click on "Create a new account" or "Register"</value>
+  </data>
+  <data name="Mpdz_Card04_Step3" xml:space="preserve">
+    <value>Fill in requested data — institution info and communication data</value>
+  </data>
+  <data name="Mpdz_Card04_Step4" xml:space="preserve">
+    <value>Upload required documents — commercial register, enterprise card…</value>
+  </data>
+  <data name="Mpdz_Card04_Step5" xml:space="preserve">
+    <value>Confirm registration and wait for approval</value>
+  </data>
+  <data name="Mpdz_Card04_Title" xml:space="preserve">
+    <value>Registration Steps</value>
+  </data>
+  <data name="Mpdz_Card05_Eyebrow" xml:space="preserve">
+    <value>NESDA — Commitment</value>
+  </data>
+  <data name="Mpdz_Card05_Text1" xml:space="preserve">
+    <value>The National Entrepreneurship Support and Development Agency (NESDA) is keen to provide the necessary support to micro-enterprises in the process of registration and benefiting from the services of the public procurement portal, through organizing training sessions and introductory workshops on how to make the best use of these digital services.</value>
+  </data>
+  <data name="Mpdz_Card05_Text2" xml:space="preserve">
+    <value>The Agency also seeks to facilitate access to the public market for micro-enterprises by coordinating with the relevant authorities and providing the necessary guidance and instructions to ensure effective participation in public procurement.</value>
+  </data>
+  <data name="Mpdz_Card05_Title" xml:space="preserve">
+    <value>Support and Assistance</value>
+  </data>
+  <data name="Mpdz_Portal_Body" xml:space="preserve">
+    <value>To access the electronic portal and begin the registration process, click the link below:</value>
+  </data>
+  <data name="Mpdz_Portal_Eyebrow" xml:space="preserve">
+    <value>Access the Portal</value>
+  </data>
+  <data name="Mpdz_Portal_LinkLabel" xml:space="preserve">
+    <value>Official portal</value>
+  </data>
+  <data name="Mpdz_Portal_Title" xml:space="preserve">
+    <value>Electronic Portal for Public Procurement</value>
+  </data>
+  <data name="NesdaServicesSrOnly" xml:space="preserve">
+    <value>NESDA digital services — five online tools for registration, training, scoring, and business support</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="OnlineTrainingDesc" xml:space="preserve">
+    <value>Access structured courses and educational content to build the skills needed to grow your business.</value>
+  </data>
+  <data name="OurServices" xml:space="preserve">
+    <value>Our Services</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="RegDesc" xml:space="preserve">
+    <value>Start your journey by registering online. Submit your application quickly and securely.</value>
+  </data>
+  <data name="Reg_Ben01_Item1" xml:space="preserve">
+    <value>Youth with project ideas</value>
+  </data>
+  <data name="Reg_Ben01_Item2" xml:space="preserve">
+    <value>Trainees in Entrepreneurship Development Centers (CDE)</value>
+  </data>
+  <data name="Reg_Ben01_Item3" xml:space="preserve">
+    <value>University graduates</value>
+  </data>
+  <data name="Reg_Ben01_Item4" xml:space="preserve">
+    <value>Graduates of vocational training institutes</value>
+  </data>
+  <data name="Reg_Ben02_Item1" xml:space="preserve">
+    <value>The Agency's previous beneficiaries</value>
+  </data>
+  <data name="Reg_Ben02_Item2" xml:space="preserve">
+    <value>ANGEM beneficiaries</value>
+  </data>
+  <data name="Reg_Ben02_Item3" xml:space="preserve">
+    <value>CNAC beneficiaries</value>
+  </data>
+  <data name="Reg_Ben02_Item4" xml:space="preserve">
+    <value>Farmers</value>
+  </data>
+  <data name="Reg_Ben02_Item5" xml:space="preserve">
+    <value>Craftsmen</value>
+  </data>
+  <data name="Reg_Ben02_Item6" xml:space="preserve">
+    <value>Holders of commercial registers</value>
+  </data>
+  <data name="Reg_Ben02_Item7" xml:space="preserve">
+    <value>Licence holders</value>
+  </data>
+  <data name="Reg_Card01_BtnText" xml:space="preserve">
+    <value>Register to Create a micro-enterprise</value>
+  </data>
+  <data name="Reg_Card01_Desc" xml:space="preserve">
+    <value>All young people with project ideas who have benefited from training at entrepreneurship development centers (CDE) — whether for university students or vocational training institute graduates — are eligible for new project funding.</value>
+  </data>
+  <data name="Reg_Card01_Label" xml:space="preserve">
+    <value>New project</value>
+  </data>
+  <data name="Reg_Card01_Title" xml:space="preserve">
+    <value>Creating a micro-enterprise</value>
+  </data>
+  <data name="Reg_Card02_BtnText" xml:space="preserve">
+    <value>Register to expand the activity</value>
+  </data>
+  <data name="Reg_Card02_Desc" xml:space="preserve">
+    <value>All project owners benefit from expansion project financing, whether they are previous beneficiaries of the agency's services or those who established their projects independently or through other agency frameworks.</value>
+  </data>
+  <data name="Reg_Card02_Label" xml:space="preserve">
+    <value>Existing project</value>
+  </data>
+  <data name="Reg_Card02_Title" xml:space="preserve">
+    <value>Expansion of activity</value>
+  </data>
+  <data name="Reg_DividerBen" xml:space="preserve">
+    <value>Beneficiaries</value>
+  </data>
+  <data name="Reg_DividerPlatform" xml:space="preserve">
+    <value>Digital platform</value>
+  </data>
+  <data name="Reg_DividerTypes" xml:space="preserve">
+    <value>Registration types</value>
+  </data>
+  <data name="Reg_Eyebrow" xml:space="preserve">
+    <value>NESDA · Digital Services</value>
+  </data>
+  <data name="Reg_Pill_Accessible" xml:space="preserve">
+    <value>Accessible anywhere</value>
+  </data>
+  <data name="Reg_Pill_Digital" xml:space="preserve">
+    <value>End-to-end digital process</value>
+  </data>
+  <data name="Reg_Pill_Secure" xml:space="preserve">
+    <value>Secure data</value>
+  </data>
+  <data name="Reg_Pill_Time" xml:space="preserve">
+    <value>Saves time</value>
+  </data>
+  <data name="Reg_Pill_Transparency" xml:space="preserve">
+    <value>Full transparency</value>
+  </data>
+  <data name="Reg_Platform_Title" xml:space="preserve">
+    <value>Advantages of the Digital Platform</value>
+  </data>
+  <data name="Reg_Subtitle" xml:space="preserve">
+    <value>Register for NESDA's mechanism online — quickly, securely, and without the need to travel to an agency office.</value>
+  </data>
+  <data name="ScoringDesc" xml:space="preserve">
+    <value>Evaluate your project with accurate, data-driven scoring by NESDA experts.</value>
+  </data>
+  <data name="StepsOurSteps" xml:space="preserve">
+    <value>Our Steps</value>
+  </data>
+  <data name="StepsProcess" xml:space="preserve">
+    <value>Process</value>
+  </data>
+  <data name="Sub_Adv_Title" xml:space="preserve">
+    <value>Main Advantages of Subcontracting</value>
+  </data>
+  <data name="Sub_Banner_Text" xml:space="preserve">
+    <value>The Agency continuously promotes the capabilities and potential of micro-enterprises in different forms of subcontracting to encourage partnerships, create opportunities and contribute to economic growth.</value>
+  </data>
+  <data name="Sub_Cta_Body" xml:space="preserve">
+    <value>Register your micro-enterprise and discover subcontracting opportunities with major economic operators.</value>
+  </data>
+  <data name="Sub_Cta_Button" xml:space="preserve">
+    <value>Register Now</value>
+  </data>
+  <data name="Sub_Cta_Download_Body" xml:space="preserve">
+    <value>Please download the declaration form, complete all required information and ensure it is duly certified before submission.</value>
+  </data>
+  <data name="Sub_Cta_Download_BtnText" xml:space="preserve">
+    <value>Download Declaration Form</value>
+  </data>
+  <data name="Sub_Cta_Download_Title" xml:space="preserve">
+    <value>Declaration Form Download</value>
+  </data>
+  <data name="Sub_Cta_Register_Body" xml:space="preserve">
+    <value>You are requested to register and declare your plans for importing equipment, operations and services in accordance with the current requirements. This procedure is mandatory for any import program requiring approval from our services.</value>
+  </data>
+  <data name="Sub_Cta_Register_BtnText" xml:space="preserve">
+    <value>Register Now</value>
+  </data>
+  <data name="Sub_Cta_Register_Title" xml:space="preserve">
+    <value>Register Your Import Program</value>
+  </data>
+  <data name="Sub_Cta_Title" xml:space="preserve">
+    <value>Would you like to benefit from the subcontracting program?</value>
+  </data>
+  <data name="Sub_Divider_Advantages" xml:space="preserve">
+    <value>Advantages</value>
+  </data>
+  <data name="Sub_Divider_DeclarationForm" xml:space="preserve">
+    <value>DECLARATION FORM</value>
+  </data>
+  <data name="Sub_Divider_ImportantInfo" xml:space="preserve">
+    <value>IMPORTANT INFORMATION</value>
+  </data>
+  <data name="Sub_Divider_Models" xml:space="preserve">
+    <value>Subcontracting Models</value>
+  </data>
+  <data name="Sub_Divider_Support" xml:space="preserve">
+    <value>Agency Support</value>
+  </data>
+  <data name="Sub_Eyebrow" xml:space="preserve">
+    <value>SUBCONTRACTING</value>
+  </data>
+  <data name="Sub_Header_Eyebrow" xml:space="preserve">
+    <value>NESDA SERVICES</value>
+  </data>
+  <data name="Sub_Header_Subtitle" xml:space="preserve">
+    <value>Information regarding the importation procedures applicable to start-ups and micro-enterprises under the Ministry of Knowledge Economy, Start-ups and Micro-enterprises.</value>
+  </data>
+  <data name="Sub_Header_Title_Italic" xml:space="preserve">
+    <value>Operations &amp; Services</value>
+  </data>
+  <data name="Sub_Header_Title_Main" xml:space="preserve">
+    <value>Importation of Equipment,</value>
+  </data>
+  <data name="Sub_Large_Label" xml:space="preserve">
+    <value>Large Enterprises</value>
+  </data>
+  <data name="Sub_Micro_Label" xml:space="preserve">
+    <value>Micro Enterprises</value>
+  </data>
+  <data name="Sub_Model01_Num" xml:space="preserve">
+    <value>MODEL 01</value>
+  </data>
+  <data name="Sub_Model01_Text" xml:space="preserve">
+    <value>Equipment and machinery maintenance, transport, engineering studies, training, catering and cleaning services.</value>
+  </data>
+  <data name="Sub_Model02_Num" xml:space="preserve">
+    <value>MODEL 02</value>
+  </data>
+  <data name="Sub_Model02_Text" xml:space="preserve">
+    <value>Digital services including software development, web solutions, data analysis and digital marketing.</value>
+  </data>
+  <data name="Sub_Model03_Num" xml:space="preserve">
+    <value>MODEL 03</value>
+  </data>
+  <data name="Sub_Model03_Text" xml:space="preserve">
+    <value>Production of raw materials, agricultural products, packaging materials, spare parts and chemicals.</value>
+  </data>
+  <data name="Sub_Model04_Num" xml:space="preserve">
+    <value>MODEL 04</value>
+  </data>
+  <data name="Sub_Model04_Text" xml:space="preserve">
+    <value>Recycling and recovery of paper, plastics, metals and reusable industrial materials.</value>
+  </data>
+  <data name="Sub_Model05_Num" xml:space="preserve">
+    <value>MODEL 05</value>
+  </data>
+  <data name="Sub_Model05_Text" xml:space="preserve">
+    <value>Distribution, marketing, customer support, collection services and commercial operations.</value>
+  </data>
+  <data name="Sub_Subtitle" xml:space="preserve">
+    <value>Strengthening collaboration between large enterprises and micro-enterprises through sustainable subcontracting opportunities.</value>
+  </data>
+  <data name="Sub_Support_Label" xml:space="preserve">
+    <value>NESDA SUPPORT</value>
+  </data>
+  <data name="Sub_Support_Paragraph1" xml:space="preserve">
+    <value>Within the framework of the Ministry of Foreign Trade's efforts to strengthen import procedures and ensure better protection of national products, all start-ups and micro-enterprises affiliated with our ministerial sectors are informed that any document related to the expected import program for equipment and operations submitted for final verification by the Ministry of Foreign Trade must first be approved by the competent departments of the Ministry of Knowledge Economy, Start-ups, and Micro-enterprises.</value>
+  </data>
+  <data name="Sub_Support_Paragraph2" xml:space="preserve">
+    <value>Approval of the expected import program has become a mandatory prerequisite and a necessary condition for any transaction subject to verification by the Ministry of Foreign Trade.</value>
+  </data>
+  <data name="Sub_Support_Paragraph3" xml:space="preserve">
+    <value>Regarding service imports, and pursuant to Ministerial Decree No. 55 of 13 July 2025, a joint ministerial committee has been established and entrusted with assessing and authorizing exceptional service import operations.</value>
+  </data>
+  <data name="Sub_Support_Text" xml:space="preserve">
+    <value>As part of its support for subcontracting through micro-enterprises, the Agency has worked to establish numerous agreements with public and private economic operators at both local and national levels.</value>
+  </data>
+  <data name="Sub_Support_Title" xml:space="preserve">
+    <value>Agency Support for Subcontracting</value>
+  </data>
+  <data name="Subscription" xml:space="preserve">
+    <value>Subscription</value>
+  </data>
+  <data name="SubscriptionDesc1" xml:space="preserve">
+    <value>Register to the mechanism and choose the formula that fits your project needs.</value>
+  </data>
+  <data name="TrackDesc" xml:space="preserve">
+    <value>Follow your dossier status in real time at every stage.</value>
+  </data>
+  <data name="Training" xml:space="preserve">
+    <value>Training</value>
+  </data>
+  <data name="TrainingDesc" xml:space="preserve">
+    <value>Equipping project holders with the skills and knowledge to succeed in entrepreneurship.</value>
+  </data>
+  <data name="TrainTitle" xml:space="preserve">
+    <value>Online Training</value>
+  </data>
+  <data name="TrainDesc" xml:space="preserve">
+    <value>Access structured courses and educational content to build the skills needed.</value>
+  </data>
+  <data name="WataniDesc" xml:space="preserve">
+    <value>Connecting communities and entrepreneurs through the Watani platform.</value>
+  </data>
+  <data name="Adresse" xml:space="preserve">
+    <value>Headquarters Address</value>
+  </data>
+  <data name="AdresseDG" xml:space="preserve">
+    <value>General Directorate, 11 December 1960 District, El Biar, Algiers.</value>
+  </data>
+  <data name="Contact" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="ContactInfo" xml:space="preserve">
+    <value>Direct Contact Information</value>
+  </data>
+  <data name="ContactInfoText" xml:space="preserve">
+    <value>You can reach out directly to the NESDA General Directorate through the following channels:</value>
+  </data>
+  <data name="ContenuEmail" xml:space="preserve">
+    <value>Message Body</value>
+  </data>
+  <data name="ContenuEmailD" xml:space="preserve">
+    <value>Type your message details here...</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Email Address</value>
+  </data>
+  <data name="EmailD" xml:space="preserve">
+    <value>example@domain.dz</value>
+  </data>
+  <data name="FullName" xml:space="preserve">
+    <value>Full Name</value>
+  </data>
+  <data name="FullNameD" xml:space="preserve">
+    <value>Enter your full name</value>
+  </data>
+  <data name="Hero_Contact_Badge" xml:space="preserve">
+    <value>Connect</value>
+  </data>
+  <data name="Hero_Contact_Eyebrow" xml:space="preserve">
+    <value>GET IN TOUCH</value>
+  </data>
+  <data name="Hero_Contact_Pill_Call" xml:space="preserve">
+    <value>Call Us Now</value>
+  </data>
+  <data name="Hero_Contact_Pill_Email" xml:space="preserve">
+    <value>Email Support</value>
+  </data>
+  <data name="Hero_Contact_Pill_Location" xml:space="preserve">
+    <value>Our Location</value>
+  </data>
+  <data name="HubBtn" xml:space="preserve">
+    <value>Explore hub</value>
+  </data>
+  <data name="ObjetEmail" xml:space="preserve">
+    <value>Subject</value>
+  </data>
+  <data name="ObjetEmailD" xml:space="preserve">
+    <value>What is the topic of your message?</value>
+  </data>
+  <data name="OurSteps" xml:space="preserve">
+    <value>Our Steps</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>Phone Number</value>
+  </data>
+  <data name="PhoneD" xml:space="preserve">
+    <value>E.g., 05XXXXXXXX</value>
+  </data>
+  <data name="Process" xml:space="preserve">
+    <value>Process</value>
+  </data>
+  <data name="RegBtn" xml:space="preserve">
+    <value>Get started</value>
+  </data>
+  <data name="Sub_Hero_Badge" xml:space="preserve">
+    <value>Import Program</value>
+  </data>
+  <data name="Sub_Hero_Eyebrow" xml:space="preserve">
+    <value>NESDA SERVICES</value>
+  </data>
+  <data name="Sub_Hero_LeadText" xml:space="preserve">
+    <value>Information regarding the importation procedures applicable to start-ups and micro-enterprises under the Ministry of Knowledge Economy, Start-ups and Micro-enterprises.</value>
+  </data>
+  <data name="Sub_Hero_Pill_Equipment" xml:space="preserve">
+    <value>Equipment</value>
+  </data>
+  <data name="Sub_Hero_Pill_Operations" xml:space="preserve">
+    <value>Operations</value>
+  </data>
+  <data name="Sub_Hero_Pill_Services" xml:space="preserve">
+    <value>Services</value>
+  </data>
+  <data name="Sub_Hero_Title" xml:space="preserve">
+    <value>Importation of Equipment, Operations &amp; Services</value>
+  </data>
+  <data name="TrackBtn" xml:space="preserve">
+    <value>Track now</value>
+  </data>
+  <data name="TrainBtn" xml:space="preserve">
+    <value>Start learning</value>
+  </data>
+  <data name="WataniBtn" xml:space="preserve">
+    <value>Visit Watani</value>
+  </data>
+  <data name="Wilaya" xml:space="preserve">
+    <value>Wilaya / Province</value>
+  </data>
+  <data name="WilayaD" xml:space="preserve">
+    <value>Choose your Wilaya</value>
+  </data>
+  <data name="accord" xml:space="preserve">
+    <value>I have read and agree to the</value>
+  </data>
+  <data name="callCenter" xml:space="preserve">
+    <value>Call Center Hotline</value>
+  </data>
+  <data name="contactForm" xml:space="preserve">
+    <value>Send a Message</value>
+  </data>
+  <data name="contactFormText" xml:space="preserve">
+    <value>If you have any inquiries, please complete the form below, and our specialized team will get back to you shortly.</value>
+  </data>
+  <data name="contactTitre" xml:space="preserve">
+    <value>Regional Branch Network Locator</value>
+  </data>
+  <data name="envoyerMessage" xml:space="preserve">
+    <value>Send Message</value>
+  </data>
+  <data name="lienAccord" xml:space="preserve">
+    <value>Terms of Service &amp; Privacy Policy</value>
+  </data>
+  <data name="Cde_Faq_MainTitle" xml:space="preserve">
+    <value>Frequently asked questions about Entrepreneurship Development Centers</value>
+  </data>
+  <data name="Cde_Title" xml:space="preserve">
+    <value>Entrepreneurship Development Centers</value>
+  </data>
+  <data name="Cnrc_Hero_Lead" xml:space="preserve">
+    <value>Within the framework of the measures of Law No. 04-08 dated 27 Jumada II 1425 corresponding to 14 August 2004, as amended and supplemented, as well as Executive Decree No. 23-169 dated 24 April 2023, the procedures for managing and operating the electronic portal dedicated to the creation of institutions, as well as the procedures for registration, transfer, receipt of electronic documents, and granting the common identification number.</value>
+  </data>
+  <data name="Cnrc_Hero_Title" xml:space="preserve">
+    <value>Registration at the National Center for Commercial Register (CNRC)</value>
+  </data>
+  <data name="Expansion_Eyebrow" xml:space="preserve">
+    <value>NESDA · Programs</value>
+  </data>
+  <data name="Expansion_Subtitle" xml:space="preserve">
+    <value>A comprehensive program designed to support micro-enterprise owners in expanding their activities, with flexible financing formulas and dedicated agency support.</value>
+  </data>
+  <data name="Expansion_TitleItalic" xml:space="preserve">
+    <value>Expansion</value>
+  </data>
+  <data name="Expansion_TitleSolid" xml:space="preserve">
+    <value>Activity</value>
+  </data>
+  <data name="Expansion_TitleSuffix" xml:space="preserve">
+    <value>Program</value>
+  </data>
+  <data name="Fcmg_Card02_Nested2" xml:space="preserve">
+    <value>The bank is compensated 70% of the remaining amount.</value>
+  </data>
+  <data name="Fcmg_Card02_Step2" xml:space="preserve">
+    <value>The micro-enterprise's contribution rate to the fund is set at 0.35% annually, calculated based on the amount and value of the bank loan, and is paid in full once.</value>
+  </data>
+  <data name="Fcmg_Card02_Step3" xml:space="preserve">
+    <value>The banks' contribution rate to the fund is set at 1% of the outstanding debt annually.</value>
+  </data>
+  <data name="Fcmg_Card03_Step3" xml:space="preserve">
+    <value>The bank is compensated by the Fund up to 70% of the remaining debt (principal + interest).</value>
+  </data>
+  <data name="Financing_FeaturesTitle" xml:space="preserve">
+    <value>Financing that takes you from an idea to implementation</value>
+  </data>
+  <data name="Financing_LoansTitle" xml:space="preserve">
+    <value>Operational &amp; Rent Financing</value>
+  </data>
+  <data name="Financing_TableTitle" xml:space="preserve">
+    <value>Table of financing formulas</value>
+  </data>
+  <data name="Impact_Eyebrow" xml:space="preserve">
+    <value>NESDA · Programs</value>
+  </data>
+  <data name="Impact_Subtitle" xml:space="preserve">
+    <value>The National Entrepreneurship Support and Development Agency's program for micro-enterprises dedicated to local development — launched in commemoration of the November 1, 1954 Revolution.</value>
+  </data>
+  <data name="Impact_Title_Bg" xml:space="preserve">
+    <value>70</value>
+  </data>
+  <data name="Impact_Title_Italic" xml:space="preserve">
+    <value>70</value>
+  </data>
+  <data name="Impact_Title_Solid" xml:space="preserve">
+    <value>IMPACT</value>
+  </data>
+  <data name="P1L4" xml:space="preserve">
+    <value>Practical learning in accounting and marketing fundamentals</value>
+  </data>
+  <data name="Program_DividerOverview" xml:space="preserve">
+    <value>Overview</value>
+  </data>
+  <data name="Program_Eyebrow" xml:space="preserve">
+    <value>NESDA Programs</value>
+  </data>
+  <data name="Program_Pill_Development" xml:space="preserve">
+    <value>Development</value>
+  </data>
+  <data name="Program_Pill_Diversification" xml:space="preserve">
+    <value>Diversification</value>
+  </data>
+  <data name="Program_Pill_Financing" xml:space="preserve">
+    <value>Financing</value>
+  </data>
+  <data name="Program_Pill_Growth" xml:space="preserve">
+    <value>Growth</value>
+  </data>
+  <data name="Program_Pill_Support" xml:space="preserve">
+    <value>Support</value>
+  </data>
+  <data name="Program_Pill_Training" xml:space="preserve">
+    <value>Training</value>
+  </data>
+  <data name="Reg_Platform_BodyText" xml:space="preserve">
+    <value>The Digital Platform saves time and effort in traveling to carry out procedures related to the agency's mechanism. It provides quick and easy access and use, while ensuring transparency and security in data handling throughout all stages of the procedures.</value>
+  </data>
+  <data name="Reg_Title" xml:space="preserve">
+    <value>Online Registration</value>
+  </data>
+  <data name="Sector_Agriculture" xml:space="preserve">
+    <value>Agriculture</value>
+  </data>
+  <data name="Sector_Construction" xml:space="preserve">
+    <value>Construction</value>
+  </data>
+  <data name="Sector_Fishing" xml:space="preserve">
+    <value>Fishing</value>
+  </data>
+  <data name="Sector_Industry" xml:space="preserve">
+    <value>Industry</value>
+  </data>
+  <data name="Sector_Services" xml:space="preserve">
+    <value>Services</value>
+  </data>
+  <data name="Sector_Transport" xml:space="preserve">
+    <value>Transport</value>
+  </data>
+  <data name="Sub_Hero_Pill_Large" xml:space="preserve">
+    <value>Large Enterprises</value>
+  </data>
+  <data name="Sub_Hero_Pill_Micro" xml:space="preserve">
+    <value>Micro-Enterprises</value>
+  </data>
+  <data name="Sub_Hero_Pill_Partnership" xml:space="preserve">
+    <value>Partnership Opportunities</value>
+  </data>
+  <data name="Sub_Large_Item1" xml:space="preserve">
+    <value>Reducing costs, especially fixed expenses and tax burdens.</value>
+  </data>
+  <data name="Sub_Large_Item2" xml:space="preserve">
+    <value>Focusing on core enterprise activities and accessing high-level competencies.</value>
+  </data>
+  <data name="Sub_Large_Item3" xml:space="preserve">
+    <value>Improving the quality of services or production.</value>
+  </data>
+  <data name="Sub_Large_Item4" xml:space="preserve">
+    <value>Benefiting from expertise and technologies unavailable internally.</value>
+  </data>
+  <data name="Sub_Large_Item5" xml:space="preserve">
+    <value>Increasing flexibility and adaptability to market demand.</value>
+  </data>
+  <data name="Sub_Micro_Item1" xml:space="preserve">
+    <value>Growth opportunities and stable revenue through contracts with major enterprises.</value>
+  </data>
+  <data name="Sub_Micro_Item2" xml:space="preserve">
+    <value>Reducing dependency on individual clients.</value>
+  </data>
+  <data name="Sub_Micro_Item3" xml:space="preserve">
+    <value>Building stronger business networks and partnerships.</value>
+  </data>
+  <data name="Sub_Micro_Item4" xml:space="preserve">
+    <value>Optimizing resource utilization and reducing downtime.</value>
+  </data>
+  <data name="Sub_Micro_Item5" xml:space="preserve">
+    <value>Improving productivity and operational efficiency.</value>
+  </data>
+  <data name="Sub_Title" xml:space="preserve">
+    <value>Subcontracting Program</value>
+  </data>
+  <data name="AboutAgency" xml:space="preserve">
+    <value>About the Agency</value>
+  </data>
+  <data name="AboutAgencyDesc" xml:space="preserve">
+    <value>The National Entrepreneurship Support and Development Agency (NESDA) is a government body dedicated to supporting micro-enterprise creation and expansion across Algeria.</value>
+  </data>
+  <data name="AboutEyebrow" xml:space="preserve">
+    <value>NESDA · About</value>
+  </data>
+  <data name="AgenceNesda" xml:space="preserve">
+    <value>NESDA Agency</value>
+  </data>
+  <data name="Agences" xml:space="preserve">
+    <value>Agencies</value>
+  </data>
+  <data name="AgencyGovernance" xml:space="preserve">
+    <value>Agency Governance</value>
+  </data>
+  <data name="AnnualSessions" xml:space="preserve">
+    <value>Annual Sessions</value>
+  </data>
+  <data name="BoardComposition" xml:space="preserve">
+    <value>Board Composition</value>
+  </data>
+  <data name="BoardMeetings" xml:space="preserve">
+    <value>Board Meetings</value>
+  </data>
+  <data name="BoardMembers" xml:space="preserve">
+    <value>Board Members</value>
+  </data>
+  <data name="CentreCDE" xml:space="preserve">
+    <value>Entrepreneurship Development Centers</value>
+  </data>
+  <data name="CentreComunication" xml:space="preserve">
+    <value>Communication Center</value>
+  </data>
+  <data name="Cnrc_Card01_BodyText" xml:space="preserve">
+    <value>Begin your registration process by completing the online pre-registration form through the NESDA digital platform before proceeding to the CNRC portal.</value>
+  </data>
+  <data name="Cnrc_Card01_Eyebrow" xml:space="preserve">
+    <value>Step 1</value>
+  </data>
+  <data name="Cnrc_Card01_Title" xml:space="preserve">
+    <value>Online Pre-Registration</value>
+  </data>
+  <data name="Cnrc_Card02_Body1" xml:space="preserve">
+    <value>Submit your complete application file including all required supporting documents through the designated electronic portal.</value>
+  </data>
+  <data name="Cnrc_Card02_Body2" xml:space="preserve">
+    <value>Ensure all documents are certified and up to date before submission to avoid any delays in processing.</value>
+  </data>
+  <data name="Cnrc_Card02_Eyebrow" xml:space="preserve">
+    <value>Step 2</value>
+  </data>
+  <data name="Cnrc_Card02_Title" xml:space="preserve">
+    <value>File Submission</value>
+  </data>
+  <data name="Cnrc_Card03_BodyText" xml:space="preserve">
+    <value>Upon approval, you will receive your commercial register number and confirmation of your enterprise's official registration with the CNRC.</value>
+  </data>
+  <data name="Cnrc_Card03_Eyebrow" xml:space="preserve">
+    <value>Step 3</value>
+  </data>
+  <data name="Cnrc_Card03_Title" xml:space="preserve">
+    <value>Registration Confirmation</value>
+  </data>
+  <data name="Cnrc_Link_Label" xml:space="preserve">
+    <value>Access CNRC Portal</value>
+  </data>
+  <data name="Cnrc_Partner_Casnos" xml:space="preserve">
+    <value>CASNOS</value>
+  </data>
+  <data name="Cnrc_Partner_Cnas" xml:space="preserve">
+    <value>CNAS</value>
+  </data>
+  <data name="Cnrc_Partner_Dgi" xml:space="preserve">
+    <value>DGI</value>
+  </data>
+  <data name="Cnrc_Partner_Ons" xml:space="preserve">
+    <value>ONS</value>
+  </data>
+  <data name="Cnrc_Tag_Registration" xml:space="preserve">
+    <value>Registration</value>
+  </data>
+  <data name="Cnrc_Tag_Security" xml:space="preserve">
+    <value>Security</value>
+  </data>
+  <data name="Cnrc_Tag_Stats" xml:space="preserve">
+    <value>Statistics</value>
+  </data>
+  <data name="Cnrc_Tag_Taxes" xml:space="preserve">
+    <value>Taxes</value>
+  </data>
+  <data name="CommitteeTasks" xml:space="preserve">
+    <value>Committee Tasks</value>
+  </data>
+  <data name="CompositionConseilAdmin" xml:space="preserve">
+    <value>Composition of the Board of Directors</value>
+  </data>
+  <data name="CompositionConseilAdmin1" xml:space="preserve">
+    <value>A representative of the Ministry responsible for micro-enterprises (President).</value>
+  </data>
+  <data name="CompositionConseilAdmin10" xml:space="preserve">
+    <value>A representative of the National Non-Wage Earners Social Security Fund (CASNOS).</value>
+  </data>
+  <data name="CompositionConseilAdmin11" xml:space="preserve">
+    <value>A representative of the National Investment Fund (FNI).</value>
+  </data>
+  <data name="CompositionConseilAdmin2" xml:space="preserve">
+    <value>A representative of the Ministry of Finance.</value>
+  </data>
+  <data name="CompositionConseilAdmin3" xml:space="preserve">
+    <value>A representative of the Ministry of the Interior.</value>
+  </data>
+  <data name="CompositionConseilAdmin4" xml:space="preserve">
+    <value>A representative of the Ministry of Labour and Social Affairs.</value>
+  </data>
+  <data name="CompositionConseilAdmin5" xml:space="preserve">
+    <value>A representative of the Ministry of Higher Education and Scientific Research.</value>
+  </data>
+  <data name="CompositionConseilAdmin6" xml:space="preserve">
+    <value>A representative of the Ministry of Vocational Training and Education.</value>
+  </data>
+  <data name="CompositionConseilAdmin7" xml:space="preserve">
+    <value>A representative of the Ministry of Commerce.</value>
+  </data>
+  <data name="CompositionConseilAdmin8" xml:space="preserve">
+    <value>A representative of the Bank of Algeria.</value>
+  </data>
+  <data name="CompositionConseilAdmin9" xml:space="preserve">
+    <value>A representative of the National Social Security Fund (CNAS).</value>
+  </data>
+  <data name="CoverageLabel" xml:space="preserve">
+    <value>National Coverage</value>
+  </data>
+  <data name="DeliberativeBody" xml:space="preserve">
+    <value>Deliberative Body</value>
+  </data>
+  <data name="Directeur" xml:space="preserve">
+    <value>Director General</value>
+  </data>
+  <data name="FeaturedArticles" xml:space="preserve">
+    <value>Featured Articles</value>
+  </data>
+  <data name="Frequency" xml:space="preserve">
+    <value>Frequency</value>
+  </data>
+  <data name="GovernanceBodies" xml:space="preserve">
+    <value>Governance Bodies</value>
+  </data>
+  <data name="HeroPill_BankInstitutions" xml:space="preserve">
+    <value>Banking Institutions</value>
+  </data>
+  <data name="HeroPill_EconomicInstitutions" xml:space="preserve">
+    <value>Economic Institutions</value>
+  </data>
+  <data name="HeroPill_HigherEducation" xml:space="preserve">
+    <value>Higher Education</value>
+  </data>
+  <data name="HeroPill_ProfTraining" xml:space="preserve">
+    <value>Professional Training</value>
+  </data>
+  <data name="HeroPill_PublicBodies" xml:space="preserve">
+    <value>Public Bodies</value>
+  </data>
+  <data name="MagNesda" xml:space="preserve">
+    <value>NESDA Magazine</value>
+  </data>
+  <data name="Mag_Cta_ButtonText" xml:space="preserve">
+    <value>Subscribe Now</value>
+  </data>
+  <data name="Mag_Cta_Desc" xml:space="preserve">
+    <value>Subscribe to the NESDA magazine and stay up to date with the latest news, programs, and entrepreneurial success stories.</value>
+  </data>
+  <data name="Mag_Cta_Title" xml:space="preserve">
+    <value>Stay Informed</value>
+  </data>
+  <data name="Mag_EditionLatest_Desc" xml:space="preserve">
+    <value>Discover the highlights of NESDA's latest magazine edition, featuring entrepreneurship success stories and program updates.</value>
+  </data>
+  <data name="Mag_EditionLatest_Feature1" xml:space="preserve">
+    <value>Entrepreneurship success stories</value>
+  </data>
+  <data name="Mag_EditionLatest_Feature2" xml:space="preserve">
+    <value>Program and mechanism updates</value>
+  </data>
+  <data name="Mag_EditionLatest_Feature3" xml:space="preserve">
+    <value>Expert interviews and sector insights</value>
+  </data>
+  <data name="Mag_EditionLatest_Title" xml:space="preserve">
+    <value>Latest Edition</value>
+  </data>
+  <data name="Mag_EditionSpecial_Desc" xml:space="preserve">
+    <value>A dedicated edition commemorating the IMPACT 70 program launch and celebrating Algeria's entrepreneurial milestones.</value>
+  </data>
+  <data name="Mag_EditionSpecial_Feature1" xml:space="preserve">
+    <value>IMPACT 70 program launch coverage</value>
+  </data>
+  <data name="Mag_EditionSpecial_Feature2" xml:space="preserve">
+    <value>Local development and micro-enterprise spotlights</value>
+  </data>
+  <data name="Mag_EditionSpecial_Title" xml:space="preserve">
+    <value>Special Edition</value>
+  </data>
+  <data name="Mag_Quote_Author" xml:space="preserve">
+    <value>Director General</value>
+  </data>
+  <data name="Mag_Quote_AuthorTitle" xml:space="preserve">
+    <value>National Entrepreneurship Support and Development Agency (NESDA)</value>
+  </data>
+  <data name="Mag_Quote_Text" xml:space="preserve">
+    <value>Entrepreneurship is the engine of sustainable development — every micro-enterprise is a step toward a stronger national economy.</value>
+  </data>
+  <data name="Members" xml:space="preserve">
+    <value>Members</value>
+  </data>
+  <data name="MissionConseilSuivi1" xml:space="preserve">
+    <value>Overseeing post-decision implementation of the Board of Directors' resolutions.</value>
+  </data>
+  <data name="MissionConseilSuivi2" xml:space="preserve">
+    <value>Meeting at the end of each quarter to review progress.</value>
+  </data>
+  <data name="MissionConseilSuivi3" xml:space="preserve">
+    <value>Providing observations and recommendations on program implementation.</value>
+  </data>
+  <data name="MissionConseilSuivi4" xml:space="preserve">
+    <value>Ensuring compliance with the agency's strategic objectives.</value>
+  </data>
+  <data name="MissionConseilSuivi5" xml:space="preserve">
+    <value>Evaluating the effectiveness of projects initiated by the agency.</value>
+  </data>
+  <data name="MotAgence" xml:space="preserve">
+    <value>Agency Message</value>
+  </data>
+  <data name="MotDG" xml:space="preserve">
+    <value>Director General's Message</value>
+  </data>
+  <data name="MotVisiteurs" xml:space="preserve">
+    <value>Welcome Message</value>
+  </data>
+  <data name="NesdaAlt1" xml:space="preserve">
+    <value>NESDA — National Entrepreneurship Support and Development Agency</value>
+  </data>
+  <data name="NesdaKPI" xml:space="preserve">
+    <value>Key Performance Indicators</value>
+  </data>
+  <data name="NesdaRating" xml:space="preserve">
+    <value>Agency Rating</value>
+  </data>
+  <data name="NextArticle" xml:space="preserve">
+    <value>Next Article</value>
+  </data>
+  <data name="OperationsOversight" xml:space="preserve">
+    <value>Operations Oversight</value>
+  </data>
+  <data name="OutilsNumeriques" xml:space="preserve">
+    <value>Digital Tools</value>
+  </data>
+  <data name="OversightBody" xml:space="preserve">
+    <value>Oversight Body</value>
+  </data>
+  <data name="Partenaire1" xml:space="preserve">
+    <value>ILO</value>
+  </data>
+  <data name="Partenaire2" xml:space="preserve">
+    <value>IFAD</value>
+  </data>
+  <data name="Partenaire3" xml:space="preserve">
+    <value>UNDP</value>
+  </data>
+  <data name="Partenaire4" xml:space="preserve">
+    <value>European Union</value>
+  </data>
+  <data name="Partenaire5" xml:space="preserve">
+    <value>DG NEAR</value>
+  </data>
+  <data name="PosteDirecteur" xml:space="preserve">
+    <value>Position of Director General</value>
+  </data>
+  <data name="PreviousArticle" xml:space="preserve">
+    <value>Previous Article</value>
+  </data>
+  <data name="PrivilegeActiveBadge" xml:space="preserve">
+    <value>Active Program</value>
+  </data>
+  <data name="PrivilegeBodyText" xml:space="preserve">
+    <value>Beneficiaries of NESDA's mechanism enjoy a range of tax exemptions and financial advantages throughout the creation and expansion phases of their micro-enterprise.</value>
+  </data>
+  <data name="PrivilegeEyebrow" xml:space="preserve">
+    <value>NESDA · Advantages</value>
+  </data>
+  <data name="PrivilegeImgAlt" xml:space="preserve">
+    <value>Tax and Financial Privileges</value>
+  </data>
+  <data name="PrivilegePill_Creation" xml:space="preserve">
+    <value>Creation Phase</value>
+  </data>
+  <data name="PrivilegePill_Expansion" xml:space="preserve">
+    <value>Expansion Phase</value>
+  </data>
+  <data name="PrivilegePill_Reduction" xml:space="preserve">
+    <value>Tax Reduction</value>
+  </data>
+  <data name="PrivilegeTitleOutline" xml:space="preserve">
+    <value>Privileges</value>
+  </data>
+  <data name="PrivilegeTitleSolid" xml:space="preserve">
+    <value>Tax &amp; Financial</value>
+  </data>
+  <data name="Program_Card01_Body" xml:space="preserve">
+    <value>Supporting project holders in creating viable micro-enterprises through financing, training, and accompaniment.</value>
+  </data>
+  <data name="Program_Card01_Label" xml:space="preserve">
+    <value>Phase 01</value>
+  </data>
+  <data name="Program_Card01_Title" xml:space="preserve">
+    <value>Creation</value>
+  </data>
+  <data name="Program_Card02_Body" xml:space="preserve">
+    <value>Enabling existing micro-enterprise owners to grow and diversify their activities through tailored financing formulas.</value>
+  </data>
+  <data name="Program_Card02_Label" xml:space="preserve">
+    <value>Phase 02</value>
+  </data>
+  <data name="Program_Card02_Title" xml:space="preserve">
+    <value>Expansion</value>
+  </data>
+  <data name="Program_Sectors_Label" xml:space="preserve">
+    <value>Covered Sectors</value>
+  </data>
+  <data name="Program_Sectors_Sub" xml:space="preserve">
+    <value>The program covers all productive economic sectors in line with each wilaya's local development needs.</value>
+  </data>
+  <data name="Program_Stat01_Lbl" xml:space="preserve">
+    <value>Wilaya agencies</value>
+  </data>
+  <data name="Program_Stat01_Val" xml:space="preserve">
+    <value>51</value>
+  </data>
+  <data name="Program_Stat02_Lbl" xml:space="preserve">
+    <value>Local branches</value>
+  </data>
+  <data name="Program_Stat02_Val" xml:space="preserve">
+    <value>170+</value>
+  </data>
+  <data name="Program_Stat03_Lbl" xml:space="preserve">
+    <value>Development centers</value>
+  </data>
+  <data name="Program_Stat03_Val" xml:space="preserve">
+    <value>200+</value>
+  </data>
+  <data name="ProgrammesFormation" xml:space="preserve">
+    <value>Training Programs</value>
+  </data>
+  <data name="ProgramsLabel" xml:space="preserve">
+    <value>Our Programs</value>
+  </data>
+  <data name="ReadArticle" xml:space="preserve">
+    <value>Read Article</value>
+  </data>
+  <data name="Responsibilities" xml:space="preserve">
+    <value>Responsibilities</value>
+  </data>
+  <data name="TasksMonitoringCommittee" xml:space="preserve">
+    <value>Tasks of the Monitoring Committee</value>
+  </data>
+  <data name="TrainersLabel" xml:space="preserve">
+    <value>Trainers</value>
+  </data>
+  <data name="VerbePresentation1" xml:space="preserve">
+    <value>Discover</value>
+  </data>
+  <data name="axesStrategique" xml:space="preserve">
+    <value>Strategic Axes</value>
+  </data>
+  <data name="axesStrategique1" xml:space="preserve">
+    <value>Awareness &amp; Perception</value>
+  </data>
+  <data name="axesStrategique2" xml:space="preserve">
+    <value>Entrepreneurial Mindset</value>
+  </data>
+  <data name="axesStrategique3" xml:space="preserve">
+    <value>Creation &amp; Development</value>
+  </data>
+  <data name="frequente" xml:space="preserve">
+    <value>Frequently Asked</value>
+  </data>
+  <data name="impactBadgeText" xml:space="preserve">
+    <value>IMPACT 70</value>
+  </data>
+  <data name="mission2" xml:space="preserve">
+    <value>Our Missions</value>
+  </data>
+  <data name="mission2-1" xml:space="preserve">
+    <value>Supporting project holders in creating micro-enterprises.</value>
+  </data>
+  <data name="mission2-2" xml:space="preserve">
+    <value>Providing training and entrepreneurial accompaniment.</value>
+  </data>
+  <data name="mission2-3" xml:space="preserve">
+    <value>Financing micro-enterprise creation and expansion.</value>
+  </data>
+  <data name="mission2-4" xml:space="preserve">
+    <value>Contributing to local economic development across the national territory.</value>
+  </data>
+  <data name="question" xml:space="preserve">
+    <value>Question</value>
+  </data>
+  <data name="verbepresentation" xml:space="preserve">
+    <value>Presenting</value>
+  </data>
+  <data name="Q1" xml:space="preserve">
+    <value>Can I establish an enterprise only in my home wilaya, or am I allowed to do so in any wilaya?</value>
+  </data>
+  <data name="Q10" xml:space="preserve">
+    <value>Does NESDA provide support for projects that target innovation?</value>
+  </data>
+  <data name="Q11" xml:space="preserve">
+    <value>Can I create a project in a field where I don’t have a degree but have experience?</value>
+  </data>
+  <data name="Q12" xml:space="preserve">
+    <value>How long does the application review process take to obtain financing?</value>
+  </data>
+  <data name="Q13" xml:space="preserve">
+    <value>What should I do if my application for financing is rejected?</value>
+  </data>
+  <data name="Q14" xml:space="preserve">
+    <value>Does NESDA help in finding partners or investors?</value>
+  </data>
+  <data name="Q15" xml:space="preserve">
+    <value>What is the maximum amount of financing that can be obtained?</value>
+  </data>
+  <data name="Q16" xml:space="preserve">
+    <value>Can I repay the loan before the due date without penalties?</value>
+  </data>
+  <data name="Q17" xml:space="preserve">
+    <value>Does the agency provide opportunities to participate in trade fairs or economic events?</value>
+  </data>
+  <data name="Q2" xml:space="preserve">
+    <value>What sectors and activities are eligible for financing under NESDA?</value>
+  </data>
+  <data name="Q3" xml:space="preserve">
+    <value>Is training mandatory to benefit from the support?</value>
+  </data>
+  <data name="Q4" xml:space="preserve">
+    <value>Is there any accompaniment available after the launch of the project to help me ensure its success?</value>
+  </data>
+  <data name="Q5" xml:space="preserve">
+    <value>Is there a required period that must pass after the project’s establishment before applying for an expansion?</value>
+  </data>
+  <data name="Q6" xml:space="preserve">
+    <value>How can I track the progress of my application after submission?</value>
+  </data>
+  <data name="Q7" xml:space="preserve">
+    <value>Should the project idea be related to the field study or the training certificate?</value>
+  </data>
+  <data name="Q8" xml:space="preserve">
+    <value>Is registration with the National Employment Agency (ANEM) required to be eligible for support?</value>
+  </data>
+  <data name="Q9" xml:space="preserve">
+    <value>Can individuals with special needs benefit from special conditions?</value>
+  </data>
+  <data name="QuestionGenerale" xml:space="preserve">
+    <value>Do you need more information?</value>
+  </data>
+  <data name="R1" xml:space="preserve">
+    <value>Yes, the project holder has the right to establish his project in any wilaya he wishes, as long as he provides a document proving his presence there.</value>
+  </data>
+  <data name="R10" xml:space="preserve">
+    <value>The agency aims to create projects that will cover the local market and encourage it to access global markets.</value>
+  </data>
+  <data name="R11" xml:space="preserve">
+    <value>The Algerian state has established several official bodies concerned with proving and validating acquired professional experience.</value>
+  </data>
+  <data name="R12" xml:space="preserve">
+    <value>A specific period cannot be determined, given that there are several criteria that vary depending on the financing method.</value>
+  </data>
+  <data name="R13" xml:space="preserve">
+    <value>Contact the officer responsible for your file to understand the procedures to follow based on the reason for the rejection.</value>
+  </data>
+  <data name="R14" xml:space="preserve">
+    <value>The project holder can benefit from projects within the framework of agreements concluded with various economic sectors.</value>
+  </data>
+  <data name="R15" xml:space="preserve">
+    <value>The total value of the project cannot exceed ten (10) million Algerian dinars.</value>
+  </data>
+  <data name="R16" xml:space="preserve">
+    <value>Yes, the project holder can pay the financial dues related to his project before the agreed deadlines.</value>
+  </data>
+  <data name="R17" xml:space="preserve">
+    <value>The agency works to encourage new projects and enterprises by promoting them through various events.</value>
+  </data>
+  <data name="R2" xml:space="preserve">
+    <value>NESDA is responsible for financing all activities in various sectors (Industry, Production, Agriculture, Services, Crafts and Liberal Professions…etc.)</value>
+  </data>
+  <data name="R3" xml:space="preserve">
+    <value>Yes, training in entrepreneurship provided by entrepreneurship development centers (CDE) is a prerequisite for benefiting from the subsidies and privileges granted under the agency’s mechanism.</value>
+  </data>
+  <data name="R4" xml:space="preserve">
+    <value>One of the agency’s key missions is to provide accompaniment to project holders both before and after the implementation of their projects.</value>
+  </data>
+  <data name="R5" xml:space="preserve">
+    <value>One of the conditions for benefiting from project expansion is the submission of the enterprise’s annual reports for the past two years.</value>
+  </data>
+  <data name="R6" xml:space="preserve">
+    <value>Through the project holder's space which is dedicated to project holder to manage his information, monitor the progress of his project, and complete various procedures via the electronic platform.</value>
+  </data>
+  <data name="R7" xml:space="preserve">
+    <value>The project holder can pursue any viable and profitable activity with market potential, as long as they have the skills to manage it successfully.</value>
+  </data>
+  <data name="R8" xml:space="preserve">
+    <value>No. However, those registered with the employment agency can benefit from subsidies and privileges granted under the agency's mechanism to support the creation of activities.</value>
+  </data>
+  <data name="R9" xml:space="preserve">
+    <value>The agency has put in place simplified and easy procedures that take into account all categories of project holders.</value>
+  </data>
+  <data name="Financing_Title" xml:space="preserve">
+    <value>Financing Solutions</value>
+  </data>
+  <data name="Financing_Feat2" xml:space="preserve">
+    <value>Project funding can reach up to 10,000,000 DZD</value>
+  </data>
+  <data name="Financing_Feat4" xml:space="preserve">
+    <value>Loans with 100% Rebate interest rates</value>
+  </data>
+  <data name="Financing_FormulasTitle" xml:space="preserve">
+    <value>Financing formulas</value>
+  </data>
+  <data name="Program_Sectors_Title" xml:space="preserve">
+    <value>Supported activity sectors</value>
+  </data>
+  <data name="Fcmg_Title" xml:space="preserve">
+    <value>Fund Guarantee</value>
+  </data>
+  <data name="Ct_Card_Address_Title" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="Ct_Card_Address_Text" xml:space="preserve">
+    <value>Mohamed Arezki Ben Bouzid Street, El Anasser</value>
+  </data>
+  <data name="Ct_Card_Phone_Title" xml:space="preserve">
+    <value>Communication cell</value>
+  </data>
+  <data name="Ct_Card_Phone_Val" xml:space="preserve">
+    <value>0770 033 033</value>
+  </data>
+  <data name="Ct_Card_Email_Title" xml:space="preserve">
+    <value>E-mail</value>
+  </data>
+  <data name="Ct_Card_Email_Val" xml:space="preserve">
+    <value>contact@nesda.dz</value>
+  </data>
+  <data name="Ct_Divider_Form_Label" xml:space="preserve">
+    <value>Send us a message</value>
+  </data>
+  <data name="Ct_Form_Name_Label" xml:space="preserve">
+    <value>Full name *</value>
+  </data>
+  <data name="Ct_Form_Name_Placeholder" xml:space="preserve">
+    <value>Enter your full name</value>
+  </data>
+  <data name="Ct_Form_Email_Label" xml:space="preserve">
+    <value>E-mail *</value>
+  </data>
+  <data name="Ct_Form_Email_Placeholder" xml:space="preserve">
+    <value>Enter your e-mail address</value>
+  </data>
+  <data name="Ct_Form_Phone_Label" xml:space="preserve">
+    <value>Phone number *</value>
+  </data>
+  <data name="Ct_Form_Phone_Placeholder" xml:space="preserve">
+    <value>Enter your phone number</value>
+  </data>
+  <data name="Ct_Form_Wilaya_Label" xml:space="preserve">
+    <value>The State *</value>
+  </data>
+  <data name="Ct_Form_Wilaya_Default" xml:space="preserve">
+    <value>Select the state</value>
+  </data>
+  <data name="Ct_Form_Subject_Label" xml:space="preserve">
+    <value>Subject *</value>
+  </data>
+  <data name="Ct_Form_Subject_Placeholder" xml:space="preserve">
+    <value>Enter the subject of your request</value>
+  </data>
+  <data name="Ct_Form_Message_Label" xml:space="preserve">
+    <value>Message *</value>
+  </data>
+  <data name="Ct_Form_Message_Placeholder" xml:space="preserve">
+    <value>How can we help you?</value>
+  </data>
+  <data name="Ct_Form_Terms_Text" xml:space="preserve">
+    <value>I accept the</value>
+  </data>
+  <data name="Ct_Form_Terms_Link" xml:space="preserve">
+    <value>Terms and Conditions</value>
+  </data>
+  <data name="Ct_Form_Submit_Btn" xml:space="preserve">
+    <value>Send message</value>
+  </data>
+  <data name="FormationSubtitle" xml:space="preserve">
+    <value>National Entrepreneurship Support and Development Agency</value>
+  </data>
+  <data name="FormationTitle" xml:space="preserve">
+    <value>Building Skills, Building Futures</value>
+  </data>
+  <data name="FormationIntro" xml:space="preserve">
+    <value>ANSEJ attaches great importance to the training phase, considering it the cornerstone in the process of creating and developing micro-enterprises — enabling project holders to transform their ideas into successful, sustainable real-world projects.</value>
+  </data>
+  <data name="FormationHighlight1" xml:space="preserve">
+    <value>Specialized and Integrated Programs</value>
+  </data>
+  <data name="FormationHighlight2" xml:space="preserve">
+    <value>ILO-Accredited Trainers</value>
+  </data>
+  <data name="FormationHighlight3" xml:space="preserve">
+    <value>Turning Ideas into Projects</value>
+  </data>
+  <data name="ACCOMPANIMENT" xml:space="preserve">
+    <value>Accompaniment</value>
+  </data>
+  <data name="AccompagnementSubtitle" xml:space="preserve">
+    <value>Project Accompaniment</value>
+  </data>
+  <data name="AccompagnementTitre1" xml:space="preserve">
+    <value>Comprehensive Accompaniment to Ensure the Success of Your Project</value>
+  </data>
+  <data name="AccompagnementTitre1Text" xml:space="preserve">
+    <value>The National Entrepreneurship Support and Development Agency accompanies you through every stage of your project, from the initial idea to the establishment of your enterprise — providing specialized and comprehensive guidance every step of the way.</value>
+  </data>
+  <data name="AccompagnementTitre1TextP1" xml:space="preserve">
+    <value>Accompanying from Idea to Realization</value>
+  </data>
+  <data name="AccompagnementTitre1TextP2" xml:space="preserve">
+    <value>Specialized and Continuous Support</value>
+  </data>
+  <data name="AccompagnementTitre1TextP3" xml:space="preserve">
+    <value>Monitoring Project Growth and Sustainability</value>
+  </data>
+  <data name="MarchePublic_Hero_Badge" xml:space="preserve">
+    <value>Public Procurement</value>
+  </data>
+  <data name="MarchePublic_Hero_Eyebrow" xml:space="preserve">
+    <value>Electronic Portal</value>
+  </data>
+  <data name="MarchePublic_Hero_Title" xml:space="preserve">
+    <value>Electronic Portal for &lt;em&gt;Public Procurement&lt;/em&gt;</value>
+  </data>
+  <data name="MarchePublic_Hero_LeadText" xml:space="preserve">
+    <value>The electronic public procurement portal offers a new approach to work, aiming to establish more modern, simpler, easier, and faster procedures between economic operators and contracting authorities. It ensures greater respect for the principles of free access, equality among candidates, and transparency of procedures — while providing operators and micro-enterprise holders with consultations, public contracts, calls for competition, and downloadable terms and conditions.</value>
+  </data>
+  <data name="MarchePublic_Hero_Pill_Access" xml:space="preserve">
+    <value>Free Access</value>
+  </data>
+  <data name="MarchePublic_Hero_Pill_Calls" xml:space="preserve">
+    <value>Calls for Competition</value>
+  </data>
+  <data name="MarchePublic_Hero_Pill_Terms" xml:space="preserve">
+    <value>Terms &amp; Conditions</value>
+  </data>
+  <data name="HeroBadge_Partenariats" xml:space="preserve">
+    <value>NESDA — Partnerships</value>
+  </data>
+  <data name="HeroEyebrow_Partenariats" xml:space="preserve">
+    <value>NESDA PROGRAM</value>
+  </data>
+  <data name="HeroTitle_Partenariats" xml:space="preserve">
+    <value>Partnerships Program</value>
+  </data>
+  <data name="PartenariatDesc" xml:space="preserve">
+    <value>Within the framework of enhancing the entrepreneurial ecosystem and micro-enterprises, the National Entrepreneurship Support and Development Agency ensures continuous coordination, under the supervision of the tutelage ministry, with all relevant stakeholders.</value>
+  </data>
+  <data name="Articles_Badge" xml:space="preserve">
+    <value>NESDA — News &amp; Articles</value>
+  </data>
+  <data name="Articles_Eyebrow" xml:space="preserve">
+    <value>STAY INFORMED</value>
+  </data>
+  <data name="Articles_SubHeroTitle" xml:space="preserve">
+    <value>News &amp; Articles</value>
+  </data>
+  <data name="Articles_Intro" xml:space="preserve">
+    <value>Stay up to date with the latest news, announcements, and insights from the National Entrepreneurship Support and Development Agency — your essential source for everything that impacts micro-enterprise creation and growth in Algeria.</value>
+  </data>
+  <data name="ArticlesPill_Read" xml:space="preserve">
+    <value>Articles &amp; Insights</value>
+  </data>
+  <data name="ArticlesPill_News" xml:space="preserve">
+    <value>Latest News</value>
+  </data>
+  <data name="ArticlesPill_Download" xml:space="preserve">
+    <value>Downloads</value>
+  </data>
+  <data name="Mag_Badge" xml:space="preserve">
+    <value>NESDA — Magazine</value>
+  </data>
+  <data name="Mag_Eyebrow" xml:space="preserve">
+    <value>OFFICIAL PUBLICATION</value>
+  </data>
+  <data name="MagPill_LatestEdition" xml:space="preserve">
+    <value>Latest Edition</value>
+  </data>
+  <data name="MagPill_Download" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="MagPill_Sub" xml:space="preserve">
+    <value>Subscribe</value>
+  </data>
+  <data name="PrivacyBadge" xml:space="preserve">
+    <value>NESDA — Data Protection</value>
+  </data>
+  <data name="PrivacyEyebrow" xml:space="preserve">
+    <value>YOUR PRIVACY MATTERS</value>
+  </data>
+  <data name="PrivacySubHeroTitle" xml:space="preserve">
+    <value>Personal Data &amp; Cookie Policy</value>
+  </data>
+  <data name="PrivacyIntro" xml:space="preserve">
+    <value>Protecting your personal data is an absolute commitment to us. This policy aims to inform you clearly and transparently about how your personal data is collected and processed by NESDA, in full compliance with Law No. 18-07 of June 10, 2018.</value>
+  </data>
+  <data name="PrivacyPill_Security" xml:space="preserve">
+    <value>Data Security</value>
+  </data>
+  <data name="PrivacyPill_Transparency" xml:space="preserve">
+    <value>Full Transparency</value>
+  </data>
+  <data name="PrivacyPill_Law" xml:space="preserve">
+    <value>Law No. 18-07</value>
+  </data>
+  <data name="PrivacyTitle" xml:space="preserve">
+    <value>Data Processing Policy</value>
+  </data>
+  <data name="ArticlesTitle" xml:space="preserve">
+    <value>Articles</value>
+  </data>
+  <data name="DeclarationHonneurMI" xml:space="preserve">
+    <value>Honor Declaration</value>
+  </data>
+  <data name="FormationPTitle" xml:space="preserve">
+    <value>Training Programs </value>
+  </data>
+  <data name="InscriptionsCDE" xml:space="preserve">
+    <value>Registration in Entrepreneurship Development Centers (CDE)</value>
+  </data>
+  <data name="InscriptionsCNRC" xml:space="preserve">
+    <value>Registration in the National Center of the Commercial Register (CNRC)</value>
+  </data>
+  <data name="InscriptionsMPDZ" xml:space="preserve">
+    <value>Registration in the Public Procurement Portal</value>
+  </data>
+  <data name="Inscriptionsdispositif" xml:space="preserve">
+    <value>Registration in Mechanism</value>
+  </data>
+  <data name="LectureMag" xml:space="preserve">
+    <value>Read Magazine</value>
+  </data>
+  <data name="Program_Badge" xml:space="preserve">
+    <value>Mechanism</value>
+  </data>
+  <data name="Program_HeroSubtitle" xml:space="preserve">
+    <value>Activity Sectors</value>
+  </data>
+  <data name="Program_HeroTitle" xml:space="preserve">
+    <value>Activities of the &lt;em&gt;National Agency&lt;/em&gt;</value>
+  </data>
+  <data name="Program_HeroLead" xml:space="preserve">
+    <value>The NESDA mechanism covers the phases of setting up micro-enterprises and expanding their activity across all vital economic sectors.</value>
+  </data>
+  <data name="Program_Cond_Age" xml:space="preserve">
+    <value>Age</value>
+  </data>
+  <data name="Program_Creation_Title" xml:space="preserve">
+    <value>Creating a micro-enterprise</value>
+  </data>
+  <data name="Program_Creation_Eligibility" xml:space="preserve">
+    <value>Eligibility conditions</value>
+  </data>
+  <data name="Program_Creation_Cond1" xml:space="preserve">
+    <value>Not having previously benefited from any support mechanism to create a micro-enterprise.</value>
+  </data>
+  <data name="Program_Creation_Cond2" xml:space="preserve">
+    <value>Holding a certificate or professional qualification and/or certified recognised knowledge and skills.</value>
+  </data>
+  <data name="Program_Creation_Cond3" xml:space="preserve">
+    <value>Providing a personal financial contribution according to the selected financing formula.</value>
+  </data>
+  <data name="Program_Creation_Phases" xml:space="preserve">
+    <value>Phases of creation</value>
+  </data>
+  <data name="Program_Creation_Step1_Title" xml:space="preserve">
+    <value>Online registration and training</value>
+  </data>
+  <data name="Program_Creation_Step1_Body" xml:space="preserve">
+    <value>Registration via the digital platform after training at one of the Entrepreneurship Development Centers (CDE).</value>
+  </data>
+  <data name="Program_Creation_Step2_Title" xml:space="preserve">
+    <value>Project evaluation</value>
+  </data>
+  <data name="Program_Creation_Step2_Body" xml:space="preserve">
+    <value>The Agency's services evaluate the project using a risk-assessment system based on feasibility, efficiency, and financing criteria, and submit it to the Wilaya Committee if the evaluation exceeds 50%.</value>
+  </data>
+  <data name="Program_Creation_Step3_Title" xml:space="preserve">
+    <value>Project presentation to the Committee</value>
+  </data>
+  <data name="Program_Creation_Step3_Body" xml:space="preserve">
+    <value>The project holder presents the project to the Wilaya Committee for Selecting, Approving, and Financing Investment Projects (CSVF).</value>
+  </data>
+  <data name="Program_Creation_Step4_Title" xml:space="preserve">
+    <value>Issuance of eligibility and financing certificate</value>
+  </data>
+  <data name="Program_Creation_Step4_Body" xml:space="preserve">
+    <value>The Agency issues the eligibility and financing certificate upon committee approval and initiates administrative procedures with relevant departments and suppliers.</value>
+  </data>
+  <data name="Program_Creation_Step5_Title" xml:space="preserve">
+    <value>Start of activity</value>
+  </data>
+  <data name="Program_Creation_Step5_Body" xml:space="preserve">
+    <value>The project begins after completing all procedures with the Agency.</value>
+  </data>
+  <data name="Program_Appeal_Label" xml:space="preserve">
+    <value>Appeal procedures</value>
+  </data>
+  <data name="Program_Appeal_Body" xml:space="preserve">
+    <value>In case of project rejection, an appeal can be filed with the Committee Secretariat within 15 days of notification. If finally rejected, the National Appeals Committee may be approached.</value>
+  </data>
+  <data name="Program_Expansion_Title" xml:space="preserve">
+    <value>Expansion of a micro-enterprise</value>
+  </data>
+  <data name="Program_Expansion_Dev_Title" xml:space="preserve">
+    <value>Developing the current activity</value>
+  </data>
+  <data name="Program_Expansion_Dev1" xml:space="preserve">
+    <value>New production line</value>
+  </data>
+  <data name="Program_Expansion_Dev2" xml:space="preserve">
+    <value>New machine</value>
+  </data>
+  <data name="Program_Expansion_Dev3" xml:space="preserve">
+    <value>New complementary product</value>
+  </data>
+  <data name="Program_Expansion_Dev4" xml:space="preserve">
+    <value>Activity related to the main activity</value>
+  </data>
+  <data name="Program_Expansion_New_Title" xml:space="preserve">
+    <value>Launching a new activity</value>
+  </data>
+  <data name="Program_Expansion_New1" xml:space="preserve">
+    <value>Diversification of the main activity</value>
+  </data>
+  <data name="Program_Expansion_New2" xml:space="preserve">
+    <value>Exploring other areas of activity</value>
+  </data>
+  <data name="Program_Expansion_New3" xml:space="preserve">
+    <value>New independent activities</value>
+  </data>
+  <data name="Program_Expansion_Targets" xml:space="preserve">
+    <value>Target groups</value>
+  </data>
+  <data name="Program_Expansion_Target1" xml:space="preserve">
+    <value>Owners of micro-enterprises who previously benefited from the Agency's support</value>
+  </data>
+  <data name="Program_Expansion_Target2" xml:space="preserve">
+    <value>Beneficiaries of the National Agency for Microcredit Management (ANGEM)</value>
+  </data>
+  <data name="Program_Expansion_Target3" xml:space="preserve">
+    <value>Beneficiaries of the National Unemployment Insurance Fund (CNAC)</value>
+  </data>
+  <data name="Program_Expansion_Target4" xml:space="preserve">
+    <value>Farmers, artisans, licence holders and those with a commercial registration</value>
+  </data>
+  <data name="Program_Expansion_Conditions" xml:space="preserve">
+    <value>General conditions</value>
+  </data>
+  <data name="Program_Expansion_Cond1" xml:space="preserve">
+    <value>Must have been active during the last two years with proof.</value>
+  </data>
+  <data name="Program_Expansion_Cond2" xml:space="preserve">
+    <value>Submission of accounting results and tax declarations (G12, C20).</value>
+  </data>
+  <data name="Program_Expansion_Phases" xml:space="preserve">
+    <value>Expansion phases</value>
+  </data>
+  <data name="Program_Expansion_Step1_Title" xml:space="preserve">
+    <value>Online registration</value>
+  </data>
+  <data name="Program_Expansion_Step1_Body" xml:space="preserve">
+    <value>Registration via the Agency's digital platform.</value>
+  </data>
+  <data name="Program_Expansion_Step2_Title" xml:space="preserve">
+    <value>Expansion project evaluation</value>
+  </data>
+  <data name="Program_Expansion_Step2_Body" xml:space="preserve">
+    <value>The project is evaluated according to a risk-assessment system; the project holder may be directed to training if the evaluation exceeds 50%.</value>
+  </data>
+  <data name="Program_Expansion_Step3_Title" xml:space="preserve">
+    <value>Specialised training</value>
+  </data>
+  <data name="Program_Expansion_Step3_Body" xml:space="preserve">
+    <value>Five-day management skills and basics training at the Agency.</value>
+  </data>
+  <data name="Program_Expansion_Step4_Title" xml:space="preserve">
+    <value>Project presentation to the Committee</value>
+  </data>
+  <data name="Program_Expansion_Step4_Body" xml:space="preserve">
+    <value>The expansion project is presented to the Wilaya Investment Project Selection, Approval, and Financing Committee.</value>
+  </data>
+  <data name="Program_Expansion_Step5_Title" xml:space="preserve">
+    <value>Obtaining the certificate and starting the activity</value>
+  </data>
+  <data name="Program_Expansion_Step5_Body" xml:space="preserve">
+    <value>Issuance of the eligibility and financing certificate, completion of administrative procedures, and start of the new activity.</value>
+  </data>
+  <data name="Program_RegLink" xml:space="preserve">
+    <value>Digital Registration Platform</value>
+  </data>
+  <data name="Sector_Irrigation" xml:space="preserve">
+    <value>Irrigation</value>
+  </data>
+  <data name="Sector_LiberalProfessions" xml:space="preserve">
+    <value>Liberal Professions</value>
+  </data>
+  <data name="Sector_TraditionalIndustry" xml:space="preserve">
+    <value>Traditional Industry</value>
+  </data>
+  <data name="Avantage" xml:space="preserve">
+    <value>Privileges</value>
+  </data>
+  <data name="NesdaExtension" xml:space="preserve">
+    <value>NESDA Expansion</value>
+  </data>
+  <data name="ImpactTitle" xml:space="preserve">
+    <value>Impact 70</value>
+  </data>
+  <data name="SousTraitance" xml:space="preserve">
+    <value>NESDA Subcontracting</value>
+  </data>
+  <data name="Coopérations" xml:space="preserve">
+    <value>Cooperation</value>
+  </data>
+  <data name="Partenariats" xml:space="preserve">
+    <value>PARTENARIATS</value>
+  </data>
+  <data name="InscriptionsCNRCTitle" xml:space="preserve">
+    <value>Inscriptions CNRC</value>
+  </data>
+  <data name="MessageDG" xml:space="preserve">
+    <value>CEO's message</value>
   </data>
 </root>

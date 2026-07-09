@@ -1,549 +1,328 @@
 ﻿@using System.Globalization
 @{
-    ViewData["Title"] = messageslocalizer["NesdaExtension"];
+    ViewData["Title"] = messageslocalizer["NesdaExtension"].Value;
 }
 
+@section head {
+    <link href="~/NesdaTMP/assets/css/motdg.css"
+          rel="stylesheet"
+          asp-append-version="true" />
+          <link href="~/NesdaTMP/assets/css/extension.css" rel="stylesheet" asp-append-version="true" />
+          <link href="~/NesdaTMP/assets/css/hero-section2.css" rel="stylesheet" asp-append-version="true" />
+}
 
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-<style>
+<!-- Page Title -->
+
+@await Html.PartialAsync("Components/PartialHero/_PageTitle",
+    new PageTitleViewModel
+    {
+        Title = @ViewData["Title"]?.ToString() ?? "",
+        BackgroundImage = "/NesdaTMP/assets/img/NesdaImg/dgpg.png"
+    })
 
 
-    .nesda-extension {
-        padding-top: 60px;
-        padding-bottom: 60px;
+
+
+
+@await Html.PartialAsync("Components/PartialHero/_PageAbout2", new Ansej.Sidjeme.Web.Models.PageTitleViewModel2
+{
+    ImageSrc = Url.Content("~/NesdaTMP/assets/img/NesdaImg/ext1.png"),
+    BadgeText = messageslocalizer["Expansion_Eyebrow"]?.Value,
+    EyebrowText = messageslocalizer["Expansion_Eyebrow"]?.Value,
+    /**Subtitle = $"{messageslocalizer["Expansion_TitleSolid"]?.Value} {messageslocalizer["Expansion_TitleItalic"]?.Value} {messageslocalizer["Expansion_TitleSuffix"]?.Value}",**/
+    Title = messageslocalizer["Expansion_TitleSolid"]?.Value,
+    LeadText = messageslocalizer["Expansion_Subtitle"]?.Value,
+    Pills = new List<Ansej.Sidjeme.Web.Models.PillItem>
+    {
+        new() { Icon = "bi bi-journal-check", Label = messageslocalizer["Expansion_Acc2_Li2_Part2"]?.Value },
+        new() { Icon = "bi bi-cash-coin", Label = messageslocalizer["Expansion_Acc2_Li1_Part2"]?.Value },
+        new() { Icon = "bi bi-shield-check", Label = messageslocalizer["Expansion_Acc4_CommonTitle"]?.Value }
     }
+})
+<section class="ext-section">
 
-        .nesda-extension .display-6 {
-            line-height: 1.2;
-        }
+    <div class="ext-bg-grid" aria-hidden="true"></div>
+    <div class="ext-bg-glow-a" aria-hidden="true"></div>
+    <div class="ext-bg-glow-b" aria-hidden="true"></div>
 
-            .nesda-extension .display-6 span {
-                position: relative;
-                color: var(--accent-color);
-            }
+    <div class="ext-container">
 
-                .nesda-extension .display-6 span:after {
-                    content: "";
-                    position: absolute;
-                    width: 100%;
-                    height: 10px;
-                    background-color: color-mix(in srgb, var(--accent-color), transparent 85%);
-                    left: 0;
-                    bottom: 5px;
-                    z-index: -1;
-                }
-
-        .nesda-extension .lead {
-            color: color-mix(in srgb, var(--default-color), transparent 20%);
-            font-size: 1.125rem;
-            text-align: justify;
-        }
-
-        .nesda-extension .info-item {
-            background-color: var(--surface-color);
-            border-radius: 15px;
-            margin-bottom: 1.5rem;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-            z-index: 1;
-            border-bottom: 3px solid var(--accent-color);
-        }
-
-            .nesda-extension .info-item:before {
-                content: "";
-                position: absolute;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 0;
-                background-color: color-mix(in srgb, var(--accent-color), transparent 95%);
-                transition: height 0.5s ease;
-                z-index: -1;
-            }
-
-            .nesda-extension .info-item:hover {
-                transform: translateY(-5px);
-            }
-
-                .nesda-extension .info-item:hover:before {
-                    height: 100%;
-                }
-
-        .nesda-extension .info-header {
-            padding: 1.5rem 2rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-            .nesda-extension .info-header h5 {
-                margin: 0;
-                font-size: 1.25rem;
-                font-weight: 700;
-                color: var(--heading-color);
-                flex: 1;
-            }
-
-            .nesda-extension .info-header .info-icon {
-                width: 40px;
-                height: 40px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                background-color: color-mix(in srgb, var(--accent-color), transparent 90%);
-                border-radius: 50%;
-                margin-left: 1rem;
-                transition: all 0.3s ease;
-                flex-shrink: 0;
-            }
-
-                .nesda-extension .info-header .info-icon i {
-                    font-size: 1rem;
-                    color: var(--accent-color);
-                    transition: all 0.3s ease;
-                }
-
-        .nesda-extension .info-item:hover .info-header .info-icon {
-            background-color: var(--accent-color);
-        }
-
-            .nesda-extension .info-item:hover .info-header .info-icon i {
-                color: var(--contrast-color);
-            }
-
-        .nesda-extension .info-content {
-            padding: 0 2rem 1.5rem 2rem;
-        }
-
-            .nesda-extension .info-content p {
-                margin: 0 0 1rem 0;
-                color: color-mix(in srgb, var(--default-color), transparent 20%);
-                text-align: justify;
-                line-height: 1.6;
-            }
-
-            .nesda-extension .info-content ul {
-                list-style: none;
-                padding: 0;
-                margin: 0;
-            }
-
-            .nesda-extension .info-content li {
-                position: relative;
-                padding-right: 1.5rem;
-                margin-bottom: 0.75rem;
-                color: color-mix(in srgb, var(--default-color), transparent 20%);
-                line-height: 1.6;
-            }
-
-                .nesda-extension .info-content li:before {
-                    content: "•";
-                    /*position: absolute;*/
-                    margin-inline:8px;
-                    right: 0;
-                    color: var(--accent-color);
-                    font-weight: bold;
-                    font-size: 1.2rem;
-                }
-
-        .nesda-extension .percentage-highlight {
-            background-color: color-mix(in srgb, var(--accent-color), transparent 90%);
-            color: var(--accent-color);
-            padding: 0.25rem 0.5rem;
-            border-radius: 5px;
-            font-weight: 700;
-        }
-
-        .nesda-extension .financing-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 1.5rem 0;
-            background-color: var(--surface-color);
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-        }
-
-            .nesda-extension .financing-table th,
-            .nesda-extension .financing-table td {
-                padding: 1rem;
-                text-align: center;
-                border-bottom: 1px solid #e9ecef;
-            }
-
-            .nesda-extension .financing-table th {
-                background-color: color-mix(in srgb, var(--accent-color), transparent 90%);
-                color: var(--heading-color);
-                font-weight: 700;
-            }
-
-            .nesda-extension .financing-table td:first-child {
-                text-align: right;
-            }
-
-        .nesda-extension .process-steps {
-            counter-reset: step-counter;
-        }
-
-        .nesda-extension .process-step {
-            background-color: var(--surface-color);
-            border-radius: 15px;
-            margin-bottom: 1.5rem;
-            padding: 2rem;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-            position: relative;
-            counter-increment: step-counter;
-            border-right: 4px solid var(--accent-color);
-            transition: all 0.3s ease;
-        }
-
-            .nesda-extension .process-step:hover {
-                transform: translateY(-5px);
-            }
-
-            .nesda-extension .process-step::before {
-                content: counter(step-counter);
-                position: absolute;
-                top: -10px;
-                right: 20px;
-                background-color: var(--accent-color);
-                color: var(--contrast-color);
-                width: 40px;
-                height: 40px;
-                border-radius: 50%;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font-weight: 700;
-                font-size: 1.1rem;
-            }
-
-            .nesda-extension .process-step p {
-                margin: 0 0 1rem 0;
-                color: color-mix(in srgb, var(--default-color), transparent 20%);
-                line-height: 1.6;
-                text-align: justify;
-            }
-
-            .nesda-extension .process-step ul {
-                list-style: none;
-                padding: 0;
-                margin: 0;
-            }
-
-            .nesda-extension .process-step li {
-                position: relative;
-                padding-right: 1.5rem;
-                margin-bottom: 0.75rem;
-                color: color-mix(in srgb, var(--default-color), transparent 20%);
-                line-height: 1.6;
-            }
-
-                .nesda-extension .process-step li:before {
-                    content: "•";
-                    position: absolute;
-                    right: 0;
-                    color: var(--accent-color);
-                    font-weight: bold;
-                    font-size: 1.2rem;
-                }
-
-        .nesda-extension .thm-btnrg {
-            display: inline-block;
-            background-color: var(--accent-color);
-            color: var(--contrast-color);
-            padding: 0.75rem 1.5rem;
-            border-radius: 25px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            margin-top: 1rem;
-        }
-
-            .nesda-extension .thm-btnrg:hover {
-                background-color: color-mix(in srgb, var(--accent-color), black 10%);
-                color: var(--contrast-color);
-                transform: translateY(-2px);
-                box-shadow: 0 8px 25px rgba(65, 193, 186, 0.3);
-            }
-
-    @@media (max-width: 768px) {
-        .nesda-extension .info-header {
-            padding: 1rem 1.5rem;
-        }
-
-        .nesda-extension .info-content {
-            padding: 0 1.5rem 1rem 1.5rem;
-        }
-
-        .nesda-extension .info-header h5 {
-            font-size: 1.1rem;
-        }
-
-        .nesda-extension .process-step {
-            padding: 1.5rem;
-        }
-    }
-</style>
+        
 
 
+        <div class="ext-accordion" id="extAccordion">
 
-<div class="page-title dark-background" style="background-image: url(/NesdaTMP/assets/img/NesdaImg/accpg.jpg); ">
-    <div class="container position-relative">
-        <h1>@ViewData["Title"]</h1>
-
-
-        <nav class="breadcrumbs">
-            <ol>
-                <li><a asp-controller="home" asp-action="Index">@messageslocalizer["Principal"]</a></li>
-                <li class="current"> @ViewData["Title"]</li>
-            </ol>
-        </nav>
-    </div>
-</div><!-- End Page Title -->
-<section id="campus-facilities" class="campus-facilities section">
-
-    <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <!-- Introduction -->
-        <div class="intro-row">
-            <div class="row align-items-center">
-                <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
-                    <div class="intro-content">
-                        <h2 class="fw-bold">
-                            @localizer["NesdaExtensionTitre"] <span>@messageslocalizer["NesdaExtension"]</span>
-
-
-                        </h2>
-                        <p class="lead">
-                            @messageslocalizer["NesdaExtensionDescription"]
+            <div class="ext-item open" id="item-1">
+                <div class="ext-item-header" onclick="toggleExt('item-1')" role="button" aria-expanded="true" tabindex="0">
+                    <div class="ext-item-icon">
+                        <i class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
+                    </div>
+                    <h2 class="ext-item-title">@messageslocalizer["Expansion_Acc1_Title"].Value</h2>
+                    <div class="ext-item-chevron">
+                        <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                    </div>
+                </div>
+                <div class="ext-item-body">
+                    <div class="ext-item-inner">
+                        <p>
+                            @messageslocalizer["Expansion_Acc1_P1"].Value
                         </p>
-
+                        <p>
+                            @messageslocalizer["Expansion_Acc1_P2"].Value
+                        </p>
+                        <p><strong>@messageslocalizer["Expansion_Acc1_ListHeader"].Value</strong></p>
+                        <ul>
+                            <li>@messageslocalizer["Expansion_Acc1_Li1"].Value</li>
+                            <li>@messageslocalizer["Expansion_Acc1_Li2"].Value</li>
+                        </ul>
                     </div>
                 </div>
-                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
-                    <div class="intro-image-container">
-                        <div class="intro-image main-image">
-                            <img src="~/NesdaTMP/assets/img/NesdaImg/ext1.png" alt="call center" class="img-fluid rounded">
-                        </div>
-                        <div class="intro-image accent-image">
-                            <img src="~/NesdaTMP/assets/img/NesdaImg/ext2.png" alt="call center nesda" class="img-fluid rounded">
-                        </div>
+            </div>
 
+
+            <div class="ext-item" id="item-2">
+                <div class="ext-item-header" onclick="toggleExt('item-2')" role="button" aria-expanded="false" tabindex="0">
+                    <div class="ext-item-icon">
+                        <i class="bi bi-star" aria-hidden="true"></i>
+                    </div>
+                    <h2 class="ext-item-title">@messageslocalizer["Expansion_Acc2_Title"].Value</h2>
+                    <div class="ext-item-chevron">
+                        <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                    </div>
+                </div>
+                <div class="ext-item-body">
+                    <div class="ext-item-inner">
+                        <ul>
+                            <li>@messageslocalizer["Expansion_Acc2_Li1_Part1"].Value <span class="ext-highlight">@messageslocalizer["Expansion_Acc2_Li1_Part2"].Value</span>.</li>
+                            <li>@messageslocalizer["Expansion_Acc2_Li2_Part1"].Value <span class="ext-highlight">@messageslocalizer["Expansion_Acc2_Li2_Part2"].Value</span> @messageslocalizer["Expansion_Acc2_Li2_Part3"].Value</li>
+                            <li>@messageslocalizer["Expansion_Acc2_Li3"].Value</li>
+                            <li>@messageslocalizer["Expansion_Acc2_Li4_Part1"].Value <span class="ext-highlight">@messageslocalizer["Expansion_Acc2_Li4_Part2"].Value</span> @messageslocalizer["Expansion_Acc2_Li4_Part3"].Value</li>
+                            <li>@messageslocalizer["Expansion_Acc2_Li5"].Value</li>
+                            <li>@messageslocalizer["Expansion_Acc2_Li6"].Value</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="ext-item" id="item-3">
+                <div class="ext-item-header" onclick="toggleExt('item-3')" role="button" aria-expanded="false" tabindex="0">
+                    <div class="ext-item-icon">
+                        <i class="bi bi-pie-chart" aria-hidden="true"></i>
+                    </div>
+                    <h2 class="ext-item-title">@messageslocalizer["Expansion_Acc3_Title"].Value</h2>
+                    <div class="ext-item-chevron">
+                        <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                    </div>
+                </div>
+                <div class="ext-item-body">
+                    <div class="ext-item-inner">
+                        <div class="ext-table-wrap">
+                            <table class="ext-table">
+                                <thead>
+                                    <tr>
+                                        <th>@messageslocalizer["Expansion_Th_Mode"].Value</th>
+                                        <th>@messageslocalizer["Expansion_Th_Personal"].Value</th>
+                                        <th>@messageslocalizer["Expansion_Th_Agency"].Value</th>
+                                        <th>@messageslocalizer["Expansion_Th_Bank"].Value</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>@messageslocalizer["Expansion_Td_Self"].Value</td>
+                                        <td class="cell-hi">100%</td>
+                                        <td class="cell-muted">—</td>
+                                        <td class="cell-muted">—</td>
+                                    </tr>
+                                    <tr>
+                                        <td>@messageslocalizer["Expansion_Td_Mixed"].Value</td>
+                                        <td class="cell-hi">50%</td>
+                                        <td class="cell-hi">50%</td>
+                                        <td class="cell-muted">—</td>
+                                    </tr>
+                                    <tr>
+                                        <td>@messageslocalizer["Expansion_Td_Triangular"].Value</td>
+                                        <td class="cell-hi">12% – 15%</td>
+                                        <td class="cell-hi">15% – 18%</td>
+                                        <td class="cell-hi">70%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="ext-item" id="item-4">
+                <div class="ext-item-header" onclick="toggleExt('item-4')" role="button" aria-expanded="false" tabindex="0">
+                    <div class="ext-item-icon">
+                        <i class="bi bi-check2-square" aria-hidden="true"></i>
+                    </div>
+                    <h2 class="ext-item-title">@messageslocalizer["Expansion_Acc4_Title"].Value</h2>
+                    <div class="ext-item-chevron">
+                        <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                    </div>
+                </div>
+                <div class="ext-item-body">
+                    <div class="ext-item-inner">
+
+                        <p>@messageslocalizer["Expansion_Acc4_Intro"].Value</p>
+
+                        <p><strong>@messageslocalizer["Expansion_Acc4_CommonTitle"].Value</strong></p>
+                        <ul>
+                            <li>@messageslocalizer["Expansion_Acc4_CommonLi1"].Value</li>
+                            <li>@messageslocalizer["Expansion_Acc4_CommonLi2"].Value</li>
+                        </ul>
+
+                        <p><strong>@messageslocalizer["Expansion_Acc4_Sect1Title"].Value</strong></p>
+
+                        <p><em>@messageslocalizer["Expansion_Acc4_Sub1Title"].Value</em></p>
+                        <ul>
+                            <li>@messageslocalizer["Expansion_Acc4_S11Li1"].Value</li>
+                            <li>@messageslocalizer["Expansion_Acc4_S11Li2"].Value</li>
+                            <li>@messageslocalizer["Expansion_Acc4_S11Li3"].Value</li>
+                            <li>@messageslocalizer["Expansion_Acc4_S11Li4"].Value</li>
+                        </ul>
+
+                        <p><em>@messageslocalizer["Expansion_Acc4_Sub2Title"].Value</em></p>
+                        <ul>
+                            <li>@messageslocalizer["Expansion_Acc4_S12Li1"].Value</li>
+                            <li>@messageslocalizer["Expansion_Acc4_S12Li2"].Value</li>
+                            <li>@messageslocalizer["Expansion_Acc4_S12Li3"].Value</li>
+                        </ul>
+
+                        <p><strong>@messageslocalizer["Expansion_Acc4_Sect2Title"].Value</strong></p>
+                        <ul>
+                            <li>@messageslocalizer["Expansion_Acc4_S2Li1"].Value</li>
+                            <li>@messageslocalizer["Expansion_Acc4_S2Li2"].Value</li>
+                            <li>@messageslocalizer["Expansion_Acc4_S2Li3"].Value</li>
+                        </ul>
 
                     </div>
                 </div>
             </div>
-        </div>
 
 
-
-    </div>
-
-</section>
-
-
-
-<section class="nesda-extension">
-    <div class="container">
-
-        <!-- Information Items -->
-        <div class="row justify-content-center">
-            <div class="col-lg-12">
-
-                <!-- إطار ومحيط البرنامج -->
-                <div class="info-item">
-                    <div class="info-header">
-                        <h5>@localizer["EnvironementProgrammeTitre"]</h5>
-                        <div class="info-icon">
-                            <i class="fas fa-expand-arrows-alt"></i>
-                        </div>
+            <div class="ext-item" id="item-5">
+                <div class="ext-item-header" onclick="toggleExt('item-5')" role="button" aria-expanded="false" tabindex="0">
+                    <div class="ext-item-icon">
+                        <i class="bi bi-signpost-split" aria-hidden="true"></i>
                     </div>
-                    <div class="info-content">
-                        <p>@messageslocalizer["EnvironementProgrammeParag1"]</p>
-                        <p>@messageslocalizer["EnvironementProgrammeParag2"]</p>
-                        <p><strong>@messageslocalizer["EnvironementProgrammeParag3"]</strong></p>
-                        <ul>
-                            <li>@messageslocalizer["EnvironementProgrammeParag3P1"]</li>
-                            <li>@messageslocalizer["EnvironementProgrammeParag3P1"]</li>
-                        </ul>
+                    <h2 class="ext-item-title">@messageslocalizer["Expansion_Acc5_Title"].Value</h2>
+                    <div class="ext-item-chevron">
+                        <i class="bi bi-chevron-down" aria-hidden="true"></i>
                     </div>
                 </div>
+                <div class="ext-item-body">
+                    <div class="ext-item-inner">
 
-                <!-- مزايا البرنامج -->
-                <div class="info-item">
-                    <div class="info-header">
-                        <h5>@localizer["AvantageProgrammeTitre"]</h5>
-                        <div class="info-icon">
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </div>
-                    <div class="info-content">
-                        <ul>
-                            <li>@messageslocalizer["AvantageProgramme1,1"]<span class="percentage-highlight">@messageslocalizer["AvantageProgramme1,2"]</span></li>
-                            <li>@messageslocalizer["AvantageProgramme2,1"] <span class="percentage-highlight">@messageslocalizer["AvantageProgramme2,2"]</span> @messageslocalizer["AvantageProgramme2,3"]</li>
-                            <li>@messageslocalizer["AvantageProgramme3"]</li>
-                            <li>@messageslocalizer["AvantageProgramme4,1"] <span class="percentage-highlight">@messageslocalizer["AvantageProgramme4,2"]</span>@messageslocalizer["AvantageProgramme4,3"]</li>
-                            <li>@messageslocalizer["AvantageProgramme5"]</li>
-                            <li>@messageslocalizer["AvantageProgramme6"]</li>
-                        </ul>
-                    </div>
-                </div>
+                        <div class="ext-steps">
 
-                <!-- صيغ التمويل -->
-                <div class="info-item">
-                    <div class="info-header">
-                        <h5>@localizer["ModeFinancementTitre"]</h5>
-                        <div class="info-icon">
-                            <i class="fas fa-chart-pie"></i>
-                        </div>
-                    </div>
-                    <div class="info-content">
-                        <table class="financing-table">
-                            <thead>
-                                <tr>
-                                    <th></th>
-                                    <th>@localizer["ContributionPTitre"]</th>
-                                    <th>@localizer["ContributionATitre"]</th>
-                                    <th>@localizer["ContributionBTitre"]</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td><strong>@localizer["TypeFinancemet1"]</strong></td>
-                                    <td>100%</td>
-                                    <td>-</td>
-                                    <td>-</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>@localizer["TypeFinancemet2"]</strong></td>
-                                    <td>50%</td>
-                                    <td>50%</td>
-                                    <td>-</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>@localizer["TypeFinancemet3"]</strong></td>
-                                    <td>12% @localizer["MotLiaison"] 15%</td>
-                                    <td>15% @localizer["MotLiaison"] 18%</td>
-                                    <td>70%</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- شروط الاستفادة من البرنامج -->
-                <div class="info-item">
-                    <div class="info-header">
-                        <h5>@localizer["ConditionbeneficierTitre"]</h5>
-                        <div class="info-icon">
-                            <i class="fas fa-list-check"></i>
-                        </div>
-                    </div>
-                    <div class="info-content">
-                        <p>@messageslocalizer["ConditionBeneficierDesc"]</p>
-
-                        <p><strong>@localizer["ConditionbeneficierCommun"]</strong></p>
-                        <ul>
-                            <li>@messageslocalizer["ConditionbeneficierCommun1"]</li>
-                            <li>@messageslocalizer["ConditionbeneficierCommun2"]</li>
-                        </ul>
-
-                        <p><strong>@localizer["Conditionbeneficier1"]</strong></p>
-                        <p><em>@localizer["Conditionbeneficier1,1"]</em></p>
-                        <ul>
-                            <li>@messageslocalizer["Conditionbeneficier1,1,1"]</li>
-                            <li>@messageslocalizer["Conditionbeneficier1,1,2"]</li>
-                            <li>@messageslocalizer["Conditionbeneficier1,1,3"]</li>
-                            <li>@messageslocalizer["Conditionbeneficier1,1,4"]</li>
-                        </ul>
-
-                        <p><em>@localizer["Conditionbeneficier1,2"]</em></p>
-                        <ul>
-                            <li>@messageslocalizer["Conditionbeneficier1,2,1"]</li>
-                            <li>@messageslocalizer["Conditionbeneficier1,2,2"]</li>
-                            <li>@messageslocalizer["Conditionbeneficier1,2,3"]</li>
-                        </ul>
-
-                        <p><strong>@localizer["Conditionbeneficier2"]</strong></p>
-                        <ul>
-                            <li>@messageslocalizer["Conditionbeneficier2,1"]</li>
-                            <li>@messageslocalizer["Conditionbeneficier2,2"]</li>
-                            <li>@messageslocalizer["Conditionbeneficier2,3"]</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- مراحل الاستفادة من البرنامج -->
-                <div class="info-item">
-                    <div class="info-header">
-                        <h5>@localizer["EtapesBeneficier"]</h5>
-                        <div class="info-icon">
-                            <i class="fas fa-road"></i>
-                        </div>
-                    </div>
-                    <div class="info-content">
-                        <p>@messageslocalizer["EtapesBeneficierdESC"]</p>
-
-                        <div class="process-steps">
-                            <div class="process-step">
-                                <p>@messageslocalizer["EtapesBeneficier1"]</p>
-                                <a href="https://myproject.nesda.dz/Inscription/CreateInscription/2" class="thm-btnrg" target="_blank">
-                                    @localizer["URL"]
-                                </a>
+                            <div class="ext-step">
+                                <div class="ext-step-num">01</div>
+                                <div class="ext-step-content">
+                                    <p>@messageslocalizer["Expansion_Step1_Text"].Value</p>
+                                    <a href="https://myproject.nesda.dz/Inscription/CreateInscription/2"
+                                       class="ext-step-btn" target="_blank" rel="noopener">
+                                        <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                                        @messageslocalizer["Expansion_Step1_Link"].Value
+                                    </a>
+                                </div>
                             </div>
 
-                            <div class="process-step">
-                                <p>@messageslocalizer["EtapesBeneficier2"]</p>
-                                <ul>
-                                    <li>@messageslocalizer["EtapesBeneficier2,1"]</li>
-                                    <li>@messageslocalizer["EtapesBeneficier2,2"]</li>
-                                    <li>@messageslocalizer["EtapesBeneficier2,3"] <span class="percentage-highlight">50%</span></li>
-                                </ul>
+                            <div class="ext-step">
+                                <div class="ext-step-num">02</div>
+                                <div class="ext-step-content">
+                                    <p>@messageslocalizer["Expansion_Step2_Text"].Value</p>
+                                    <ul>
+                                        <li>@messageslocalizer["Expansion_Step2_Li1"].Value</li>
+                                        <li>@messageslocalizer["Expansion_Step2_Li2"].Value</li>
+                                        <li>@messageslocalizer["Expansion_Step2_Li3_Part1"].Value <span class="ext-highlight">@messageslocalizer["Expansion_Step2_Li3_Part2"].Value</span></li>
+                                    </ul>
+                                </div>
                             </div>
 
-                            <div class="process-step">
-                                <p>@messageslocalizer["EtapesBeneficier3P1"] <span class="percentage-highlight">@messageslocalizer["EtapesBeneficier3P2"]</span> @messageslocalizer["EtapesBeneficier3P3"]</p>
+                            <div class="ext-step">
+                                <div class="ext-step-num">03</div>
+                                <div class="ext-step-content">
+                                    <p>@messageslocalizer["Expansion_Step3_Text1"].Value <span class="ext-highlight">@messageslocalizer["Expansion_Step3_Text2"].Value</span> @messageslocalizer["Expansion_Step3_Text3"].Value</p>
+                                </div>
                             </div>
 
-                            <div class="process-step">
-                                <p>@messageslocalizer["EtapesBeneficier4"]</p>
+                            <div class="ext-step">
+                                <div class="ext-step-num">04</div>
+                                <div class="ext-step-content">
+                                    <p>@messageslocalizer["Expansion_Step4_Text"].Value</p>
+                                </div>
                             </div>
 
-                            <div class="process-step">
-                                <p>@messageslocalizer["EtapesBeneficier5"]</p>
-                                <ul>
-                                    <li>@messageslocalizer["EtapesBeneficier5,1"]</li>
-                                    <li>@messageslocalizer["EtapesBeneficier5,2"]</li>
-                                </ul>
+                            <div class="ext-step">
+                                <div class="ext-step-num">05</div>
+                                <div class="ext-step-content">
+                                    <p>@messageslocalizer["Expansion_Step5_Text"].Value</p>
+                                    <ul>
+                                        <li>@messageslocalizer["Expansion_Step5_Li1"].Value</li>
+                                        <li>@messageslocalizer["Expansion_Step5_Li2"].Value</li>
+                                    </ul>
+                                </div>
                             </div>
 
-                            <div class="process-step">
-                                <p>@messageslocalizer["EtapesBeneficier6"]</p>
+                            <div class="ext-step">
+                                <div class="ext-step-num">06</div>
+                                <div class="ext-step-content">
+                                    <p>@messageslocalizer["Expansion_Step6_Text"].Value</p>
+                                </div>
                             </div>
-                        </div>
-                    </div>
-                </div>
 
-            </div>
-        </div>
-
-        <!-- Contact CTA -->
-        <div class="row justify-content-center mt-5">
-            <div class="col-lg-8 text-center">
-                <div class="value-card" style="background-color: var(--surface-color); border-radius: 15px; padding: 2rem; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);">
-                    <div class="card-icon" style="width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; background-color: color-mix(in srgb, var(--accent-color), transparent 90%); border-radius: 50%; margin: 0 auto 1.5rem;">
-                        <i class="fas fa-handshake" style="font-size: 1.75rem; color: var(--accent-color);"></i>
-                    </div>
-                    <h3 style="margin-bottom: 1rem; font-size: 1.5rem; font-weight: 700; color: var(--heading-color);">@messageslocalizer["QuestionGenerale"]</h3>
-                    <p style="margin-bottom: 1.5rem; color: color-mix(in srgb, var(--default-color), transparent 20%);">@messageslocalizer["InfoProgrammeExtension"]</p>
-                    <a asp-controller="Contactus" asp-action="Index" class="btn btn-lg" style="background-color: var(--accent-color); color: var(--contrast-color); padding: 0.75rem 2rem; border-radius: 25px; text-decoration: none; font-weight: 600; transition: all 0.3s ease;">
-                        @localizer["ContactUs"]
-                    </a>
+                        </div></div>
                 </div>
             </div>
+
+        </div><div class="ext-cta">
+            <div class="ext-cta-inner">
+                <div class="ext-cta-icon">
+                    <i class="bi bi-handshake" aria-hidden="true"></i>
+                </div>
+                <h2 class="ext-cta-title">@messageslocalizer["Expansion_Cta_Title"].Value</h2>
+                <p class="ext-cta-body">
+                    @messageslocalizer["Expansion_Cta_Body"].Value
+                </p>
+                <a href="/ContactUs/Index" class="ext-cta-btn">
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    @messageslocalizer["Expansion_Cta_Btn"].Value
+                </a>
+            </div>
+            <div class="ext-cta-glow" aria-hidden="true"></div>
         </div>
-    </div>
-</section>
+
+    </div></section>
+
+<script>
+    /* Open first item on load */
+    document.addEventListener('DOMContentLoaded', () => {
+        const first = document.querySelector('.ext-item.open .ext-item-body');
+        if (first) first.style.maxHeight = first.scrollHeight + 'px';
+    });
+
+    function toggleExt(id) {
+        const item   = document.getElementById(id);
+        const body   = item.querySelector('.ext-item-body');
+        const btn    = item.querySelector('.ext-item-header');
+        const isOpen = item.classList.contains('open');
+
+        /* Close all */
+        document.querySelectorAll('.ext-item.open').forEach(el => {
+            el.classList.remove('open');
+            el.querySelector('.ext-item-body').style.maxHeight = null;
+            el.querySelector('.ext-item-header').setAttribute('aria-expanded', 'false');
+        });
+
+        /* Open current if it was closed */
+        if (!isOpen) {
+            item.classList.add('open');
+            body.style.maxHeight = body.scrollHeight + 'px';
+            btn.setAttribute('aria-expanded', 'true');
+        }
+    }
+</script>

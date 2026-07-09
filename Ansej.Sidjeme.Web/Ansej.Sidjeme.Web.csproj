@@ -6,9 +6,9 @@
 
   <ItemGroup>
     <PackageReference Include="ClosedXML" Version="0.105.0" />
-    <PackageReference Include="MailKit" Version="4.13.0" />
+    <PackageReference Include="MailKit" Version="4.17.0" />
     <PackageReference Include="Microsoft.AspNet.WebApi.Client" Version="5.2.7" />
-    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="5.0.4" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="5.0.17" />
     <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="5.0.17" />
     <PackageReference Include="EPPlus" Version="6.2.8" />
     <PackageReference Include="ExcelPackage" Version="1.0.0" />
@@ -18,7 +18,7 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="5.0.17" />
-	  <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="5.0.3" />
+	  <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="5.0.17" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="5.0.17">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -163,42 +163,7 @@
     <None Include="wwwroot\Nesdatp\assets\vendors\fontawesome\webfonts\fa-regular-400.svg" />
     <None Include="wwwroot\Nesdatp\assets\vendors\fontawesome\webfonts\fa-regular-400.woff2" />
     <None Include="wwwroot\Nesdatp\assets\vendors\fontawesome\webfonts\fa-solid-900.svg" />
-    <None Include="wwwroot\Nesdatp\assets\vendors\fontawesome\webfonts\fa-solid-900.woff2" />
-    <None Include="wwwroot\Nesdatp\assets\vendors\isotope\isotope.js" />
-    <None Include="wwwroot\Nesdatp\assets\vendors\jarallax\jarallax.min.js" />
-    <None Include="wwwroot\Nesdatp\assets\vendors\jarallax\jarallax.min.js.map" />
-    <None Include="wwwroot\Nesdatp\assets\vendors\jquery-ajaxchimp\jquery.ajaxchimp.min.js" />
-    <None Include="wwwroot\Nesdatp\assets\vendors\jquery-appear\jquery.appear.min.js" />
-    <None Include="wwwroot\Nesdatp\assets\vendors\jquery-circle-progress\jquery.circle-progress.min.js" />
-    <None Include="wwwroot\Nesdatp\assets\vendors\jquery-magnific-popup\jquery.magnific-popup.min.js" />
-    <None Include="wwwroot\Nesdatp\assets\vendors\jquery-migrate\jquery-migrate.min.js" />
-    <None Include="wwwroot\Nesdatp\assets\vendors\jquery-ui\jquery-ui.js" />
-    <None Include="wwwroot\Nesdatp\assets\vendors\jquery-validate\jquery.validate.min.js" />
-    <None Include="wwwroot\Nesdatp\assets\vendors\jquery\jquery-3.6.0.min.js" />
-    <None Include="wwwroot\Nesdatp\assets\vendors\layerdrops-toolbar\css\layerdrops-toolbar.css.map" />
-    <None Include="wwwroot\Nesdatp\assets\vendors\layerdrops-toolbar\css\layerdrops-toolbar.scss" />
-    <None Include="wwwroot\Nesdatp\assets\vendors\layerdrops-toolbar\js\jQuery.style.switcher.min.js" />
-    <None Include="wwwroot\Nesdatp\assets\vendors\layerdrops-toolbar\js\js.cookie.min.js" />
-    <None Include="wwwroot\Nesdatp\assets\vendors\layerdrops-toolbar\js\lang.js" />
-    <None Include="wwwroot\Nesdatp\assets\vendors\layerdrops-toolbar\js\layerdrops-toolbar.js" />
-    <None Include="wwwroot\Nesdatp\assets\vendors\meciy-icons\fonts\icomoon.svg" />
-    <None Include="wwwroot\Nesdatp\assets\vendors\nice-select\jquery.nice-select.min.js" />
-    <None Include="wwwroot\Nesdatp\assets\vendors\nouislider\nouislider.min.js" />
-    <None Include="wwwroot\Nesdatp\assets\vendors\odometer\odometer.min.js" />
-    <None Include="wwwroot\Nesdatp\assets\vendors\owl-carousel\owl.carousel.min.js" />
-    <None Include="wwwroot\Nesdatp\assets\vendors\reey-font\reey-regular-webfont.woff2" />
-    <None Include="wwwroot\Nesdatp\assets\vendors\sidebar-content\jquery-sidebar-content.js" />
-    <None Include="wwwroot\Nesdatp\assets\vendors\slick\slick.js" />
-    <None Include="wwwroot\Nesdatp\assets\vendors\swiper\swiper-bundle.min.js" />
-    <None Include="wwwroot\Nesdatp\assets\vendors\swiper\swiper.min.js" />
-    <None Include="wwwroot\Nesdatp\assets\vendors\the-sayinistic-font\the_sayinistic_demo-webfont.woff2" />
-    <None Include="wwwroot\Nesdatp\assets\vendors\timepicker\timePicker.js" />
-    <None Include="wwwroot\Nesdatp\assets\vendors\tiny-slider\tiny-slider.min.js" />
-    <None Include="wwwroot\Nesdatp\assets\vendors\tweenmax\TweenMax.min.js" />
-    <None Include="wwwroot\Nesdatp\assets\vendors\typed-2.0.11\typed-2.0.11.js" />
-    <None Include="wwwroot\Nesdatp\assets\vendors\vegas\vegas.min.js" />
-    <None Include="wwwroot\Nesdatp\assets\vendors\wnumb\wNumb.min.js" />
-    <None Include="wwwroot\Nesdatp\assets\vendors\wow\wow.js" />
+    <None Include="wwwroot\Nesj.Sidjeme.Web.csproj" />
   </ItemGroup>
 
   <ItemGroup>
@@ -207,6 +172,11 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <Compile Update="Resources\Messages.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Messages.resx</DependentUpon>
+    </Compile>
   </ItemGroup>
 
   <ItemGroup>
@@ -214,12 +184,22 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Messages.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Messages.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
   </ItemGroup>
+
+
 
   <ItemGroup>
     <Folder Include="wwwroot\documents\articles\" />
     <Folder Include="wwwroot\documents\consultations\" />
     <Folder Include="wwwroot\documents\DeclarationHonneurMI\" />
+    <Folder Include="wwwroot\Nesdatp\assets\css\" />
+    <Folder Include="wwwroot\Nesdatp\assets\vendors\animate\" />
+    <Folder Include="wwwroot\Nesdatp\assets\vendors\reey-font\specimen_files\" />
+    <Folder Include="wwwroot\Nesdatp\assets\vendors\the-sayinistic-font\specimen_files\" />
   </ItemGroup>
 
   <ProjectExtensions><VisualStudio><UserProperties appsettings_1json__JsonSchema="" /></VisualStudio></ProjectExtensions>

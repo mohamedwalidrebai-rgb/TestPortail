@@ -1,0 +1,25 @@
+Résumé rapide : Je n'ai effectué aucune écriture dans le dépôt ici. Actions recommandées immédiates (Windows PowerShell) :
+
+1) Faire une copie brute du dossier projet (sécuriser l'état actuel) :
+   $t = Get-Date -Format yyyyMMdd_HHmmss
+   Copy-Item -Path "C:\chemin\vers\repo" -Destination "C:\chemin\vers\repo_sauvegarde_$t" -Recurse -Force
+
+2) Lister les fichiers modifiés récemment (top 200) :
+   Get-ChildItem -Path "C:\chemin\vers\repo" -Recurse -File | Sort-Object LastWriteTime -Descending | Select-Object FullName,LastWriteTime -First 200
+
+3) Chercher fichiers de sauvegarde/temp :
+   Get-ChildItem -Path "C:\chemin\vers\repo" -Recurse -Include *.bak,*.orig,*~,*.rej -File -ErrorAction SilentlyContinue
+
+4) Vérifier la Corbeille (interface graphique) ou via dossier système (admin) :
+   Get-ChildItem -Path "C:\$Recycle.Bin" -Recurse -Force -ErrorAction SilentlyContinue
+
+5) Vérifier "Previous Versions" (clic droit sur le dossier du projet → Propriétés → Versions précédentes) ou lister Shadow Copies (admin) :
+   vssadmin list shadows
+
+6) IDE Local History :
+   - Visual Studio/Rider: Local History (clic droit sur projet → Local History).
+   - VS Code: vérifier extensions Local History et dossier %APPDATA%\Code\Backups et workspaceStorage.
+
+7) Si introuvable : arrêter d'écrire sur le disque et utiliser outil de récupération (Recuva, Disk Drill) ou créer une image disque (dd) et travailler sur l'image.
+
+Souhaitez-vous que j'exécute ici une recherche non-destructive dans l'environnement du dépôt pour trouver *.bak, copies IDE et lister les 200 fichiers récents ? Répondez OUI/NON.

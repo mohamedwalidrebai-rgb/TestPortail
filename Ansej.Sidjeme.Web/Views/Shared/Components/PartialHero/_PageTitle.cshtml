@@ -1,0 +1,44 @@
+﻿@model Ansej.Sidjeme.Web.Models.PageTitleViewModel
+@inject IStringLocalizer<Messages> messageslocalizer
+
+<div class="ph-wrap">
+
+    <!-- Ambient / Background Assets -->
+    <div class="ph-bg-img" style="background-image: url('@Model.BackgroundImage');"></div>
+    <div class="ph-glow-center" aria-hidden="true"></div>
+    <div class="ph-axis-line" aria-hidden="true"></div>
+    <div class="ph-frame-h top" aria-hidden="true"></div>
+    <div class="ph-frame-h bot" aria-hidden="true"></div>
+
+    <!-- Centered Interface Content -->
+    <div class="ph-content">
+
+        <!-- Header Module -->
+        <div class="ph-sys-row">
+            <div class="ph-sys-line-half" aria-hidden="true"></div>
+            <div class="ph-sys-dot"></div>
+            <span class="ph-sys-label">NESDA Portal</span>
+            <div class="ph-sys-dot"></div>
+            <div class="ph-sys-line-half right" aria-hidden="true"></div>
+        </div>
+
+        <!-- Title Display -->
+        <h1 class="ph-title">
+            @Model.Title
+        </h1>
+
+        <!-- Navigation Map -->
+        <nav class="ph-breadcrumb">
+            <a asp-controller="Home" asp-action="Index">
+                @messageslocalizer["Principal"]
+            </a>
+
+            <span class="ph-breadcrumb-sep" aria-hidden="true">//</span>
+
+            <span class="ph-breadcrumb-current">
+                @Model.Title
+            </span>
+        </nav>
+
+    </div>
+</div>

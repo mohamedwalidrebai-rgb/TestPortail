@@ -14,7 +14,7 @@
         <div class="d-flex justify-content-between align-items-center">
             <h2 class="arabic-text">@ViewData["Title"]</h2>
             <ol>
-                <li><a asp-action="Index" asp-controller="Home"> @localizer["Home"]</a></li>
+                <li><a asp-action="Index" asp-controller="Home"> @messageslocalizer["Home"]</a></li>
                 <li>@ViewData["Title"]</li>
             </ol>
         </div>
@@ -29,7 +29,7 @@
     <div class="card">
         <div class="card-body pl-0 pr-0">
             <p class="text-right pr-1">
-                <a href="/Identity/Account/Register" class="btn btn-outline-dark"><i class="fa fa-plus-square"></i>&nbsp;@localizer["Nouveau"]</a>
+                <a href="/Identity/Account/Register" class="btn btn-outline-dark"><i class="fa fa-plus-square"></i>&nbsp;@messageslocalizer["Nouveau"]</a>
             </p>
             <table class="matable table-bordered">
                 <thead>

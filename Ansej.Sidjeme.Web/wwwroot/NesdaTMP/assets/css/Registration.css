@@ -1,0 +1,388 @@
+/*
+ * registration.css
+ * Depends on: variables.css, init.css, buttons.css
+ */
+
+/* ══════════════════════════════════════════════
+   SECTION WRAPPER
+══════════════════════════════════════════════ */
+.reg-section {
+    position: relative;
+    width: 100%;
+    background: var(--gradient-bg);
+    padding: 6rem 2rem 5rem;
+    overflow: hidden;
+    color: var(--text-hi);
+    font-family: var(--font-sans);
+}
+
+/* ── Background grid ── */
+.reg-bg-grid {
+    position: absolute; inset: 0;
+    background-image:
+        linear-gradient(rgba(65,193,186,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(65,193,186,0.04) 1px, transparent 1px);
+    background-size: 52px 52px;
+    mask-image: linear-gradient(180deg,
+        transparent 0%, rgba(0,0,0,0.5) 10%,
+        rgba(0,0,0,0.5) 90%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg,
+        transparent 0%, rgba(0,0,0,0.5) 10%,
+        rgba(0,0,0,0.5) 90%, transparent 100%);
+    z-index: 0; pointer-events: none;
+}
+
+/* ── Ambient glows ── */
+.reg-bg-glow-a {
+    position: absolute; top: -100px; left: -60px;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(65,193,186,0.10) 0%, transparent 65%);
+    z-index: 0; pointer-events: none;
+}
+.reg-bg-glow-b {
+    position: absolute; bottom: -80px; right: -60px;
+    width: 420px; height: 420px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,180,255,0.06) 0%, transparent 65%);
+    z-index: 0; pointer-events: none;
+}
+
+/* Noise overlay */
+.reg-section::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: 0.25;
+}
+
+/* ── Main container ── */
+.reg-container {
+    position: relative; z-index: 1;
+    max-width: 1000px; margin: 0 auto;
+    display: flex; flex-direction: column; gap: 4rem;
+}
+
+/* ══════════════════════════════════════════════
+   PAGE HEADER
+══════════════════════════════════════════════ */
+.reg-header {
+    text-align: center;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 1rem;
+}
+
+.reg-eyebrow {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 10px; letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(65,193,186,0.70); font-weight: 500;
+}
+.reg-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 8px rgba(65,193,186,0.9);
+    flex-shrink: 0;
+    animation: reg-pulse 2s ease-in-out infinite;
+}
+@keyframes reg-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.4; transform: scale(0.6); }
+}
+.reg-eyebrow-line {
+    width: 40px; height: 1px;
+    background: linear-gradient(90deg, rgba(65,193,186,0.40), transparent);
+}
+
+.reg-title {
+    font-family: var(--font-serif);
+    font-size: clamp(26px, 4vw, 44px);
+    font-weight: 700; color: var(--text-hi); line-height: 1.12;
+}
+.reg-title em { font-style: italic; color: var(--teal); }
+
+.reg-title-line {
+    display: block; height: 2px; width: 60px;
+    background: linear-gradient(90deg, var(--teal), transparent);
+    margin: 0.4rem auto 0; border-radius: 2px;
+    animation: reg-line 3s ease-in-out infinite alternate;
+}
+@keyframes reg-line {
+    0%   { width: 40px; opacity: 0.6; }
+    100% { width: 80px; opacity: 1; }
+}
+
+.reg-subtitle {
+    font-size: 14px; color: var(--text-dim);
+    line-height: 1.8; max-width: 560px; font-weight: 400;
+}
+
+/* ══════════════════════════════════════════════
+   DIVIDER
+══════════════════════════════════════════════ */
+.reg-divider {
+    display: flex; align-items: center; gap: 1.5rem;
+}
+.reg-divider-line     { flex: 1; height: 1px; }
+.reg-divider-line.l   { background: linear-gradient(90deg, transparent, rgba(65,193,186,0.30)); }
+.reg-divider-line.r   { background: linear-gradient(90deg, rgba(65,193,186,0.30), transparent); }
+.reg-divider-label {
+    font-size: 11px; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--teal); font-weight: 600; white-space: nowrap;
+}
+
+/* ══════════════════════════════════════════════
+   REGISTRATION CARDS  (2-column)
+══════════════════════════════════════════════ */
+.reg-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.reg-card {
+    position: relative;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--teal-border);
+    border-radius: var(--radius-xl);
+    padding: 2.25rem 2rem 2rem;
+    overflow: hidden;
+    display: flex; flex-direction: column; gap: 1.2rem;
+    transition: border-color 0.3s, background 0.3s, transform 0.3s;
+}
+.reg-card:hover {
+    border-color: var(--teal-border-hi);
+    background: var(--teal-bg-card);
+    transform: translateY(-5px);
+}
+
+/* Top shimmer */
+.reg-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(65,193,186,0.65), transparent);
+}
+
+/* Corner glow */
+.reg-card::after {
+    content: '';
+    position: absolute; bottom: -50px; right: -50px;
+    width: 180px; height: 180px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(65,193,186,0.08) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* Accent left stripe per card */
+.reg-card.create    { border-left: 3px solid rgba(65,193,186,0.60); }
+.reg-card.expansion { border-left: 3px solid rgba(0,180,255,0.45); }
+
+/* Card number watermark */
+.reg-card-wm {
+    position: absolute; bottom: 14px; right: 20px;
+    font-size: 72px; font-weight: 900;
+    color: rgba(65,193,186,0.045); line-height: 1;
+    font-family: var(--font-mono);
+    pointer-events: none; user-select: none;
+}
+
+/* ── Card header ── */
+.reg-card-header {
+    display: flex; align-items: center; gap: 1rem;
+}
+.reg-card-icon {
+    width: 52px; height: 52px; border-radius: var(--radius-md);
+    background: rgba(65,193,186,0.10);
+    border: 1px solid rgba(65,193,186,0.28);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--teal); font-size: 24px; flex-shrink: 0;
+    transition: background 0.25s, border-color 0.25s;
+}
+.reg-card:hover .reg-card-icon {
+    background: rgba(65,193,186,0.20);
+    border-color: rgba(65,193,186,0.55);
+}
+.reg-card-label {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(65,193,186,0.70); font-weight: 500;
+}
+
+/* ── Card title ── */
+.reg-card-title {
+    font-size: 20px; font-weight: 700; color: var(--text-hi); line-height: 1.3;
+}
+
+/* ── Card description ── */
+.reg-card-desc {
+    font-size: 13.5px; color: var(--text-dim);
+    line-height: 1.85; font-weight: 400; flex: 1;
+}
+
+/* ── CTA button ── */
+.reg-card-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 0.75rem 1.5rem;
+    background: rgba(65,193,186,0.12);
+    border: 1px solid rgba(65,193,186,0.42);
+    border-radius: var(--radius-pill);
+    color: var(--teal); font-size: 13px; font-weight: 600;
+    text-decoration: none; letter-spacing: 0.3px;
+    width: fit-content;
+    transition: background 0.25s, border-color 0.25s, transform 0.2s;
+    margin-top: auto;
+}
+.reg-card-btn:hover {
+    background: rgba(65,193,186,0.24);
+    border-color: rgba(65,193,186,0.72);
+    transform: translateY(-2px);
+}
+.reg-card-btn i { font-size: 15px; }
+
+/* ══════════════════════════════════════════════
+   BENEFICIARIES PANELS  (2-column)
+══════════════════════════════════════════════ */
+.reg-beneficiaries {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.reg-ben-panel {
+    position: relative;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--teal-border);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem 1.75rem 1.5rem;
+    overflow: hidden;
+    transition: border-color 0.25s, background 0.25s;
+}
+.reg-ben-panel:hover {
+    border-color: rgba(65,193,186,0.45);
+    background: rgba(65,193,186,0.05);
+}
+.reg-ben-panel::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(65,193,186,0.40), transparent);
+}
+
+.reg-ben-header {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid rgba(65,193,186,0.12);
+}
+.reg-ben-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: rgba(65,193,186,0.10);
+    border: 1px solid rgba(65,193,186,0.25);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--teal); font-size: 17px; flex-shrink: 0;
+}
+.reg-ben-title {
+    font-size: 13px; font-weight: 700;
+    color: var(--text-hi); letter-spacing: 0.5px;
+}
+.reg-ben-tag {
+    margin-left: auto;
+    font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(65,193,186,0.60); font-weight: 600;
+    background: rgba(65,193,186,0.08);
+    border: 1px solid rgba(65,193,186,0.20);
+    border-radius: var(--radius-pill);
+    padding: 2px 8px; flex-shrink: 0;
+}
+
+/* ── Beneficiary list ── */
+.reg-ben-list {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 8px;
+}
+.reg-ben-list li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 13px; color: var(--text-dim);
+    line-height: 1.5; font-weight: 400;
+}
+.reg-ben-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--teal); box-shadow: 0 0 5px rgba(65,193,186,0.6);
+    flex-shrink: 0; margin-top: 6px;
+}
+
+/* ══════════════════════════════════════════════
+   PLATFORM ADVANTAGES CARD
+══════════════════════════════════════════════ */
+.reg-platform {
+    position: relative;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--teal-border);
+    border-radius: var(--radius-xl);
+    padding: 2.5rem 2.25rem;
+    overflow: hidden;
+    display: flex; flex-direction: column; gap: 1.4rem;
+}
+.reg-platform::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(65,193,186,0.65), transparent);
+}
+
+/* Glow blob */
+.reg-platform-glow {
+    position: absolute; bottom: -60px; right: -60px;
+    width: 240px; height: 240px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(65,193,186,0.07) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.reg-platform-header {
+    display: flex; align-items: center; gap: 1rem;
+}
+.reg-platform-icon {
+    width: 52px; height: 52px; border-radius: var(--radius-md);
+    background: rgba(65,193,186,0.10);
+    border: 1px solid rgba(65,193,186,0.28);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--teal); font-size: 24px; flex-shrink: 0;
+}
+.reg-platform-title {
+    font-size: 18px; font-weight: 700; color: var(--text-hi); line-height: 1.3;
+}
+
+.reg-platform-body {
+    font-size: 14px; color: var(--text-dim);
+    line-height: 1.9; font-weight: 400;
+}
+
+/* Highlighted text inside body */
+.reg-highlight {
+    color: var(--teal);
+    font-weight: 600;
+}
+
+/* Feature pills row */
+.reg-platform-pills {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-top: 0.2rem;
+}
+.reg-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.3px;
+    color: rgba(65,193,186,0.80);
+    background: rgba(65,193,186,0.08);
+    border: 1px solid rgba(65,193,186,0.25);
+    border-radius: var(--radius-pill);
+    padding: 5px 12px;
+}
+.reg-pill i { font-size: 13px; }
+
+/* ══════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════ */
+@media (max-width: 768px) {
+    .reg-cards          { grid-template-columns: 1fr; }
+    .reg-beneficiaries  { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+    .reg-section        { padding: 4rem 1rem 3rem; }
+    .reg-container      { gap: 3rem; }
+    .reg-platform       { padding: 1.75rem 1.2rem; }
+}

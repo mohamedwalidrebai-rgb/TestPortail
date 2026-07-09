@@ -1,0 +1,333 @@
+/*
+ * cde.css
+ * Depends on: variables.css, init.css, buttons.css
+ */
+
+/* ══════════════════════════════════════════════
+   SECTION WRAPPER
+══════════════════════════════════════════════ */
+.cde-section {
+    position: relative;
+    width: 100%;
+    background: var(--gradient-bg);
+    padding: 6rem 2rem 5rem;
+    overflow: hidden;
+    color: var(--text-hi);
+    font-family: var(--font-sans);
+}
+
+/* ── Background grid ── */
+.cde-section .cde-bg-grid {
+    position: absolute; inset: 0;
+    background-image:
+        linear-gradient(rgba(65,193,186,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(65,193,186,0.04) 1px, transparent 1px);
+    background-size: 52px 52px;
+    mask-image: linear-gradient(180deg,
+        transparent 0%, rgba(0,0,0,0.5) 10%,
+        rgba(0,0,0,0.5) 90%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg,
+        transparent 0%, rgba(0,0,0,0.5) 10%,
+        rgba(0,0,0,0.5) 90%, transparent 100%);
+    z-index: 0; pointer-events: none;
+}
+
+/* ── Ambient glows ── */
+.cde-bg-glow-a {
+    position: absolute; top: -100px; left: -60px;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(65,193,186,0.10) 0%, transparent 65%);
+    z-index: 0; pointer-events: none;
+}
+.cde-bg-glow-b {
+    position: absolute; bottom: -80px; right: -60px;
+    width: 420px; height: 420px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,180,255,0.06) 0%, transparent 65%);
+    z-index: 0; pointer-events: none;
+}
+
+/* Noise overlay */
+.cde-section::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: 0.25;
+}
+
+/* ── Main container ── */
+.cde-container {
+    position: relative; z-index: 1;
+    max-width: 900px; margin: 0 auto;
+    display: flex; flex-direction: column; gap: 4rem;
+}
+
+/* ══════════════════════════════════════════════
+   PAGE HEADER
+══════════════════════════════════════════════ */
+.cde-header {
+    text-align: center;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 1rem;
+}
+
+.cde-eyebrow {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 10px; letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(65,193,186,0.70); font-weight: 500;
+}
+.cde-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 8px rgba(65,193,186,0.9);
+    flex-shrink: 0;
+    animation: cde-pulse 2s ease-in-out infinite;
+}
+@keyframes cde-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.4; transform: scale(0.6); }
+}
+.cde-eyebrow-line {
+    width: 40px; height: 1px;
+    background: linear-gradient(90deg, rgba(65,193,186,0.40), transparent);
+}
+
+.cde-title {
+    font-family: var(--font-serif);
+    font-size: clamp(26px, 4vw, 44px);
+    font-weight: 700; color: var(--text-hi);
+    line-height: 1.12;
+}
+.cde-title em { font-style: italic; color: var(--teal); }
+
+.cde-title-line {
+    display: block; height: 2px; width: 60px;
+    background: linear-gradient(90deg, var(--teal), transparent);
+    margin: 0.4rem auto 0; border-radius: 2px;
+    animation: cde-line 3s ease-in-out infinite alternate;
+}
+@keyframes cde-line {
+    0%   { width: 40px; opacity: 0.6; }
+    100% { width: 80px; opacity: 1; }
+}
+
+.cde-subtitle {
+    font-size: 14px; color: var(--text-dim);
+    line-height: 1.8; max-width: 560px;
+    font-weight: 400;
+}
+
+/* ══════════════════════════════════════════════
+   DIVIDER
+══════════════════════════════════════════════ */
+.cde-divider {
+    display: flex; align-items: center; gap: 1.5rem;
+}
+.cde-divider-line       { flex: 1; height: 1px; }
+.cde-divider-line.l     { background: linear-gradient(90deg, transparent, rgba(65,193,186,0.30)); }
+.cde-divider-line.r     { background: linear-gradient(90deg, rgba(65,193,186,0.30), transparent); }
+.cde-divider-label {
+    font-size: 11px; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--teal); font-weight: 600; white-space: nowrap;
+}
+
+/* ══════════════════════════════════════════════
+   INFO CARDS  (two CDE sector cards)
+══════════════════════════════════════════════ */
+.cde-cards {
+    display: flex; flex-direction: column; gap: 20px;
+}
+
+.cde-card {
+    position: relative;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--teal-border);
+    border-radius: var(--radius-xl);
+    padding: 2.25rem 2rem;
+    overflow: hidden;
+    transition: border-color 0.3s, background 0.3s, transform 0.3s;
+}
+.cde-card:hover {
+    border-color: var(--teal-border-hi);
+    background: var(--teal-bg-card);
+    transform: translateY(-3px);
+}
+
+/* Top shimmer */
+.cde-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(65,193,186,0.55), transparent);
+}
+
+/* Corner glow */
+.cde-card::after {
+    content: '';
+    position: absolute; bottom: -50px; right: -50px;
+    width: 180px; height: 180px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(65,193,186,0.07) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* Left accent stripe */
+.cde-card.higher-ed  { border-left: 3px solid rgba(65,193,186,0.55); }
+.cde-card.vocational { border-left: 3px solid rgba(0,180,255,0.40); }
+
+/* ── Card header ── */
+.cde-card-header {
+    display: flex; align-items: flex-start; gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.cde-card-icon {
+    width: 52px; height: 52px; border-radius: var(--radius-md);
+    background: rgba(65,193,186,0.10);
+    border: 1px solid rgba(65,193,186,0.28);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--teal); font-size: 22px; flex-shrink: 0;
+    transition: background 0.25s, border-color 0.25s;
+}
+.cde-card:hover .cde-card-icon {
+    background: rgba(65,193,186,0.20);
+    border-color: rgba(65,193,186,0.50);
+}
+
+.cde-card-title-group {
+    display: flex; flex-direction: column; gap: 0.3rem;
+    flex: 1;
+}
+.cde-card-label {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(65,193,186,0.70); font-weight: 500;
+}
+.cde-card-title {
+    font-size: 16px; font-weight: 700; color: var(--text-hi);
+    line-height: 1.35;
+}
+
+/* ── Card body ── */
+.cde-card-body {
+    display: flex; flex-direction: column; gap: 0.9rem;
+}
+
+.cde-card-body p {
+    font-size: 13.5px; color: var(--text-dim);
+    line-height: 1.85; font-weight: 400;
+}
+
+/* ── Registration link button ── */
+.cde-register-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 0.5rem;
+    padding: 0.65rem 1.4rem;
+    background: rgba(65,193,186,0.10);
+    border: 1px solid rgba(65,193,186,0.40);
+    border-radius: var(--radius-pill);
+    color: var(--teal); font-size: 13px; font-weight: 600;
+    text-decoration: none; letter-spacing: 0.3px;
+    transition: background 0.25s, border-color 0.25s, transform 0.2s;
+    width: fit-content;
+}
+.cde-register-link:hover {
+    background: rgba(65,193,186,0.22);
+    border-color: rgba(65,193,186,0.70);
+    transform: translateY(-2px);
+}
+.cde-register-link i { font-size: 14px; }
+
+/* ══════════════════════════════════════════════
+   FAQ SECTION
+══════════════════════════════════════════════ */
+.cde-faq-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.cde-faq-eyebrow {
+    font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+    color: rgba(65,193,186,0.70); font-weight: 500;
+    margin-bottom: 0.6rem; opacity: 0.85;
+}
+.cde-faq-title {
+    font-family: var(--font-serif);
+    font-size: clamp(20px, 3vw, 30px);
+    font-weight: 700; color: var(--text-hi); line-height: 1.25;
+}
+.cde-faq-title em { font-style: italic; color: var(--teal); }
+
+/* ── FAQ list ── */
+.cde-faq-list {
+    display: flex; flex-direction: column; gap: 10px;
+}
+
+/* ── FAQ item ── */
+.cde-faq-item {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--teal-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: border-color 0.25s, background 0.25s;
+    position: relative;
+    cursor: pointer;
+}
+.cde-faq-item::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(65,193,186,0.45), transparent);
+}
+.cde-faq-item.open {
+    border-color: rgba(65,193,186,0.55);
+    background: rgba(65,193,186,0.06);
+}
+
+/* ── Question button ── */
+.cde-faq-question {
+    width: 100%; background: none; border: none;
+    cursor: pointer;
+    display: flex; align-items: center;
+    justify-content: space-between; gap: 16px;
+    padding: 1.1rem 1.4rem;
+    text-align: left;
+}
+.cde-faq-question h5 {
+    font-size: 14px; font-weight: 500;
+    color: var(--text-title); line-height: 1.5;
+    flex: 1; margin: 0;
+}
+
+/* ── Chevron icon ── */
+.cde-faq-chevron {
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 1px solid var(--teal-border);
+    background: rgba(65,193,186,0.08);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.3s, background 0.2s;
+    color: var(--teal); font-size: 14px;
+}
+.cde-faq-item.open .cde-faq-chevron {
+    transform: rotate(180deg);
+    background: rgba(65,193,186,0.18);
+}
+
+/* ── Answer panel ── */
+.cde-faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+.cde-faq-answer-inner {
+    padding: 1rem 1.4rem 1.2rem;
+    font-size: 13.5px; color: var(--text-dim);
+    line-height: 1.75; font-weight: 400;
+    border-top: 1px solid rgba(65,193,186,0.10);
+}
+
+/* ══════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════ */
+@media (max-width: 640px) {
+    .cde-section    { padding: 4rem 1rem 3rem; }
+    .cde-container  { gap: 3rem; }
+    .cde-card       { padding: 1.75rem 1.2rem; }
+    .cde-card-header { flex-direction: column; gap: 0.75rem; }
+}

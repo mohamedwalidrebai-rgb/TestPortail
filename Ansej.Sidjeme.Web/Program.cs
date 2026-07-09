@@ -9,6 +9,12 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
+
+
+
+
+
+
 namespace Ansej.Sidjeme.Web
 {
     public class Program
@@ -16,7 +22,7 @@ namespace Ansej.Sidjeme.Web
         private static readonly string _tempFolderPath = @"C:\TMP";
         public static void Main(string[] args)
         {
-            // Créer le répertoire TMP s'il n'existe pas
+            // Crï¿½er le rï¿½pertoire TMP s'il n'existe pas
             if (!Directory.Exists(_tempFolderPath))
                 Directory.CreateDirectory(_tempFolderPath);
 

@@ -1,330 +1,100 @@
 ﻿@using System.Globalization
 @{
-    ViewData["Title"] = messageslocalizer["Avantage"];
+    ViewData["Title"] = messageslocalizer["Avantage"].Value;
 }
 
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-<style>
+@section head {
+    <link href="~/NesdaTMP/assets/css/privileges.css"
+          rel="stylesheet"
+          asp-append-version="true" />
+}
 
-    .advantages {
-        padding-top: 60px;
-        padding-bottom: 60px;
-    }
+<!-- Page Title -->
 
-        .advantages .display-6 {
-            line-height: 1.2;
-        }
-
-            .advantages .display-6 span {
-                position: relative;
-                color: var(--accent-color);
-            }
-
-                .advantages .display-6 span:after {
-                    content: "";
-                    position: absolute;
-                    width: 100%;
-                    height: 10px;
-                    background-color: color-mix(in srgb, var(--accent-color), transparent 85%);
-                    left: 0;
-                    bottom: 5px;
-                    z-index: -1;
-                }
-
-        .advantages .lead {
-            color: color-mix(in srgb, var(--default-color), transparent 20%);
-            font-size: 1.125rem;
-            text-align: justify;
-        }
-
-        .advantages .advantage-item {
-            background-color: var(--surface-color);
-            border-radius: 15px;
-            margin-bottom: 1.5rem;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-            z-index: 1;
-            border-bottom: 3px solid var(--accent-color);
-        }
-
-            .advantages .advantage-item:before {
-                content: "";
-                position: absolute;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 0;
-                background-color: color-mix(in srgb, var(--accent-color), transparent 95%);
-                transition: height 0.5s ease;
-                z-index: -1;
-            }
-
-            .advantages .advantage-item:hover {
-                transform: translateY(-5px);
-            }
-
-                .advantages .advantage-item:hover:before {
-                    height: 100%;
-                }
-
-        .advantages .advantage-header {
-            padding: 1.5rem 2rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-            .advantages .advantage-header h3 {
-                margin: 0;
-                font-size: 1.5rem;
-                font-weight: 700;
-                color: var(--heading-color);
-                flex: 1;
-            }
-
-            .advantages .advantage-header .advantage-icon {
-                width: 50px;
-                height: 50px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                background-color: color-mix(in srgb, var(--accent-color), transparent 90%);
-                border-radius: 50%;
-                margin-left: 1rem;
-                transition: all 0.3s ease;
-                flex-shrink: 0;
-            }
-
-                .advantages .advantage-header .advantage-icon i {
-                    font-size: 1.25rem;
-                    color: var(--accent-color);
-                    transition: all 0.3s ease;
-                }
-
-        .advantages .advantage-item:hover .advantage-header .advantage-icon {
-            background-color: var(--accent-color);
-        }
-
-            .advantages .advantage-item:hover .advantage-header .advantage-icon i {
-                color: var(--contrast-color);
-            }
-
-        .advantages .advantage-content {
-            padding: 0 2rem 2rem 2rem;
-        }
-
-            .advantages .advantage-content p {
-                color: color-mix(in srgb, var(--default-color), transparent 20%);
-                text-align: justify;
-                line-height: 1.6;
-                margin-bottom: 1rem;
-            }
-
-            .advantages .advantage-content ul {
-                list-style: none;
-                padding: 0;
-                margin: 0;
-            }
-
-            .advantages .advantage-content li {
-                position: relative;
-                padding: 0.5rem 0 0.5rem 2rem;
-                color: color-mix(in srgb, var(--default-color), transparent 20%);
-                line-height: 1.6;
-            }
-
-                .advantages .advantage-content li:before {
-                    content: "\f00c";
-                    font-family: "Font Awesome 6 Free";
-                    font-weight: 900;
-                    /*position: absolute;*/
-                    margin-inline:8px;
-                    right: 0;
-                    color: var(--accent-color);
-                    font-size: 0.9rem;
-                }
-
-        .advantages .warning-box {
-            background-color: #fff3cd;
-            border: 1px solid #ffeaa7;
-            border-radius: 10px;
-            padding: 1.5rem;
-            margin-top: 2rem;
-            position: relative;
-        }
-
-            .advantages .warning-box:before {
-                content: "\f071";
-                font-family: "Font Awesome 6 Free";
-                font-weight: 900;
-                position: absolute;
-                top: 1.5rem;
-                right: 1.5rem;
-                color: #856404;
-                font-size: 1.25rem;
-            }
-
-            .advantages .warning-box p {
-                margin: 0;
-                padding-right: 3rem;
-                color: #856404;
-                font-weight: 600;
-            }
-
-        .advantages .stats-row {
-            margin-top: 3rem;
-            margin-bottom: 3rem;
-        }
-
-        .advantages .stat-box {
-            display: flex;
-            flex-direction: column;
-            background-color: var(--surface-color);
-            padding: 1rem 1.5rem;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            min-width: 110px;
-            border-bottom: 3px solid var(--accent-color);
-            transition: transform 0.3s ease;
-            text-align: center;
-        }
-
-            .advantages .stat-box:hover {
-                transform: translateY(-5px);
-            }
-
-            .advantages .stat-box .stat-number {
-                font-size: 2rem;
-                font-weight: 700;
-                line-height: 1;
-                color: var(--heading-color);
-            }
-
-            .advantages .stat-box .stat-label {
-                font-size: 0.875rem;
-                color: color-mix(in srgb, var(--default-color), transparent 30%);
-                text-transform: uppercase;
-                letter-spacing: 1px;
-                margin-top: 5px;
-            }
-
-    @@media (max-width: 768px) {
-        .advantages .advantage-header {
-            padding: 1rem 1.5rem;
-        }
-
-        .advantages .advantage-content {
-            padding: 0 1.5rem 1.5rem 1.5rem;
-        }
-
-        .advantages .advantage-header h3 {
-            font-size: 1.25rem;
-        }
-    }
-</style>
-
-<div class="page-title dark-background" style="background-image: url(/NesdaTMP/assets/img/NesdaImg/accpg.jpg); ">
-    <div class="container position-relative">
-        <h1>@ViewData["Title"]</h1>
-        <p>@messageslocalizer["NesdaNomination"]</p>
+@await Html.PartialAsync("Components/PartialHero/_PageTitle",
+    new PageTitleViewModel
+    {
+        Title = @ViewData["Title"]?.ToString() ?? "",
+        BackgroundImage = "/NesdaTMP/assets/img/NesdaImg/dgpg.png"
+    })
 
 
-        <nav class="breadcrumbs">
-            <ol>
-                <li><a asp-controller="home" asp-action="Index">@messageslocalizer["Principal"]</a></li>
-                <li class="current"> @ViewData["Title"]</li>
-            </ol>
-        </nav>
-    </div>
-</div><!-- End Page Title -->
-<section id="campus-facilities" class="campus-facilities section">
+    <section id="campus-facilities" class="prv-section">
 
-    <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="prv-bg-grid"      aria-hidden="true"></div>
+    <div class="prv-bg-glow-a"    aria-hidden="true"></div>
+    <div class="prv-bg-glow-b"    aria-hidden="true"></div>
+    <div class="prv-bg-vline-l"   aria-hidden="true"></div>
+    <div class="prv-bg-vline-r"   aria-hidden="true"></div>
 
-        <!-- Introduction -->
-        <div class="intro-row">
-            <div class="row align-items-center">
-                <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
-                    <div class="intro-content">
-                        <h2 class="fw-bold">
-                            <span>@localizer["TaxTitre1"]</span> @localizer["TaxTitre2"]
+    <div class="prv-inner">
 
-                        </h2>
-                        <p class="lead">
-                            @messageslocalizer["TaxDescription"]
-                        </p>
+        <div class="prv-text-col">
 
-                    </div>
-                </div>
-                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
-                    <div class="intro-image-container">
-                        <div class="intro-image main-image">
-                            <img src="~/NesdaTMP/assets/img/NesdaImg/aventage.png" alt="call center" class="img-fluid rounded">
-                        </div>
-
-
-                    </div>
-                </div>
+            <div class="prv-eyebrow">
+                <span class="prv-dot"></span>
+                <span>@messageslocalizer["PrivilegeEyebrow"].Value</span>
+                <span class="prv-eyebrow-line"></span>
             </div>
+
+            <h1 class="prv-title">
+                <span class="prv-title-solid">@messageslocalizer["PrivilegeTitleSolid"].Value</span>
+                <span class="prv-title-outline">@messageslocalizer["PrivilegeTitleOutline"].Value</span>
+                <span class="prv-title-underline"></span>
+            </h1>
+
+            <p class="prv-body">
+                @messageslocalizer["PrivilegeBodyText"].Value
+            </p>
+
+            <div class="prv-pills">
+                <span class="prv-pill">
+                    <i class="bi bi-building-gear" aria-hidden="true"></i>
+                    @messageslocalizer["PrivilegePill_Creation"].Value
+                </span>
+                <span class="prv-pill">
+                    <i class="bi bi-graph-up-arrow" aria-hidden="true"></i>
+                    @messageslocalizer["PrivilegePill_Expansion"].Value
+                </span>
+                <span class="prv-pill">
+                    <i class="bi bi-cash-stack" aria-hidden="true"></i>
+                    @messageslocalizer["PrivilegePill_Reduction"].Value
+                </span>
+            </div>
+
         </div>
 
+        <div class="prv-img-col">
 
+            <div class="prv-img-frame">
 
-    </div>
+                <div class="prv-img-halo" aria-hidden="true"></div>
 
-</section>
+                <div class="prv-img-ring"            aria-hidden="true"></div>
+                <div class="prv-img-ring ring-2"     aria-hidden="true"></div>
 
-<section class="advantages">
-    <div class="container">
+                <img
+                    src="@Url.Content("~/NesdaTMP/assets/img/NesdaImg/aventage.png")"
+                    alt="@messageslocalizer["PrivilegeImgAlt"].Value"
+                    class="prv-img"
+                >
 
-        <!-- Advantages Items -->
-        <div class="row justify-content-center">
-            <div class="col-lg-12">
+                <div class="prv-corner tl" aria-hidden="true"></div>
+                <div class="prv-corner tr" aria-hidden="true"></div>
+                <div class="prv-corner bl" aria-hidden="true"></div>
+                <div class="prv-corner br" aria-hidden="true"></div>
 
-                <!-- Stage 1: Implementation Phase -->
-                <div class="advantage-item">
-                    <div class="advantage-header">
-                        <h3>@localizer["TaxPhase1"]</h3>
-                        <div class="advantage-icon">
-                            <i class="fas fa-briefcase"></i>
-                        </div>
-                    </div>
-                    <div class="advantage-content">
-                        <ul>
-                            <li>@messageslocalizer["TaxPhase1,1"]</li>
-                            <li>@messageslocalizer["TaxPhase1,2"]</li>
-                            <li>@messageslocalizer["TaxPhase1,3"]</li>
-                        </ul>
-                    </div>
-                </div>
+                <div class="prv-img-scan" aria-hidden="true"></div>
 
-                <!-- Stage 2: Exploitation Phase -->
-                <div class="advantage-item">
-                    <div class="advantage-header">
-                        <h3>@localizer["TaxPhase2"]</h3>
-                        <div class="advantage-icon">
-                            <i class="fas fa-chart-line"></i>
-                        </div>
-                    </div>
-                    <div class="advantage-content">
-                        <ul>
-                            <li>@messageslocalizer["TaxPhase2,1"]</li>
-                            <li>@messageslocalizer["TaxPhase2,2"]</li>
-                            <li>@messageslocalizer["TaxPhase2,3"]</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Warning Box -->
-                <div class="warning-box">
-                    <p>@messageslocalizer["TaxWarningMsg"]</p>
+                <div class="prv-img-badge" aria-hidden="true">
+                    <span class="prv-img-badge-dot"></span>
+                    @messageslocalizer["PrivilegeActiveBadge"].Value
                 </div>
 
             </div>
+
         </div>
 
-
     </div>
+
 </section>

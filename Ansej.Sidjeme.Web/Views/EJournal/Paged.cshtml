@@ -1,9 +1,8 @@
 ﻿@model Ansej.Domain.Core.PagedResult<Ansej.Sidjeme.Domain.Entities.Journal>
 @using System.Globalization
 
-
 @{
-    ViewData["Title"] = messageslocalizer["LectureMag"];
+    ViewData["Title"] = messageslocalizer["LectureMag"].Value;
 
     // Récupère le nom de la culture (ex: "ar", "ar-SA", "en", "en-US")
     var currentLanguage = CultureInfo.CurrentCulture.Name;
@@ -11,505 +10,161 @@
     // Vérifie si c'est de l'arabe
     bool isArabic = currentLanguage.StartsWith("ar");
 }
-<style>
 
-    /* Journals Section */
-    .journals-section {
-        padding: 60px 20px;
-        max-width: 1200px;
-        margin: 0 auto;
-    }
+@section head{
+    
+    <link href="~/NesdaTMP/assets/css/init.css" asp-append-version="true" rel="stylesheet">
+    <link href="~/NesdaTMP/assets/css/variables.css" asp-append-version="true" rel="stylesheet">
+    <link href="~/NesdaTMP/assets/css/hero-section2.css" rel="stylesheet" asp-append-version="true" />
+    <link href="~/NesdaTMP/assets/css/journal.css" asp-append-version="true" rel="stylesheet">
+}
 
-    .section-header {
-        text-align: center;
-        margin-bottom: 3rem;
-    }
-
-        .section-header h2 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--heading-color);
-            margin-bottom: 1rem;
-        }
-
-            .section-header h2 span {
-                position: relative;
-                color: var(--accent-color);
-            }
-
-                .section-header h2 span:after {
-                    content: "";
-                    position: absolute;
-                    width: 100%;
-                    height: 10px;
-                    background-color: rgba(65, 193, 186, 0.15);
-                    left: 0;
-                    bottom: 5px;
-                    z-index: -1;
-                }
-
-        .section-header p {
-            color: rgba(33, 37, 41, 0.7);
-            font-size: 1.1rem;
-        }
-
-    .journals-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 2rem;
-        margin-bottom: 3rem;
-        max-width: 1200px;
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-        /* Centrer les cartes quand il y en a moins de 3 */
-        .journals-grid[data-count="1"],
-        .journals-grid[data-count="2"] {
-            grid-template-columns: repeat(auto-fit, minmax(320px, 380px));
-            justify-content: center;
-        }
-
-    .journal-card {
-        background-color: var(--surface-color);
-        border-radius: 15px;
-        overflow: hidden;
-        transition: all 0.3s ease;
-        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-        border-bottom: 3px solid var(--accent-color);
-        height: 100%;
-        width: 100%;
-        max-width: 380px;
-        margin: 0 auto;
-        display: flex;
-        flex-direction: column;
-        position: relative;
-        opacity: 0;
-        transform: translateY(20px);
-        animation: fadeInUp 0.5s ease forwards;
-    }
-
-    @@keyframes fadeInUp {
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    .journal-card:nth-child(1) {
-        animation-delay: 0.1s;
-    }
-
-    .journal-card:nth-child(2) {
-        animation-delay: 0.2s;
-    }
-
-    .journal-card:nth-child(3) {
-        animation-delay: 0.3s;
-    }
-
-    .journal-card:nth-child(4) {
-        animation-delay: 0.4s;
-    }
-
-    .journal-card:nth-child(5) {
-        animation-delay: 0.5s;
-    }
-
-    .journal-card:nth-child(6) {
-        animation-delay: 0.6s;
-    }
-
-    .journal-card::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 0;
-        background-color: rgba(65, 193, 186, 0.05);
-        transition: height 0.5s ease;
-        z-index: 0;
-    }
-
-    .journal-card:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
-    }
-
-        .journal-card:hover::before {
-            height: 100%;
-        }
-
-    .journal-cover {
-        position: relative;
-        background: transparent;
-        min-height: 445px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        overflow: visible;
-        padding: 2rem;
-    }
-
-        .journal-cover img {
-            position: relative;
-            width: 320px;
-            height: 445.5px;
-            object-fit: cover;
-            object-position: center;
-            z-index: 2;
-            transition: all 0.5s ease;
-            border-radius: 8px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15), 0 6px 20px rgba(0, 0, 0, 0.1), 0 3px 10px rgba(0, 0, 0, 0.08);
-        }
-
-    .journal-card:hover .journal-cover img {
-        transform: translateY(-10px) scale(1.02);
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25), 0 12px 30px rgba(0, 0, 0, 0.15), 0 6px 15px rgba(0, 0, 0, 0.1);
-    }
-
-    .journal-number {
-        position: absolute;
-        z-index: 3;
-        text-align: center;
-        color: var(--contrast-color);
-        padding: 2rem;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        pointer-events: none;
-    }
-
-        .journal-number h1 {
-            font-size: 5rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
-            line-height: 1;
-            color: white;
-        }
-
-        .journal-number p {
-            font-size: 1.5rem;
-            font-weight: 600;
-            margin: 0;
-            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
-            color: white;
-        }
-
-    .journal-content {
-        padding: 2rem;
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        position: relative;
-        z-index: 1;
-    }
-
-    .post-category {
-        display: inline-block;
-        background-color: rgba(65, 193, 186, 0.1);
-        color: var(--accent-color);
-        padding: 0.4rem 1rem;
-        border-radius: 20px;
-        font-size: 0.85rem;
-        font-weight: 600;
-        margin-bottom: 1rem;
-        align-self: flex-start;
-    }
-
-    .journal-title {
-        margin-bottom: 1rem;
-        flex: 1;
-    }
-
-        .journal-title a {
-            color: var(--heading-color);
-            text-decoration: none;
-            font-size: 1.4rem;
-            font-weight: 700;
-            line-height: 1.4;
-            transition: color 0.3s ease;
-        }
-
-            .journal-title a:hover {
-                color: var(--accent-color);
-            }
-
-    .post-meta {
-        display: flex;
-        align-items: center;
-        color: rgba(33, 37, 41, 0.6);
-        font-size: 0.9rem;
-        padding-top: 1rem;
-        border-top: 1px solid rgba(33, 37, 41, 0.1);
-    }
-
-        .post-meta i {
-            margin-left: 0.5rem;
-            color: var(--accent-color);
-        }
-
-    /* Empty State */
-    .no-articles {
-        text-align: center;
-        padding: 4rem 2rem;
-        color: rgba(33, 37, 41, 0.5);
-    }
-
-        .no-articles i {
-            font-size: 4rem;
-            margin-bottom: 1rem;
-            color: var(--accent-color);
-        }
-
-        .no-articles h3 {
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
-            color: var(--heading-color);
-        }
-
-    /* Pagination */
-    .pagination-2 {
-        padding: 2rem 0;
-    }
-
-    .pagination-list {
-        display: flex;
-        list-style: none;
-        padding: 0;
-        margin: 0;
-        gap: 0.5rem;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-        .pagination-list li a {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 45px;
-            height: 45px;
-            padding: 0.5rem 1rem;
-            background-color: var(--surface-color);
-            color: var(--default-color);
-            text-decoration: none;
-            border-radius: 8px;
-            transition: all 0.3s ease;
-            font-weight: 600;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-        }
-
-            .pagination-list li a:hover {
-                background-color: var(--accent-color);
-                color: var(--contrast-color);
-                transform: translateY(-2px);
-            }
-
-            .pagination-list li a.active {
-                background-color: var(--accent-color);
-                color: var(--contrast-color);
-            }
-
-        .pagination-list li.disabled a {
-            opacity: 0.5;
-            pointer-events: none;
-            cursor: not-allowed;
-        }
-
-    /* Responsive */
-    @@media (max-width: 992px) {
-        .journals-grid {
-            grid-template-columns: repeat(2, 1fr) !important;
-        }
-
-            .journals-grid[data-count="1"] {
-                grid-template-columns: repeat(1, minmax(320px, 380px)) !important;
-            }
-    }
-
-    @@media (max-width: 768px) {
-        .page-title h1 {
-            font-size: 2rem;
-        }
-
-        .journals-grid {
-            grid-template-columns: 1fr !important;
-        }
-
-        .journal-number h1 {
-            font-size: 3.5rem;
-        }
-
-        .journal-number p {
-            font-size: 1.2rem;
-        }
-
-        .journal-content {
-            padding: 1.5rem;
-        }
-
-        .journal-title a {
-            font-size: 1.2rem;
-        }
-
-        .section-header h2 {
-            font-size: 2rem;
-        }
-
-        .journal-cover {
-            min-height: 400px;
-            padding: 1.5rem;
-        }
-
-            .journal-cover img {
-                width: 280px;
-                height: 389.4px;
-            }
-    }
-</style>
-
-<!-- Page Header -->
-<div class="page-title dark-background" style="background-image: url(/NesdaTMP/assets/img/NesdaImg/newspg.jpg);">
-    <div class="container position-relative">
-        <h1>@ViewData["Title"]</h1>
-        <nav class="breadcrumbs">
-            <ol>
-                <li><a asp-controller="Home" asp-action="Index"> @localizer["Principal"]</a></li>
-                <li class="current">@ViewData["Title"]</li>
-            </ol>
-        </nav>
-    </div>
-</div>
-
-<!-- Journals Section -->
-<section class="journals-section">
-    <div class="container">
-        <!-- Section Header -->
-        <div class="section-header">
-            <h2>@localizer["LeMag"] <span>@localizer["Electronique"]</span></h2>
-            <p>@localizer["DernierNews"]</p>
-        </div>
-
-        @if (Model != null && Model.Items.Any())
+<div class="pv-page">
+    
+    @await Html.PartialAsync(
+        "Components/PartialHero/_PageTitle",
+        new PageTitleViewModel
         {
-            var itemCount = Model.Items.Count();
-            <div class="journals-grid" data-count="@itemCount">
-                @foreach (var post in Model.Items)
-                {
-
-                    <article class="journal-card">
-                        <a asp-controller="Ejournal" asp-action="View" asp-route-id="@post.Id">
-
-                            <div class="journal-cover">
-                                <img src="@post.CoverPicture" alt=@localizer["MagNumero"] @post.Id />
-                                <div class="journal-number">
-                                    <p> @localizer["MagNumero"]</p>
-                                    <h1>@post.Id</h1>
-                                </div>
-                            </div>
-                            <div class="journal-content">
-                                <span class="post-category">@localizer["SousDirectionCommunication"]</span>
-                                <h2 class="journal-title">
-                                    <a asp-controller="Ejournal" asp-action="View" asp-route-id="@post.Id">@localizer["MagNesda"] @localizer["MagNumero"] @post.Id </a>
-                                </h2>
-                                <div class="post-meta">
-                                    @{
-                                        var date = post.CreatedAt;
-                                        string[] months;
-                                        if (isArabic)
-                                        {
-                                            months = new[] {
-                                        "جانفي", "فيفري", "مارس", "أفريل", "ماي", "جوان",
-                                        "جويلية", "أوت", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"
-                                        };
-                                        }
-                                        else
-                                        {
-                                            months = new[] {
-                                        "January", "February", "March", "April", "May", "June",
-                                        "July", "August", "September", "October", "November", "December"
-                                        };
-                                        }
-
-
-
-                                        var formattedDate = $"{date.Day} {months[date.Month - 1]} {date.Year}";
-                                    }
-                                    <time datetime="@date.ToString("yyyy-MM-dd")">
-                                        <i class="bi bi-calendar3"></i>
-                                        @formattedDate
-                                    </time>
-                                </div>
-                            </div>
-                        </a>
-                    </article>
-                }
-            </div>
+            Title = ViewData["Title"]?.ToString() ?? string.Empty,
+            BackgroundImage = "/NesdaTMP/assets/img/NesdaImg/newspg.jpg"
         }
-        else
-        {
-            <div class="no-articles">
-                <i class="bi bi-newspaper"></i>
-                <h3 class="empty-state-title">لا توجد مجلة متاحة حالياً</h3>
-                <p>سيتم نشر المجلات قريباً</p>
-            </div>
-        }
-    </div>
-</section>
+    )
 
-<!-- Pagination Section -->
-@if (Model != null && Model.Items.Any())
-{
-    <section id="pagination-2" class="pagination-2 section">
+    <section class="journals-section">
         <div class="container">
-            @{
-                int totalPages = (int)Math.Ceiling((double)Model.TotalCount / Model.PageSize);
-                bool previousEnabled = Model.Page > 1;
-                bool nextEnabled = Model.Page < totalPages;
-            }
+            
+            <div class="section-header">
+                <h2>@messageslocalizer["LeMag"] <span>@messageslocalizer["Electronique"]</span></h2>
+                <p>@messageslocalizer["DernierNews"]</p>
+            </div>
 
-            <nav class="d-flex justify-content-center" aria-label="Page navigation">
-                <ul class="pagination-list">
-                    @* Previous Link *@
-                    <li class="@(previousEnabled ? "" : "disabled")">
-                        <a asp-action="Paged"
-                           asp-route-page="@(Model.Page - 1)"
-                           asp-route-search="@ViewBag.search"
-                           aria-label="Previous page">
-                            <i class="bi bi-arrow-right"></i>
-                            <span class="d-none d-sm-inline"> @localizer["precedent"]</span>
-                        </a>
-                    </li>
-
-                    @* Page Numbers *@
-                    @for (int i = 1; i <= totalPages; i++)
+            @if (Model != null && Model.Items.Any())
+{
+    var itemCount = Model.Items.Count();
+    
+    <div class="magazine-page">
+        <section class="magazine-section">
+            <div class="ct-container">
+                
+                <div class="ct-mag-grid journals-grid" data-count="@itemCount">
+                    @foreach (var post in Model.Items)
                     {
-                        bool isActive = i == Model.Page;
-                        <li>
-                            <a class="@(isActive ? "active" : "")"
-                               asp-action="Paged"
-                               asp-route-page="@i"
-                               asp-route-search="@ViewBag.search">@i</a>
-                        </li>
-                    }
+                        <article class="info-item journal-card">
+                            <a asp-controller="Ejournal" asp-action="View" asp-route-id="@post.Id" style="text-decoration: none; display: block;">
 
-                    @* Next Link *@
-                    <li class="@(nextEnabled ? "" : "disabled")">
-                        <a asp-action="Paged"
-                           asp-route-page="@(Model.Page + 1)"
-                           asp-route-search="@ViewBag.search"
-                           aria-label="Next page">
-                            <span class="d-none d-sm-inline"> @localizer["suivant"]  </span>
-                            <i class="bi bi-arrow-left"></i>
-                        </a>
-                    </li>
-                </ul>
-            </nav>
+                                <div class="info-header">
+                                    <h5>Magazine No. @post.Id</h5>
+                                    <div class="info-icon">
+                                        <i class="bi bi-journal-text"></i>
+                                    </div>
+                                </div>
+                                
+                                <div class="info-content journal-content">
+                                    <span class="post-category" style="color: var(--teal); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 0.5rem;">
+                                        Communication
+                                    </span>
+                                    
+                                    <h2 class="journal-title" style="font-family: var(--font-serif); font-size: 20px; color: var(--text-hi); margin: 0 0 1rem 0;">
+                                        Magazine No. @post.Id
+                                    </h2>
+                                    
+                                    <div class="intro-image journal-cover" style="margin-bottom: 1.5rem;">
+                                        <img src="@post.CoverPicture" alt="No. @post.Id" />
+                                    </div>
+                                                
+                                    <div class="post-meta" style="margin-bottom: 1.5rem;">
+                                        <time datetime="@post.CreatedAt.ToString("yyyy-MM-dd")" style="font-size: 13px; color: var(--text-dim); display: inline-flex; align-items: center; gap: 8px;">
+                                            <i class="bi bi-calendar3" style="color: var(--teal);"></i>
+                                            @post.CreatedAt.ToString("dd MMMM yyyy")
+                                        </time>
+                                    </div>
+
+                                    <div style="text-align: right;">
+                                        <span class="ct-custom-btn">
+                                            Read Issue <i class="bi bi-arrow-right"></i>
+                                        </span>
+                                    </div>
+                                </div>
+
+                            </a>
+                        </article>
+                    }
+                </div>
+
+            </div>
+        </section>
+    </div>
+}
+else
+{
+    <div class="magazine-page">
+        <section class="magazine-section">
+            <div class="ct-container">
+                <div class="cta-card no-articles">
+                    <div class="card-icon">
+                        <i class="bi bi-newspaper"></i>
+                    </div>
+                    <h3 class="empty-state-title">No magazines available</h3>
+                    <p>New high-tech editions are currently being compiled. Check back soon.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+}
         </div>
     </section>
-}
+
+    @if (Model != null && Model.Items.Any())
+    {
+        <section id="pagination-2" class="pagination-2 section">
+            <div class="container">
+                @{
+                    int totalPages = (int)Math.Ceiling((double)Model.TotalCount / Model.PageSize);
+                    bool previousEnabled = Model.Page > 1;
+                    bool nextEnabled = Model.Page < totalPages;
+                }
+
+                <nav class="d-flex justify-content-center" aria-label="Page navigation">
+                    <ul class="pagination-list">
+                        @* Previous Link *@
+                        <li class="@(previousEnabled ? "" : "disabled")">
+                            <a asp-action="Paged"
+                               asp-route-page="@(Model.Page - 1)"
+                               asp-route-search="@ViewBag.search"
+                               aria-label="Previous page">
+                                <i class="bi bi-arrow-right"></i>
+                                <span class="d-none d-sm-inline"> @messageslocalizer["precedent"]</span>
+                            </a>
+                        </li>
+
+                        @* Page Numbers *@
+                        @for (int i = 1; i <= totalPages; i++)
+                        {
+                            bool isActive = i == Model.Page;
+                            <li>
+                                <a class="@(isActive ? "active" : "")"
+                                   asp-action="Paged"
+                                   asp-route-page="@i"
+                                   asp-route-search="@ViewBag.search">@i</a>
+                            </li>
+                        }
+
+                        @* Next Link *@
+                        <li class="@(nextEnabled ? "" : "disabled")">
+                            <a asp-action="Paged"
+                               asp-route-page="@(Model.Page + 1)"
+                               asp-route-search="@ViewBag.search"
+                               aria-label="Next page">
+                                <span class="d-none d-sm-inline"> @messageslocalizer["suivant"]  </span>
+                                <i class="bi bi-arrow-left"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </section>
+    }
+</div>
 
 @section Scripts {
     <script>

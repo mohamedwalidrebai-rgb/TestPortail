@@ -1,156 +1,164 @@
-﻿
-@using System.Globalization
+﻿@using System.Globalization
 @{
-    ViewData["Title"] = messageslocalizer["Mission"];
+    ViewData["Title"] = messageslocalizer["Mission"].Value;
 }
 
-<style>
-    .custom-list {
-        list-style: none;
-        padding-right: 60px;
-        position: relative;
+@section head {
+    <link href="~/NesdaTMP/assets/css/mission.css"
+          rel="stylesheet"
+          asp-append-version="true" />
+}
+
+<!-- ================= PAGE TITLE ================= -->
+@await Html.PartialAsync(
+    "Components/PartialHero/_PageTitle",
+    new PageTitleViewModel
+    {
+        Title = ViewData["Title"]?.ToString() ?? string.Empty,
+        BackgroundImage = "/NesdaTMP/assets/img/NesdaImg/dgpg.png"
     }
+)
 
-        .custom-list li {
-            position: relative;
-            padding-right: 60px; /* Pour que le texte ne chevauche pas le rond */
-            margin-bottom: 10px;
-        }
+<!-- ================= MISSION SECTION (NEW MV TEMPLATE) ================= -->
 
-            .custom-list li::before {
-                content: "";
-                /*position: absolute;*/
-                margin-inline:8px;
-                right: -1px;
-                top: 5px;
-                width: 10px;
-                height: 10px;
-                border-radius: 50%;
-                background-color: var(--accent-color);
-            }
-</style><!-- Page Title -->
-<div class="page-title dark-background" style="background-image: url(/NesdaTMP/assets/img/NesdaImg/nesdaTitle.jpg);">
-    <div class="container position-relative">
-        <h1>@ViewData["Title"]</h1>
-        <p>@messageslocalizer["NesdaNomination"]</p>
+<section id="history" class="mv-section">
 
+    <!-- ── Decorative background ── -->
+    <div class="mv-bg-grid"    aria-hidden="true"></div>
+    <div class="mv-bg-glow-a"  aria-hidden="true"></div>
+    <div class="mv-bg-glow-b"  aria-hidden="true"></div>
+    <div class="mv-bg-lines"   aria-hidden="true"></div>
 
-        <nav class="breadcrumbs">
-            <ol>
-                <li><a asp-controller="home" asp-action="Index">@messageslocalizer["Principal"]</a></li>
-                <li class="current"> @ViewData["Title"]</li>
-            </ol>
-        </nav>
-    </div>
-</div><!-- End Page Title -->
-<!-- History Section -->
-<section id="history" class="history section">
+    <div class="mv-container">
 
-    <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <!-- ════════════════════════════
+             ROW 1 : Text + Image
+        ════════════════════════════ -->
+        <div class="mv-row-top">
 
-        <div class="row align-items-center g-5">
-            <div class="col-lg-8">
-                <div class="about-content" data-aos="fade-up" data-aos-delay="200">
-                    <h3>@ViewData["Title"]</h3>
-                    <br />
-                    <h2> @messageslocalizer["NesdaNomination"]</h2>
-                    <br />
-                    <p>
-                        @messageslocalizer["MissionP1"]
-                        
-                    </p>
-                    <br />
-                    <p>
-                        @messageslocalizer["MissionP2"]
-                       
+            <!-- LEFT : main text block -->
+            <div class="mv-text-col">
 
-                    </p>
+                <div class="mv-eyebrow">
+                    <span class="mv-dot"></span>
+                    <span>@messageslocalizer["NesdaNomination"]</span>
+                    <span class="mv-eyebrow-line"></span>
+                </div>
+
+                <h2 class="mv-subtitle">@ViewData["Title"]</h2>
+                <h1 class="mv-title">
+                    @messageslocalizer["NesdaNomination"]
+                </h1>
+
+                <p class="mv-body">
+                    @messageslocalizer["MissionP1"]
+                </p>
+
+                <p class="mv-body">
+                    @messageslocalizer["MissionP2"]
+                </p>
+
+                <!-- Mission + Vision cards (preserve original content) -->
+                <div class="mv-cards-row">
+
+                    <div class="mv-card mv-card--mission">
+                        <div class="mv-card-icon">
+                            <i class="bi bi-bullseye" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="mv-card-title">@messageslocalizer["mission1"]</h3>
+                        <p class="mv-card-body">
+                            @messageslocalizer["mission1"]
+                        </p>
+                    </div>
+
+                    <div class="mv-card mv-card--principles">
+                        <div class="mv-card-icon">
+                            <i class="bi bi-lightbulb" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="mv-card-title">@messageslocalizer["mission2"]</h3>
+                        <ul class="mv-principles-list">
+                            <li><span class="mv-pill">@messageslocalizer["mission2-1"]</span></li>
+                            <li><span class="mv-pill">@messageslocalizer["mission2-2"]</span></li>
+                            <li><span class="mv-pill">@messageslocalizer["mission2-3"]</span></li>
+                            <li><span class="mv-pill">@messageslocalizer["mission2-4"]</span></li>
+                        </ul>
+                    </div>
 
                 </div>
-                <div class="about-image" data-aos="zoom-in" data-aos-delay="300">
-                    <div class="mission-vision" data-aos="fade-up" data-aos-delay="400">
-                        <div class="mission">
-                            <h3>
-                            @localizer["mission1"]
-                            </h3>
-                            <p>
-                                @messageslocalizer["mission1"]
-                            </p>
-                        </div>
 
-                        <div class="vision">
-                            <h3> @localizer["mission2"]</h3>
-                            <ul class="custom-list">
-                                <li>
-                                    @localizer["mission2-1"]  
-                                </li>
-                                <li>
-                                    @localizer["mission2-2"]  
-                                </li>
-                                <li>
-                                    @localizer["mission2-3"]   
-                                </li>
-                                <li>
-                                    @localizer["mission2-4"]    
-                                </li>
-                            </ul>
-                        </div>
+            </div>
+
+            <!-- RIGHT : President image -->
+            <div class="mv-image-col">
+                <div class="mv-img-frame">
+                    <div class="mv-img-ring"></div>
+                    <div class="mv-img-ring ring-2"></div>
+                    <img
+                        src="/NesdaTMP/assets/img/NesdaImg/Président.png"
+                        alt="President"
+                        class="mv-img"
+                    >
+                    <div class="mv-img-corner tl" aria-hidden="true"></div>
+                    <div class="mv-img-corner tr" aria-hidden="true"></div>
+                    <div class="mv-img-corner bl" aria-hidden="true"></div>
+                    <div class="mv-img-corner br" aria-hidden="true"></div>
+                    <div class="mv-img-scan"   aria-hidden="true"></div>
+                    <div class="mv-img-badge"  aria-hidden="true">
+                        <span class="mv-img-badge-dot"></span>
+                        PRESIDENT — DZ
                     </div>
                 </div>
             </div>
 
-            <div class="col-lg-4">
-                <div class="about-image" data-aos="zoom-in" data-aos-delay="300">
-                    <img src="~/Nesdatp/assets/images/team/Président.png" alt="AlgeriaPresident" class="img-fluid rounded">
-
-                </div>
-            </div>
         </div>
 
-        <div class="row mt-5">
-            <div class="col-lg-12">
-                <div class="core-values" data-aos="fade-up" data-aos-delay="500">
-                    <h3 class="text-center mb-4"> @localizer["axesStrategique"]  </h3>
-                    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-                        <div class="col">
-                            <div class="value-card">
-                                <div class="value-icon">
-                                    <i class="bi bi-1-circle"></i>
-                                </div>
-                                <h4>@localizer["axesStrategique1"]</h4>
-                                <p>
-                                    @messageslocalizer["axesStrategiqueP1"]
-                                </p>
-                            </div>
-                        </div>
+        <!-- ════════════════════════════
+             ROW 2 : Strategic axes
+        ════════════════════════════ -->
+        <div class="mv-axes">
 
-                        <div class="col">
-                            <div class="value-card">
-                                <div class="value-icon">
-                                    <i class="bi bi-2-circle"></i>
-                                </div>
-                                <h4>@localizer["axesStrategique2"]</h4>
-                                <p>
-                                    @messageslocalizer["axesStrategiqueP2"]                                    
-                                </p>
-                            </div>
-                        </div>
-                        <div class="col">
-                            <div class="value-card">
-                                <div class="value-icon">
-                                    <i class="bi bi-3-circle"></i>
-                                </div>
-                                <h4>@localizer["axesStrategique3"]</h4>
-                                <p>
-                                    @messageslocalizer["axesStrategiqueP3"]
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="mv-axes-header">
+                <span class="mv-axes-line l" aria-hidden="true"></span>
+                <h2 class="mv-axes-title">@messageslocalizer["axesStrategique"]</h2>
+                <span class="mv-axes-line r" aria-hidden="true"></span>
             </div>
+
+            <div class="mv-axes-grid">
+
+                <article class="mv-axis-card">
+                    <div class="mv-axis-num">01</div>
+                    <div class="mv-axis-icon">
+                        <i class="bi bi-people" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="mv-axis-title">@messageslocalizer["axesStrategique1"]</h3>
+                    <p class="mv-axis-body">@messageslocalizer["axesStrategiqueP1"]</p>
+                    <div class="mv-axis-shimmer" aria-hidden="true"></div>
+                </article>
+
+                <article class="mv-axis-card">
+                    <div class="mv-axis-num">02</div>
+                    <div class="mv-axis-icon">
+                        <i class="bi bi-diagram-3" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="mv-axis-title">@messageslocalizer["axesStrategique2"]</h3>
+                    <p class="mv-axis-body">@messageslocalizer["axesStrategiqueP2"]</p>
+                    <div class="mv-axis-shimmer" aria-hidden="true"></div>
+                </article>
+
+                <article class="mv-axis-card">
+                    <div class="mv-axis-num">03</div>
+                    <div class="mv-axis-icon">
+                        <i class="bi bi-shield-check" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="mv-axis-title">@messageslocalizer["axesStrategique3"]</h3>
+                    <p class="mv-axis-body">@messageslocalizer["axesStrategiqueP3"]</p>
+                    <div class="mv-axis-shimmer" aria-hidden="true"></div>
+                </article>
+
+            </div>
+
         </div>
 
     </div>
 
-</section><!-- /History Section -->
+</section>

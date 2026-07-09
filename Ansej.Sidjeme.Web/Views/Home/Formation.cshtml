@@ -1,284 +1,281 @@
 ﻿@using System.Globalization
+@using Microsoft.Extensions.Localization
+@using Ansej.Sidjeme.Web.Models
+
+
 @{
-    ViewData["Title"] = messageslocalizer["FORMATION"];
+    // Bind the localizer explicitly to your Messages resource context
+    //var messageslocalizer = LocalizerFactory.Create("Messages", "Ansej.Sidjeme.Web");
+    ViewData["Title"] = messageslocalizer["FORMATION"]?.Value;
+    var currentLanguage = CultureInfo.CurrentCulture.Name;
+    bool isArabic = currentLanguage.StartsWith("ar");
+
+    // Construct the ViewModel data payload using your resx rules & Bootstrap Icons
+    var heroViewModel = new PageTitleViewModel2
+    {
+        ImageSrc = Url.Content("~/NesdaTMP/assets/img/NesdaImg/CDE (1).jpg"),
+        BadgeText = messageslocalizer["FORMATION"]?.Value  ,
+        EyebrowText = messageslocalizer["FORMATION"]?.Value  ,
+        Subtitle = messageslocalizer["FormationSubtitle"]?.Value ,
+        Title = messageslocalizer["FormationTitle"]?.Value ,
+        LeadText = messageslocalizer["FormationIntro"]?.Value ,
+        Pills = new List<PillItem>
+        {
+            new PillItem { 
+                Icon = "bi bi-award", 
+                Label = messageslocalizer["FormationHighlight1"]?.Value  
+            },
+            new PillItem { 
+                Icon = "bi bi-globe", 
+                Label = messageslocalizer["FormationHighlight2"]?.Value  
+            },
+            new PillItem { 
+                Icon = "bi bi-rocket-takeoff", 
+                Label = messageslocalizer["FormationHighlight3"]?.Value   
+            }
+        }
+    };
 }
 
-<style>
-    .academics .programs-content {
-        margin-bottom: 80px;
-    }
+@section head {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <link href="~/NesdaTMP/assets/css/Training.css" rel="stylesheet" asp-append-version="true" />
+    <link href="~/NesdaTMP/assets/css/hero-section2.css" rel="stylesheet" asp-append-version="true" />
+}
+@* partial view *@
+@await Html.PartialAsync("Components/PartialHero/_PageTitle",
+    new PageTitleViewModel
+    {
+        Title = @ViewData["Title"]?.ToString() ?? "",
+        BackgroundImage = "/NesdaTMP/assets/img/NesdaImg/dgpg.png"
+    })
+    
 
-        .academics .programs-content .program-item {
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-            background-color: var(--surface-color);
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
-            margin-bottom: 30px;
-        }
+ @await Html.PartialAsync("Components/PartialHero/_PageAbout2", heroViewModel)
 
-            .academics .programs-content .program-item:hover {
-                transform: translateY(-10px);
-                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
-            }
+@* Dynamic RTL support for Arabic layouts *@
+<section id="formation" class="fm-section" dir="@(isArabic ? "rtl" : "ltr")">
 
-            .academics .programs-content .program-item .program-header {
-                padding: 25px 25px 10px;
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-            }
+    <div class="fm-bg-grid" aria-hidden="true"></div>
+    <div class="fm-bg-glow-a" aria-hidden="true"></div>
+    <div class="fm-bg-glow-b" aria-hidden="true"></div>
+    <div class="fm-bg-glow-c" aria-hidden="true"></div>
+    <div class="fm-bg-lines" aria-hidden="true"></div>
 
-                .academics .programs-content .program-item .program-header .program-icon {
-                    width: 60px;
-                    height: 60px;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    border-radius: 12px;
-                    font-size: 28px;
-                }
+    <div class="fm-container">
 
-                .academics .programs-content .program-item .program-header .program-type {
-                    font-size: 13px;
-                    font-weight: 600;
-                    padding: 6px 14px;
-                    border-radius: 50px;
-                }
+       
 
-            .academics .programs-content .program-item .program-body {
-                padding: 10px 25px 20px;
-                flex-grow: 1;
-            }
+        <div class="fm-stats">
 
-                .academics .programs-content .program-item .program-body h3 {
-                    font-size: 22px;
-                    margin-bottom: 12px;
-                    color: var(--heading-color);
-                }
-
-                .academics .programs-content .program-item .program-body p {
-                    font-size: 15px;
-                    color: color-mix(in srgb, var(--default-color), transparent 20%);
-                    margin-bottom: 20px;
-                    line-height: 1.6;
-                }
-
-                .academics .programs-content .program-item .program-body .program-details {
-                    list-style: none;
-                    padding: 0;
-                    margin: 0;
-                }
-
-                    .academics .programs-content .program-item .program-body .program-details li {
-                        display: flex;
-                        align-items: center;
-                        font-size: 14px;
-                        margin-bottom: 8px;
-                        color: color-mix(in srgb, var(--heading-color), transparent 20%);
-                    }
-
-                        .academics .programs-content .program-item .program-body .program-details li i {
-                            margin-left: 8px;
-                            margin-right: 0;
-                            font-size: 16px;
-                            min-width: 20px;
-                        }
-
-            .academics .programs-content .program-item.ilo .program-header .program-icon {
-                background-color: color-mix(in srgb, #4CAF50, transparent 88%);
-                color: #4CAF50;
-            }
-
-            .academics .programs-content .program-item.ilo .program-header .program-type {
-                background-color: color-mix(in srgb, #4CAF50, transparent 85%);
-                color: #4CAF50;
-            }
-
-            .academics .programs-content .program-item.development .program-header .program-icon {
-                background-color: color-mix(in srgb, #2196F3, transparent 88%);
-                color: #2196F3;
-            }
-
-            .academics .programs-content .program-item.development .program-header .program-type {
-                background-color: color-mix(in srgb, #2196F3, transparent 85%);
-                color: #2196F3;
-            }
-
-            .academics .programs-content .program-item.thematic .program-header .program-icon {
-                background-color: color-mix(in srgb, #9C27B0, transparent 88%);
-                color: #9C27B0;
-            }
-
-            .academics .programs-content .program-item.thematic .program-header .program-type {
-                background-color: color-mix(in srgb, #9C27B0, transparent 85%);
-                color: #9C27B0;
-            }
-
-    .academics .stats-wrapper .stats-content {
-        padding-right: 30px;
-    }
-
-        .academics .stats-wrapper .stats-content .subtitle {
-            display: inline-block;
-            background-color: color-mix(in srgb, var(--accent-color), transparent 90%);
-            color: var(--accent-color);
-            padding: 8px 16px;
-            border-radius: 50px;
-            font-weight: 500;
-            margin-bottom: 20px;
-            font-size: 14px;
-        }
-
-        .academics .stats-wrapper .stats-content h2 {
-            font-size: 36px;
-            margin-bottom: 20px;
-            font-weight: 700;
-            color: var(--heading-color);
-        }
-
-        .academics .stats-wrapper .stats-content p {
-            color: color-mix(in srgb, var(--default-color), transparent 20%);
-            margin-bottom: 30px;
-            line-height: 1.7;
-        }
-</style>
-
-<!-- Page Title -->
-<div class="page-title dark-background" style="background-image: url(/NesdaTMP/assets/img/NesdaImg/cdepg.jpg); ">
-    <div class="container position-relative">
-        <h1>@ViewData["Title"]</h1>
-        <p>@messageslocalizer["NesdaNomination"]</p>
-
-
-        <nav class="breadcrumbs">
-            <ol>
-                <li><a asp-controller="home" asp-action="Index">@messageslocalizer["Principal"]</a></li>
-                <li class="current"> @ViewData["Title"]</li>
-            </ol>
-        </nav>
-    </div>
-</div><!-- End Page Title -->
-<!-- Academics Section -->
-<section id="academics" class="academics section">
-
-    <div class="container" data-aos="fade-up" data-aos-delay="100">
-        <div class="intro-wrapper">
-            <div class="row align-items-center">
-                <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right" data-aos-delay="200">
-                    <div class="intro-image">
-                        <img src="~/NesdaTMP/assets/img/NesdaImg/CDE (1).jpg" alt="NesdaCDE" class="img-fluid rounded-lg shadow">
-                        <div class="accent-shape"></div>
-                    </div>
+            <div class="fm-stat">
+                <div class="fm-stat-num">107+</div>
+                <div class="fm-stat-lbl">
+                    @messageslocalizer["TrainersLabel"]?.Value
                 </div>
-                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
-                    <div class="intro-content">
-                        <span class="subtitle">@localizer["ProgFormation"]</span>
-                        <h2>@localizer["Agence"]</h2>
-                        <p class="intro-text">
-                        @messageslocalizer["FormationIntro"]   
+            </div>
+
+            <div class="fm-stat">
+                <div class="fm-stat-num">3</div>
+                <div class="fm-stat-lbl">
+                    @messageslocalizer["ProgramsLabel"]?.Value
+                </div>
+            </div>
+
+            <div class="fm-stat">
+                <div class="fm-stat-num">48</div>
+                <div class="fm-stat-lbl">
+                    @messageslocalizer["CoverageLabel"]?.Value
+                </div>
+            </div>
+
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:2.5rem;">
+
+            <div class="fm-divider">
+                <span class="fm-divider-line l"></span>
+                <span class="fm-divider-label">
+                    @messageslocalizer["ProgrammesFormation"]?.Value
+                </span>
+                <span class="fm-divider-line r"></span>
+            </div>
+
+            <div class="fm-programs-header">
+
+                <p class="fm-programs-label">
+                    @messageslocalizer["NotreOffre"]?.Value
+                </p>
+
+                <h2 class="fm-programs-title">
+                    @messageslocalizer["ParcoursAdaptes"]?.Value
+                </h2>
+
+                <p class="fm-programs-sub">
+                    @messageslocalizer["ChoisissezProgramme"]?.Value
+                </p>
+
+            </div>
+
+            <div class="fm-programs-grid">
+
+                <div class="fm-prog-card ilo">
+                    <span class="fm-prog-wm">@messageslocalizer["ILOType"]?.Value</span>
+
+                    <div class="fm-prog-head">
+                        <div class="fm-prog-icon">
+                            <i class="bi bi-globe" aria-hidden="true"></i>
+                        </div>
+                        <p class="fm-prog-type">@messageslocalizer["ILOCardTitle"]?.Value</p>
+                    </div>
+
+                    <div>
+                        <h3 class="fm-prog-title">@messageslocalizer["ILOSessionsTitle"]?.Value</h3>
+                        <p class="fm-prog-desc">
+                            @messageslocalizer["ILOCardDesc"]?.Value
                         </p>
-                        <div class="key-highlights">
-                            <div class="highlight-item">
-                                <i class="bi bi-check-circle-fill"></i>
-                                <span> @localizer["FormationIntroP1"]</span>
-                            </div>
-                            <div class="highlight-item">
-                                <i class="bi bi-check-circle-fill"></i>
-                                <span>@localizer["FormationIntroP2"]</span>
-                            </div>
-                            <div class="highlight-item">
-                                <i class="bi bi-check-circle-fill"></i>
-                                <span>@localizer["FormationIntroP3"]</span>
-                            </div>
-                        </div>
+                        <ul class="fm-prog-list">
+                            <li>
+                                <span class="fm-prog-list-icon"><i class="bi bi-clock" aria-hidden="true"></i></span>
+                                <span class="fm-prog-list-text">@messageslocalizer["ILOLi1"]?.Value</span>
+                            </li>
+                            <li>
+                                <span class="fm-prog-list-icon"><i class="bi bi-clock" aria-hidden="true"></i></span>
+                                <span class="fm-prog-list-text">@messageslocalizer["ILOLi2"]?.Value</span>
+                            </li>
+                            <li>
+                                <span class="fm-prog-list-icon"><i class="bi bi-person-check" aria-hidden="true"></i></span>
+                                <span class="fm-prog-list-text">@messageslocalizer["ILOLi3"]?.Value</span>
+                            </li>
+                            <li>
+                                <span class="fm-prog-list-icon"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></span>
+                                <span class="fm-prog-list-text">@messageslocalizer["ILOLi4"]?.Value</span>
+                            </li>
+                        </ul>
                     </div>
+
+                    <span class="fm-prog-tag">
+                        <i class="bi bi-patch-check-fill" aria-hidden="true"></i>
+                        @messageslocalizer["InternationallyCertified"]?.Value
+                    </span>
                 </div>
+
+                <div class="fm-prog-card cde">
+                    <span class="fm-prog-wm">@messageslocalizer["CDEType"]?.Value</span>
+
+                    <div class="fm-prog-head">
+                        <div class="fm-prog-icon">
+                            <i class="bi bi-building-geom" aria-hidden="true"></i>
+                        </div>
+                        <p class="fm-prog-type">@messageslocalizer["CDECardTitle"]?.Value</p>
+                    </div>
+
+                    <div>
+                        <h3 class="fm-prog-title">@messageslocalizer["CDESessionsTitle"]?.Value</h3>
+                        <p class="fm-prog-desc">
+                            @messageslocalizer["CDECardDesc"]?.Value
+                        </p>
+                        <ul class="fm-prog-list">
+                            <li>
+                                <span class="fm-prog-list-icon"><i class="bi bi-clock" aria-hidden="true"></i></span>
+                                <span class="fm-prog-list-text">@messageslocalizer["CDELi1"]?.Value</span>
+                            </li>
+                            <li>
+                                <span class="fm-prog-list-icon"><i class="bi bi-clock" aria-hidden="true"></i></span>
+                                <span class="fm-prog-list-text">@messageslocalizer["CDELi2"]?.Value</span>
+                            </li>
+                            <li>
+                                <span class="fm-prog-list-icon"><i class="bi bi-person-check" aria-hidden="true"></i></span>
+                                <span class="fm-prog-list-text">@messageslocalizer["CDELi3"]?.Value</span>
+                            </li>
+                            <li>
+                                <span class="fm-prog-list-icon"><i class="bi bi-building" aria-hidden="true"></i></span>
+                                <span class="fm-prog-list-text">@messageslocalizer["CDELi4"]?.Value</span>
+                            </li>
+                            <li>
+                                <span class="fm-prog-list-icon"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></span>
+                                <span class="fm-prog-list-text">@messageslocalizer["CDELi5"]?.Value</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <span class="fm-prog-tag">
+                        <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+                        @messageslocalizer["NationwideNetwork"]?.Value
+                    </span>
+                </div>
+
+                <div class="fm-prog-card thema">
+                    <span class="fm-prog-wm">@messageslocalizer["THM"]?.Value</span>
+
+                    <div class="fm-prog-head">
+                        <div class="fm-prog-icon">
+                            <i class="bi bi-bookshelf" aria-hidden="true"></i>
+                        </div>
+                        <p class="fm-prog-type">@messageslocalizer["ThematicType"]?.Value</p>
+                    </div>
+
+                    <div>
+                        <h3 class="fm-prog-title">@messageslocalizer["ThematicCardTitle"]?.Value</h3>
+                        <p class="fm-prog-desc">
+                            @messageslocalizer["ThematicCardDesc"]?.Value
+                        </p>
+                        <ul class="fm-prog-list">
+                            <li>
+                                <span class="fm-prog-list-icon"><i class="bi bi-receipt" aria-hidden="true"></i></span>
+                                <span class="fm-prog-list-text">@messageslocalizer["THMLi1"]?.Value</span>
+                            </li>
+                            <li>
+                                <span class="fm-prog-list-icon"><i class="bi bi-shield-check" aria-hidden="true"></i></span>
+                                <span class="fm-prog-list-text">@messageslocalizer["THMLi2"]?.Value</span>
+                            </li>
+                            <li>
+                                <span class="fm-prog-list-icon"><i class="bi bi-flower2" aria-hidden="true"></i></span>
+                                <span class="fm-prog-list-text">@messageslocalizer["THMLi3"]?.Value</span>
+                            </li>
+                            <li>
+                                <span class="fm-prog-list-icon"><i class="bi bi-diagram-3" aria-hidden="true"></i></span>
+                                <span class="fm-prog-list-text">@messageslocalizer["THMLi4"]?.Value</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <span class="fm-prog-tag">
+                        <i class="bi bi-lightning-charge-fill" aria-hidden="true"></i>
+                        @messageslocalizer["SectorSpecific"]?.Value
+                    </span>
+                </div>
+
             </div>
+
         </div>
 
-        <!-- عنوان البرامج -->
-        <div class="section-title">
-            <h2>@localizer["FormationTitre"]</h2>
-            <p>@messageslocalizer["FormationTitre"]</p>
-        </div>
+        <div class="fm-platform">
 
-        <!-- البرامج التكوينية -->
-        <section class="programs-content">
-            <div class="row">
-                <!-- دورات منظمة العمل الدولية -->
-                <div class="col-lg-4">
-                    <div class="program-item ilo">
-                        <div class="program-header">
-                            <div class="program-icon">
-                                <i class="bi bi-globe"></i>
-                            </div>
-                            <div class="program-type">@localizer["FormationSousTitre1"]</div>
-                        </div>
-                        <div class="program-body">
-                            <h3>@localizer["FormationSousTitre1Titre"]</h3>
-                            <p>@localizer["FormationSousTitre1Text"]</p>
-                            <ul class="program-details">
-                                <li><i class="bi bi-clock"></i>@localizer["FormationSousTitre1TextP1"]</li>
-                                <li><i class="bi bi-clock"></i>@localizer["FormationSousTitre1TextP2"]</li>
-                                <li><i class="bi bi-calendar-check"></i>@localizer["FormationSousTitre1TextP3"]</li>
-                                <li><i class="bi bi-calendar-check"></i>@localizer["FormationSousTitre1TextP4"]</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
+            <div>
+                <p class="fm-plat-label">
+                    @messageslocalizer["DigitalLearning"]?.Value
+                </p>
 
-                <!-- مراكز تطوير المقاولاتية -->
-                <div class="col-lg-4">
-                    <div class="program-item development">
-                        <div class="program-header">
-                            <div class="program-icon">
-                                <i class="bi bi-building"></i>
-                            </div>
-                            <div class="program-type">@localizer["FormationSousTitre2"]</div>
-                        </div>
-                        <div class="program-body">
-                            <h3>@localizer["FormationSousTitre2Titre"]</h3>
-                            <p>@localizer["FormationSousTitre2Text"]</p>
-                            <ul class="program-details">
-                                <li><i class="bi bi-clock"></i>@localizer["FormationSousTitre1TextP1"]</li>
-                                <li><i class="bi bi-calendar-check"></i>@localizer["FormationSousTitre1TextP2"]</li>
-                                <li><i class="bi bi-calendar-check"></i>@localizer["FormationSousTitre1TextP3"]</li>
-                                <li><i class="bi bi-calendar-check"></i>@localizer["FormationSousTitre1TextP4"]</li>
-                                <li><i class="bi bi-calendar-check"></i>@localizer["FormationSousTitre1TextP5"]</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
+                <h2 class="fm-plat-title">
+                    @messageslocalizer["PlatformTitle"]?.Value
+                </h2>
 
-                <!-- الدورات الموضوعاتية -->
-                <div class="col-lg-4">
-                    <div class="program-item thematic">
-                        <div class="program-header">
-                            <div class="program-icon">
-                                <i class="bi bi-book"></i>
-                            </div>
-                            <div class="program-type">@localizer["FormationSousTitre3"]</div>
-                        </div>
-                        <div class="program-body">
-                            <h3>@localizer["FormationSousTitre3Titre"]</h3>
-                            <p>@localizer["FormationSousTitre3Text"]</p>
-                            <ul class="program-details">
-                                <li><i class="bi bi-calendar-check"></i>@localizer["FormationSousTitre3TextP1"]</li>
-                                <li><i class="bi bi-calendar-check"></i>@localizer["FormationSousTitre3TextP2"]</li>
-                                <li><i class="bi bi-calendar-check"></i>@localizer["FormationSousTitre3TextP3"]</li>
-                                <li><i class="bi bi-calendar-check"></i>@localizer["FormationSousTitre3TextP4"]</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
+                <p class="fm-plat-body">
+                    @messageslocalizer["PlatformDesc"]?.Value
+                </p>
             </div>
-        </section>
 
+            <a href="https://nesda.ufc.dz/login/index.php"
+               target="_blank"
+               class="fm-plat-btn">
+
+                <i class="bi bi-box-arrow-up-right"></i>
+                @messageslocalizer["StartLearning"]?.Value
+            </a>
+
+        </div>
 
     </div>
-
-</section><!-- /Academics Section -->
+</section>

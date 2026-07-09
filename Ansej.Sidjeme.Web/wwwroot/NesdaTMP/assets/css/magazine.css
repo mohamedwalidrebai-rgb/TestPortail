@@ -1,0 +1,369 @@
+﻿/* ═══════════════════════════════════════════════
+   NESDA — magazine.css
+   Depends on: variables.css, init.css
+   Tokens scoped to .magazine-page
+   ═══════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════
+   PAGE WRAPPER & MAIN LAYOUT
+══════════════════════════════════════════ */
+.magazine-page {
+    font-family: var(--font-sans);
+    color: var(--text-hi);
+}
+
+.magazine-section {
+    position: relative;
+    background: var(--gradient-bg);
+    padding: 5rem 0;
+    overflow: hidden;
+}
+
+    /* Background grid identical to contact style */
+    .magazine-section::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background-image: linear-gradient(var(--teal-bg) 1px, transparent 1px), linear-gradient(90deg, var(--teal-bg) 1px, transparent 1px);
+        background-size: 52px 52px;
+        mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.5) 10%, rgba(0,0,0,.5) 90%, transparent 100%);
+        -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.5) 10%, rgba(0,0,0,.5) 90%, transparent 100%);
+    }
+
+.ct-container {
+    position: relative;
+    z-index: 1;
+    width: 80%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ══════════════════════════════════════════
+   INTRODUCTION SECTION (FLEXBOX)
+══════════════════════════════════════════ */
+.intro-row {
+    margin-bottom: 4.5rem;
+}
+
+.ct-intro-flex {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.ct-intro-text-pane,
+.ct-intro-img-pane {
+    flex: 1 1 calc(50% - 20px);
+    min-width: 320px;
+    box-sizing: border-box;
+}
+
+/* Typography & Accent Titles */
+.intro-content h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(24px, 3.5vw, 36px);
+    font-weight: 700;
+    color: var(--text-hi);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+}
+
+    .intro-content h2 span {
+        position: relative;
+        color: var(--teal);
+        display: inline-block;
+    }
+
+        .intro-content h2 span::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 100%;
+            height: 2px;
+            background: var(--teal);
+            border-radius: 2px;
+            opacity: .8;
+        }
+
+.intro-content .lead {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.85;
+    text-align: justify;
+}
+
+/* Image Frames with Glowing Tech Corners */
+.intro-image {
+    position: relative;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--teal-border);
+    padding: 6px;
+    background: rgba(255, 255, 255, 0.01);
+}
+
+    .intro-image img {
+        width: 100%;
+        height: auto;
+        border-radius: var(--radius-lg);
+        display: block;
+        filter: grayscale(10%) contrast(105%);
+    }
+
+/* ══════════════════════════════════════════
+   MAGAZINE CARDS (GRID/LIST ARCHITECTURE)
+══════════════════════════════════════════ */
+.ct-mag-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+.info-item {
+    position: relative;
+    background: var(--teal-bg-card);
+    border: 1px solid var(--teal-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: border-color .3s, background .3s, transform .3s, box-shadow .3s;
+}
+
+    .info-item::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--teal-glow), transparent);
+        z-index: 2;
+    }
+
+    .info-item:hover {
+        border-color: var(--teal-border-hi);
+        background: var(--teal-bg);
+        transform: translateY(-4px);
+        box-shadow: 0 16px 40px rgba(0,0,0,.3);
+    }
+
+/* Headers */
+.info-header {
+    padding: 1.8rem 2rem 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+    .info-header h5 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--text-hi);
+        letter-spacing: .3px;
+    }
+
+/* Tech Round Icons */
+.info-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--teal-bg);
+    border: 1px solid var(--teal-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .3s, border-color .3s, transform .3s;
+    flex-shrink: 0;
+}
+
+    .info-icon i {
+        font-size: 1.2rem;
+        color: var(--teal);
+    }
+
+.info-item:hover .info-icon {
+    background: var(--teal-bg-hi);
+    border-color: var(--teal-border-hi);
+    transform: scale(1.05);
+}
+
+    .info-item:hover .info-icon i {
+        color: var(--text-hi);
+    }
+
+/* Card Inner Content */
+.info-content {
+    padding: 0 2rem 1.8rem 2rem;
+}
+
+    .info-content p {
+        margin: 0 0 1.25rem 0;
+        font-size: 13.5px;
+        color: var(--text-dim);
+        line-height: 1.75;
+        text-align: justify;
+    }
+
+    .info-content ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .info-content li {
+        font-size: 13px;
+        color: var(--text-dim);
+        line-height: 1.7;
+        margin-bottom: 0.6rem;
+        display: flex;
+        align-items: flex-start;
+    }
+
+        .info-content li::before {
+            content: "\F26E"; /* Bootstrap icon check code point or simple dot */
+            font-family: "bootstrap-icons";
+            margin-right: 10px;
+            color: var(--teal);
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+/* ══════════════════════════════════════════
+   QUOTE CARD COMPONENT
+══════════════════════════════════════════ */
+.quote-card {
+    position: relative;
+    background: var(--teal-bg-card);
+    border: 1px solid var(--teal-border);
+    border-radius: var(--radius-xl);
+    padding: 2.5rem;
+    margin: 3rem 0;
+    overflow: hidden;
+}
+
+    /* Left vertical glowing line indicator */
+    .quote-card::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 3px;
+        background: linear-gradient(180deg, transparent, var(--teal) 25%, rgba(0,180,255,.45) 75%, transparent);
+    }
+
+    .quote-card .quote-icon {
+        width: 52px;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--teal-bg);
+        border: 1px solid var(--teal-border);
+        border-radius: 50%;
+        margin-bottom: 1.5rem;
+    }
+
+        .quote-card .quote-icon i {
+            font-size: 1.2rem;
+            color: var(--teal);
+        }
+
+    .quote-card blockquote {
+        font-size: 15px;
+        line-height: 1.85;
+        text-align: justify;
+        color: var(--text-hi);
+        margin: 0 0 1.5rem 0;
+        font-style: italic;
+    }
+
+    .quote-card .author {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--text-hi);
+    }
+
+    .quote-card .author-title {
+        font-size: 12px;
+        color: var(--teal);
+        font-weight: 500;
+        margin-top: 2px;
+    }
+
+/* ══════════════════════════════════════════
+   CALL TO ACTION (CTA)
+══════════════════════════════════════════ */
+.cta-card {
+    position: relative;
+    background: var(--teal-bg-card);
+    border: 1px solid var(--teal-border);
+    border-radius: var(--radius-xl);
+    padding: 3rem 2rem;
+    text-align: center;
+    margin-top: 4.5rem;
+    overflow: hidden;
+}
+
+    .cta-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--teal-glow), transparent);
+    }
+
+    .cta-card .card-icon {
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--teal-bg);
+        border: 1px solid var(--teal-border);
+        border-radius: 50%;
+        margin: 0 auto 1.5rem;
+    }
+
+        .cta-card .card-icon i {
+            font-size: 1.5rem;
+            color: var(--teal);
+        }
+
+    .cta-card h3 {
+        margin: 0 0 1rem 0;
+        font-family: var(--font-serif);
+        font-size: clamp(20px, 2.5vw, 26px);
+        font-weight: 700;
+        color: var(--text-hi);
+    }
+
+    .cta-card p {
+        margin: 0 0 2rem 0;
+        font-size: 14px;
+        color: var(--text-dim);
+    }
+
+/* Custom High-Tech Pill Button Layout */
+.ct-custom-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: .85rem 2.2rem;
+    background: var(--teal-bg);
+    border: 1px solid rgba(65,193,186,.4);
+    border-radius: var(--radius-pill);
+    color: var(--teal);
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: .4px;
+    cursor: pointer;
+    transition: background .25s, border-color .25s, transform .2s, box-shadow .

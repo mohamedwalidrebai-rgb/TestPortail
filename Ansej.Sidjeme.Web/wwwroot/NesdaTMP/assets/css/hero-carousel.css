@@ -1,0 +1,429 @@
+/* ═══════════════════════════════════════════════
+   NESDA — hero-carousel.css
+   Depends on: init.css (reset + Montserrat)
+   Tokens scoped to .hc-section
+   ═══════════════════════════════════════════════ */
+
+.hc-section {
+    --t:      #41c1ba;
+    --t20:    rgba(65, 193, 186, 0.20);
+    --t30:    rgba(65, 193, 186, 0.30);
+    --t50:    rgba(65, 193, 186, 0.50);
+    --t70:    rgba(65, 193, 186, 0.70);
+    --dur:    0.85s;   /* slide transition duration */
+    --auto:   6000ms;  /* autoplay interval          */
+
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 560px;
+    overflow: hidden;
+    background: #060f1e;
+    font-family: 'Montserrat', sans-serif;
+    color: #e0fffe;
+}
+
+/* ════════════════════════════════════
+   PERSISTENT CHROME
+════════════════════════════════════ */
+
+/* Dark overlay on top of every slide image */
+.hc-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(6, 15, 30, 0.62);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Perspective grid */
+.hc-grid {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(65,193,186,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(65,193,186,0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+    mask-image: linear-gradient(180deg,
+        transparent 0%, rgba(0,0,0,0.4) 20%,
+        rgba(0,0,0,0.4) 80%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg,
+        transparent 0%, rgba(0,0,0,0.4) 20%,
+        rgba(0,0,0,0.4) 80%, transparent 100%);
+}
+
+/* CRT scanlines */
+.hc-scanlines {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent, transparent 3px,
+        rgba(0,0,0,0.06) 3px, rgba(0,0,0,0.06) 4px
+    );
+}
+
+/* Side vertical lines */
+.hc-vline-l,
+.hc-vline-r {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 1px;
+    z-index: 4;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent, rgba(65,193,186,0.22), transparent);
+}
+.hc-vline-l { left: 60px; }
+.hc-vline-r { right: 60px; }
+
+/* Top / bottom frame lines */
+.hc-line-top,
+.hc-line-bot {
+    position: absolute;
+    left: 0; right: 0;
+    height: 1px;
+    z-index: 4;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, var(--t30), var(--t30), transparent);
+}
+.hc-line-top { top: 22px; }
+.hc-line-bot { bottom: 22px; }
+
+/* Corner brackets */
+.hc-corner {
+    position: absolute;
+    z-index: 5;
+    width: 28px; height: 28px;
+    pointer-events: none;
+}
+.hc-corner svg { width: 100%; height: 100%; }
+.hc-corner.tl { top: 22px;    left: 22px; }
+.hc-corner.tr { top: 22px;    right: 22px;  transform: scaleX(-1); }
+.hc-corner.bl { bottom: 22px; left: 22px;   transform: scaleY(-1); }
+.hc-corner.br { bottom: 22px; right: 22px;  transform: scale(-1); }
+
+/* System badge (top right) */
+.hc-sys-badge {
+    position: absolute;
+    top: calc(70px + 16px); /* navbar height + gap */
+    right: 80px;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(65,193,186,0.5);
+    background: rgba(6,16,24,0.6);
+    padding: 4px 12px;
+    border-radius: 2px;
+    border: 1px solid rgba(65,193,186,0.15);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    pointer-events: none;
+}
+.hc-sys-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--t);
+    box-shadow: 0 0 6px rgba(65,193,186,0.9);
+    animation: hc-dot-pulse 2s ease-in-out infinite;
+    flex-shrink: 0;
+}
+@keyframes hc-dot-pulse {
+    0%, 100% { opacity: 1;   transform: scale(1); }
+    50%       { opacity: 0.3; transform: scale(0.6); }
+}
+.hc-sys-label { color: rgba(65,193,186,0.45); }
+.hc-sys-time  { color: rgba(65,193,186,0.65); font-weight: 600; }
+
+/* Bottom gradient for text legibility */
+.hc-gradient-bot {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 55%;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(to top,
+        rgba(6,15,30,0.92) 0%,
+        rgba(6,15,30,0.5)  40%,
+        transparent        100%
+    );
+}
+
+/* ════════════════════════════════════
+   SLIDE TRACK
+════════════════════════════════════ */
+.hc-track {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.hc-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transform: scale(1.06);
+    transition:
+        opacity   var(--dur) cubic-bezier(0.4, 0, 0.2, 1),
+        transform var(--dur) cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: opacity, transform;
+}
+.hc-slide.active {
+    opacity: 1;
+    transform: scale(1);
+}
+.hc-slide.prev {
+    opacity: 0;
+    transform: scale(0.96);
+}
+
+/* Invisible full-slide link (for ASP.NET routing) */
+.hc-slide-link {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: block;
+}
+
+/* Article title — hidden visually, exposed via .hc-ui */
+.hc-slide-title { display: none; }
+
+/* ════════════════════════════════════
+   UI OVERLAY (meta + nav)
+════════════════════════════════════ */
+.hc-ui {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 7;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 0 80px 52px;
+}
+
+/* ── Left : meta ── */
+.hc-meta {
+    max-width: 680px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+}
+
+/* Title rendered dynamically by JS */
+.hc-meta-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 4vw, 52px);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    margin: 0;
+    /* Animate in per slide */
+    animation: hc-title-in 0.7s cubic-bezier(0.4,0,0.2,1) both;
+}
+@keyframes hc-title-in {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.hc-meta-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    order: -1; /* always above title */
+}
+.hc-meta-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--t);
+    box-shadow: 0 0 8px rgba(65,193,186,0.9);
+    flex-shrink: 0;
+    animation: hc-dot-pulse 2s ease-in-out infinite;
+}
+.hc-meta-cat {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--t);
+    font-weight: 600;
+}
+.hc-meta-sep {
+    width: 20px; height: 1px;
+    background: var(--t30);
+    flex-shrink: 0;
+}
+.hc-meta-date {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(160,215,212,0.55);
+    font-weight: 500;
+}
+
+/* Read article button */
+.hc-read-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 26px;
+    background: rgba(65,193,186,0.12);
+    border: 1px solid rgba(65,193,186,0.4);
+    border-radius: 3px;
+    color: var(--t);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.25s, border-color 0.25s, transform 0.2s, box-shadow 0.25s;
+    align-self: flex-start;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+.hc-read-btn:hover {
+    background: rgba(65,193,186,0.22);
+    border-color: rgba(65,193,186,0.7);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(65,193,186,0.2);
+    color: var(--t);
+}
+.hc-read-btn i { font-size: 16px; transition: transform 0.2s; }
+.hc-read-btn:hover i { transform: translateX(3px); }
+
+/* ── Right : navigation ── */
+.hc-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 14px;
+    flex-shrink: 0;
+}
+
+/* Progress bar */
+.hc-progress {
+    width: 140px;
+    height: 2px;
+    background: rgba(65,193,186,0.15);
+    border-radius: 1px;
+    overflow: hidden;
+}
+.hc-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--t), rgba(0,180,255,0.7));
+    border-radius: 1px;
+    transition: width 0.1s linear;
+}
+
+/* Counter */
+.hc-counter {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+}
+.hc-counter-cur {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--t);
+    line-height: 1;
+    letter-spacing: -1px;
+}
+.hc-counter-sep {
+    font-size: 14px;
+    color: rgba(65,193,186,0.3);
+    font-weight: 300;
+}
+.hc-counter-tot {
+    font-size: 14px;
+    color: rgba(65,193,186,0.45);
+    font-weight: 500;
+}
+
+/* Prev / Next buttons */
+.hc-btns {
+    display: flex;
+    gap: 8px;
+}
+.hc-btn {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: rgba(65,193,186,0.08);
+    border: 1px solid var(--t30);
+    color: var(--t);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 19px;
+    transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+.hc-btn:hover {
+    background: rgba(65,193,186,0.18);
+    border-color: var(--t50);
+}
+.hc-btn:active { transform: scale(0.9); }
+
+/* Dot indicators */
+.hc-dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+.hc-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(65,193,186,0.25);
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.3s, width 0.3s, border-radius 0.3s;
+}
+.hc-dot.active {
+    background: var(--t);
+    width: 22px;
+    border-radius: 3px;
+    box-shadow: 0 0 8px rgba(65,193,186,0.5);
+}
+
+/* ════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════ */
+@media (max-width: 900px) {
+    .hc-ui            { padding: 0 40px 44px; }
+    .hc-vline-l       { left: 28px; }
+    .hc-vline-r       { right: 28px; }
+    .hc-sys-badge {
+        top: calc(70px + 12px);
+        right: 50px;
+    }}
+}
+
+@media (max-width: 640px) {
+    .hc-ui {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0 24px 44px;
+        gap: 1.2rem;
+    }
+    .hc-nav {
+        flex-direction: row;
+        align-items: center;
+        width: 100%;
+        justify-content: space-between;
+    }
+    .hc-progress        { width: 80px; }
+    .hc-counter-cur     { font-size: 20px; }
+    .hc-sys-badge       { display: none; }
+    .hc-vline-l,
+    .hc-vline-r         { display: none; }
+}

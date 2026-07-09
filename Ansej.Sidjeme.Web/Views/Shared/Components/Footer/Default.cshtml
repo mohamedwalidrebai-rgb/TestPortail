@@ -1,30 +1,93 @@
-﻿
 
+@* Footer component (markup only). CSS/JS loaded from _Layout. *@
 
-<div class="container d-md-flex py-4">
-   
-    @*<div class="social-links text-center text-md-right pt-3 pt-md-0">
-        @await Html.PartialAsync("_SelectLanguagePartial")
-    </div>*@
+    <!-- ══════════════════════════════════════════════════
+separation 
+══════════════════════════════════════════════════ -->
+<div class="hm-section-divider">
+    <div class="hm-sdv-line"></div>
+    <div class="hm-sdv-node"></div>
+    <div class="hm-sdv-pulse"></div>
+    <div class="hm-sdv-node"></div>
+    <div class="hm-sdv-line"></div>
 </div>
+<!-- ══════════════════════════════════════════════════
+separation 
+══════════════════════════════════════════════════ -->
 
+<footer class="footer">
 
+  <div class="footer-top">
 
-
-    <div class="container">
-        <div class="site-footer__bottom">
-            <div class="row">
-                <div class="col-xl-12">
-                    <div class="site-footer__bottom-inner">
-                        <p class="site-footer__bottom-text">
-                            © All Copyright 2025 NESDA 
-                        </p>
-                        <ul class="list-unstyled site-footer__bottom-menu">
-                            <li><a href="">Terms & Condition</a></li>
-                           
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <!-- Brand col -->
+    <div class="footer-brand">
+      <img src="~/NesdaTMP/assets/img/NesdaImg/LogoNesda.png" alt="NESDA Logo">
+      <div class="contact-info">
+        <p>Mohamed Arezki Ben Bouzid Street, El Anasser, Algiers, Algeria</p>
+        <p><strong>Contact Center :</strong> <span>0770 033 033</span></p>
+        <p><strong>E-mail :</strong> <span>contact@nesda.dz</span></p>
+      </div>
+      <div class="social-links">
+        <a href="https://x.com/NesdaDg" aria-label="Twitter/X"><i class="bi bi-twitter-x"></i></a>
+        <a href="https://www.facebook.com/Cc.nesda.dz" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+        <a href="https://www.instagram.com/nesda_dz/" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+        <a href="https://www.linkedin.com/company/nesda" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+        <a href="https://www.youtube.com/Nesda27/featured" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+        <a href="https://www.tiktok.com/nesda.dz" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+      </div>
     </div>
+
+    <!-- Agency -->
+    <div class="footer-col">
+      <h4>Agency</h4>
+      <ul>
+        <li><a href="/Home/MotDG">Word of the Director General</a></li>
+        <li><a href="/Home/Mission">Missions &amp; Vision</a></li>
+        <li><a href="/Home/Organisation">Organization</a></li>
+        <li><a href="/Home/Organigramme">Organizational Structure</a></li>
+      </ul>
+    </div>
+
+    <!-- Mechanism -->
+    <div class="footer-col">
+      <h4>Mechanism</h4>
+      <ul>
+        <li><a href="/Home/Formation">Training</a></li>
+        <li><a href="/Home/Accompagnement">Accompaniment</a></li>
+        <li><a href="/Home/Financement">Funding</a></li>
+        <li><a href="/Home/Activite">Activity</a></li>
+        <li><a href="/Home/FCMG">Guarantee Fund FCMG</a></li>
+        <li><a href="/Home/Avantage">Privileges</a></li>
+        <li><a href="/Home/legislativeTexts">Legal Texts</a></li>
+      </ul>
+    </div>
+
+    <!-- Digital Services -->
+    <div class="footer-col">
+      <h4>Digital Services</h4>
+      <ul>
+        <li><a href="/Home/RegistrationCDE">CDE Registration</a></li>
+        <li><a href="/Home/InscriptionDispositif">Mechanism Registration</a></li>
+        <li><a href="/Home/InscriptionCNRC">CNRC Registration</a></li>
+        <li><a href="/Home/InscriptionMPDZ">Public Procurement Portal</a></li>
+      </ul>
+    </div>
+
+    <!-- Programs -->
+    <div class="footer-col">
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="/Home/NesdaExtension">NESDA Expansion</a></li>
+        <li><a href="/Home/Impact70">Impact 70</a></li>
+        <li><a href="/Home/SousTraitance">Subcontracting</a></li>
+        <li><a href="/Home/Partenariat">Partnerships</a></li>
+        <li><a href="/Home/Cooperation">Cooperation</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © Copyright <strong>NESDA</strong> — All Rights Reserved 2025
+  </div>
+</footer>

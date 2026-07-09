@@ -1,357 +1,197 @@
-﻿
-@using System.Globalization
-@{
-    ViewData["Title"] = messageslocalizer["Politique"];
+﻿@{
+    ViewData["Title"] = messageslocalizer["PrivacyTitle"]?.Value ?? "Personal Data and Cookie Policy";
 }
 
-<style>
+@section head{
+    <link href="~/NesdaTMP/assets/css/privacy.css" asp-append-version="true" rel="stylesheet">
+    <link href="~/NesdaTMP/assets/css/init.css" asp-append-version="true" rel="stylesheet">
+    <link href="~/NesdaTMP/assets/css/variables.css" asp-append-version="true" rel="stylesheet">
+    <link href="~/NesdaTMP/assets/css/hero-section2.css" rel="stylesheet" asp-append-version="true" />
 
+}
 
-    .privacy {
-        font-size: 1rem;
-        line-height: 1.7;
-    }
-
-        .privacy .privacy-header {
-            margin-bottom: 60px;
-            text-align: center;
-            border-bottom: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
-            padding-bottom: 40px;
+<div class="pv-page">
+    
+    <!-- ── COMPONENT 1: MASTER PAGE HERO TITLE ── -->
+    @await Html.PartialAsync(
+        "Components/PartialHero/_PageTitle",
+        new PageTitleViewModel
+        {
+            Title = ViewData["Title"]?.ToString() ?? string.Empty,
+            BackgroundImage = "/NesdaTMP/assets/img/NesdaImg/cooperation.png"
         }
+    )
 
-            .privacy .privacy-header .header-content {
-                max-width: 800px;
-                margin: 0 auto;
+    <!-- ── COMPONENT 2: INTERMEDIATE INTRO DISPLAY ── -->
+    @await Html.PartialAsync(
+        "Components/PartialHero/_PageAbout2",
+        new Ansej.Sidjeme.Web.Models.PageTitleViewModel2
+        {
+            ImageSrc    = "~/NesdaTMP/assets/img/NesdaImg/aide.png",
+            BadgeText   = messageslocalizer["PrivacyBadge"]?.Value ?? "Compliance",
+            EyebrowText = messageslocalizer["PrivacyEyebrow"]?.Value ?? "Law 18-07 Protection Desk",
+            Subtitle    = "NESDA",
+            Title       = messageslocalizer["PrivacySubHeroTitle"]?.Value ?? "Data Regulatory Framework",
+            LeadText    = messageslocalizer["PrivacyIntro"]?.Value ?? "Protecting your personal data is an absolute commitment to us. This policy aims to inform you clearly and transparently about how your personal data is collected and processed by the National Entrepreneurship Support and Development Agency (NESDA).",
+
+            Pills = new List<Ansej.Sidjeme.Web.Models.PillItem> 
+            {
+                new() { Icon = "bi bi-shield-check", Label = messageslocalizer["PrivacyPill_Security"]?.Value ?? "Data Integrity" },
+                new() { Icon = "bi bi-eye",          Label = messageslocalizer["PrivacyPill_Transparency"]?.Value ?? "Transparency" },
+                new() { Icon = "bi bi-journal-text", Label = messageslocalizer["PrivacyPill_Law"]?.Value ?? "Legal Compliance" }
             }
-
-                .privacy .privacy-header .header-content .last-updated {
-                    font-size: 0.95rem;
-                    color: color-mix(in srgb, var(--default-color), transparent 40%);
-                    margin-bottom: 20px;
-                }
-
-                .privacy .privacy-header .header-content h1 {
-                    font-size: 2.8rem;
-                    color: var(--heading-color);
-                    margin-bottom: 20px;
-                    font-weight: 600;
-                }
-
-                .privacy .privacy-header .header-content .intro-text {
-                    font-size: 1.2rem;
-                    color: color-mix(in srgb, var(--default-color), transparent 20%);
-                    line-height: 1.6;
-                }
-
-        .privacy .privacy-content {
-            max-width: 800px;
-            margin: 0 auto 60px;
         }
+    )
 
-            .privacy .privacy-content .content-section {
-                margin-bottom: 50px;
-            }
+    <!-- ── MAIN LAID CONTENT CARD CONTAINER ── -->
+    <main class="pv-main-content">
+        <div class="container">
+            <div class="content-card-wrapper">
+                
+                <!-- Section 1 -->
+                <div class="content-section">
+                    <h2>1. Introduction and Commitment</h2>
+                    <p>
+                        As part of its activities, the National Entrepreneurship Support and Development Agency (NESDA), hereinafter referred to as "NESDA," collects, processes, and stores personal data. The protection of this data is an absolute obligation for all NESDA employees, in full compliance with the provisions of Law No. 18-07 of June 10, 2018, concerning the protection of natural persons with regard to the processing of personal data.
+                    </p>
+                    <p>
+                        NESDA, whose registered office is located at 8, Arezki Ben Bouzid Street – El Anasser, Algiers, acts as the data processor for data collected via its website.
+                    </p>
+                </div>
 
-                .privacy .privacy-content .content-section:last-child {
-                    margin-bottom: 0;
-                }
+                <!-- Section 2 -->
+                <div class="content-section">
+                    <h2>2. Policy Approval and Acceptance</h2>
+                    <p>
+                        By using the website “www.nesda.dz” and the links available on it, you acknowledge that you have read and understood this policy and agree to the collection, processing, use and storage of your information in accordance with the methods described below, in compliance with the provisions of Law No. 18-07 dated 25 Ramadan 1439 corresponding to 10 June 2018 relating to the protection of natural persons in the field of processing of personal data.
+                    </p>
+                </div>
 
-                .privacy .privacy-content .content-section h2 {
-                    font-size: 1.8rem;
-                    color: var(--heading-color);
-                    margin-bottom: 25px;
-                    font-weight: 600;
-                }
+                <!-- Section 3 -->
+                <div class="content-section">
+                    <h2>3. Principles of Personal Data Protection</h2>
+                    <p>
+                        NESDA is committed to respecting all fundamental principles relating to the protection of personal data in accordance with applicable legislation, in particular with regard to the following:
+                    </p>
+                    <ul class="pv-list">
+                        <li>The legitimacy, integrity, and transparency of the process</li>
+                        <li>Defining and limiting the purposes of treatment</li>
+                        <li>Reducing the data collected</li>
+                        <li>Data accuracy and regular updates</li>
+                        <li>Determining the data retention period</li>
+                        <li>Data integrity and confidentiality, including processing security</li>
+                        <li>Respecting the rights of the individuals concerned</li>
+                    </ul>
+                </div>
 
-                .privacy .privacy-content .content-section h3 {
-                    font-size: 1.4rem;
-                    color: var(--heading-color);
-                    margin: 30px 0 20px;
-                    font-weight: 500;
-                }
+                <!-- Section 4 -->
+                <div class="content-section">
+                    <h2>4. Categories of Personal Data Collected</h2>
+                    <p>
+                        When you use NESDA services and its website, the following categories of personal data may be collected:
+                    </p>
 
-                .privacy .privacy-content .content-section p {
-                    margin-bottom: 20px;
-                }
+                    <h3>Identification data</h3>
+                    <p>Name, Surname, Nickname, Date of Birth, National Identification Number (NIN), Bank Account Number (RIB) / Postal Current Account Number (CCP), Social Security Number.</p>
 
-                    .privacy .privacy-content .content-section p:last-child {
-                        margin-bottom: 0;
-                    }
+                    <h3>Contact information</h3>
+                    <p>Landline or mobile phone number, postal address, email address.</p>
 
-                .privacy .privacy-content .content-section ul {
-                    list-style: none;
-                    padding: 0;
-                    margin: 0 0 20px;
-                }
+                    <h3>Data on banking operations and transactions</h3>
+                    <p>The nature of the transactions, the date, details of the card payments, transfers, deductions, amount, and statement.</p>
 
-                    .privacy .privacy-content .content-section ul li {
-                        position: relative;
-                        padding-right: 25px;
-                        margin-bottom: 12px;
-                    }
+                    <h3>Technical contact information</h3>
+                    <p>Your authentication IDs and data in your connected spaces, login logs, cookies and other tracking tools, website browsing data (IP address, browser type, pages visited, etc.).</p>
+                </div>
 
-                        .privacy .privacy-content .content-section ul li:last-child {
-                            margin-bottom: 0;
-                        }
+                <!-- Section 5 -->
+                <div class="content-section">
+                    <h2>5. Purposes of Processing Personal Data</h2>
+                    <p>NESDA processes personal data collected in order to fulfill its tasks and within one or more of the following purposes:</p>
+                    <ul class="pv-list">
+                        <li>Compliance with legal and regulatory obligations;</li>
+                        <li>Training, support, establishment and promotion of micro-enterprises;</li>
+                        <li>Account management and relationship with promoters and partners;</li>
+                        <li>Risk assessment and management;</li>
+                        <li>Preventing, detecting, and investigating cases of non-payment and fraud;</li>
+                        <li>Acquisition;</li>
+                        <li>Recruitment and Personnel Management;</li>
+                        <li>Providing advice and information;</li>
+                        <li>Information systems, people, and property security;</li>
+                        <li>Saving and archiving information;</li>
+                        <li>Proper operation of the information system;</li>
+                        <li>Collaboration with NESDA partners;</li>
+                    </ul>
+                </div>
 
-                        .privacy .privacy-content .content-section ul li::before {
-                            content: "•";
-                            /*position: absolute;*/
-                            margin-inline:8px;
-                            right: 8px;
-                            color: var(--accent-color);
-                        }
+                <!-- Section 6 -->
+                <div class="content-section">
+                    <h2>6. Cookies</h2>
+                    <p>The website “www.nesda.dz” uses cookies and other tracking technologies to improve user experience, personalize content, and analyze website traffic.</p>
+                    
+                    <h3>Types of cookies used</h3>
+                    <ul class="pv-list">
+                        <li><strong>Necessary cookies:</strong> These are essential for the proper functioning of the website and enable you to use its basic functions.</li>
+                        <li><strong>Analytical cookies:</strong> These collect information about how visitors use our website.</li>
+                        <li><strong>Functional cookies:</strong> These allow the website to remember your choices and preferences.</li>
+                        <li><strong>Advertising cookies:</strong> Used to show you more relevant ads.</li>
+                    </ul>
+                </div>
 
-        .privacy .privacy-contact {
-            max-width: 800px;
-            margin: 0 auto;
-            padding-top: 40px;
-            border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
-        }
+                <!-- Section 7 -->
+                <div class="content-section">
+                    <h2>7. Rights of the Persons Concerned</h2>
+                    <p>According to Law No. 18-07 on the Protection of Personal Data, you have the following rights with regard to your personal data:</p>
+                    <ul class="pv-list">
+                        <li><strong>Right of access:</strong> To obtain confirmation of whether personal data relating to you is being processed</li>
+                        <li><strong>Right of rectification:</strong> Request to correct inaccurate or incomplete personal data</li>
+                        <li><strong>Right of erasure:</strong> Requesting the erasure of your personal data in certain cases</li>
+                        <li><strong>Right to restrict processing:</strong> Request to restrict the processing of your data under certain circumstances</li>
+                        <li><strong>Right to object:</strong> To object to the processing of your data for legitimate reasons</li>
+                        <li><strong>Right to data portability:</strong> To obtain your data in a structured and machine-readable format</li>
+                        <li><strong>Right to withdraw consent:</strong> You can withdraw your consent at any time when the processing is based on that consent.</li>
+                    </ul>
+                </div>
 
-            .privacy .privacy-contact h2 {
-                font-size: 1.8rem;
-                color: var(--heading-color);
-                margin-bottom: 20px;
-                font-weight: 600;
-            }
+                <!-- Section 8 -->
+                <div class="content-section">
+                    <h2>8. Personal Data Security</h2>
+                    <p>NESDA takes appropriate technical and organizational measures to ensure a level of security commensurate with the risks, in order to protect your personal data from destruction, loss, alteration or unauthorized disclosure.</p>
+                    <p>These measures include the use of anonymization and data encryption techniques, ensuring the confidentiality and integrity of processing systems, data recovery procedures, as well as strict confidentiality clauses for employees.</p>
+                </div>
 
-            .privacy .privacy-contact p {
-                margin-bottom: 20px;
-            }
+                <!-- Section 9 -->
+                <div class="content-section">
+                    <h2>9. Data Retention Period</h2>
+                    <p>NESDA retains your personal data only for the time necessary for the purposes for which it was collected and processed, in accordance with applicable legal and regulatory obligations. The retention period is determined based on the purposes of processing, operational constraints, and legal limitation periods.</p>
+                </div>
 
-            .privacy .privacy-contact .contact-details {
-                background-color: var(--surface-color);
-                padding: 25px;
-                border-radius: 10px;
-                justify-items: center;
-            }
+                <!-- ── CONTACT DETAILS PANEL ── -->
+                <div class="pv-contact-card">
+                    <h2>Contact</h2>
+                    <p>For any questions regarding our current privacy and cookie policy, or to exercise your rights, you can contact NESDA:</p>
+                    
+                    <div class="contact-grid">
+                        <div class="contact-item">
+                            <span>Organization</span>
+                            <strong>NESDA</strong>
+                        </div>
+                        <div class="contact-item">
+                            <span>Address</span>
+                            <strong>Mohamed Arezki Ben Bouzid Street, El Anasser, Algiers, Algeria</strong>
+                        </div>
+                        <div class="contact-item">
+                            <span>Official E-mail</span>
+                            <a href="mailto:dpo@nesda.dz">dpo@nesda.dz</a>
+                        </div>
+                        <div class="contact-item">
+                            <span>Web Platform</span>
+                            <a href="https://www.nesda.dz" target="_blank">www.nesda.dz</a>
+                        </div>
+                    </div>
+                </div>
 
-                .privacy .privacy-contact .contact-details p {
-                    margin-bottom: 10px;
-                }
-
-                    .privacy .privacy-contact .contact-details p:last-child {
-                        margin-bottom: 0;
-                    }
-
-                    .privacy .privacy-contact .contact-details p strong {
-                        color: var(--heading-color);
-                        font-weight: 600;
-                    }
-
-    @@media print {
-        .privacy {
-            font-size: 12pt;
-            line-height: 1.5;
-        }
-
-            .privacy .privacy-header {
-                text-align: left;
-                border-bottom: 1pt solid #000;
-                padding-bottom: 20pt;
-                margin-bottom: 30pt;
-            }
-
-            .privacy h1 {
-                font-size: 24pt;
-            }
-
-            .privacy h2 {
-                font-size: 18pt;
-                page-break-after: avoid;
-            }
-
-            .privacy h3 {
-                font-size: 14pt;
-                page-break-after: avoid;
-            }
-
-            .privacy p,
-            .privacy ul {
-                page-break-inside: avoid;
-            }
-
-            .privacy .contact-details {
-                border: 1pt solid #000;
-                padding: 15pt;
-            }
-    }
-
-    @@media (max-width: 767px) {
-        .privacy .privacy-header {
-            margin-bottom: 40px;
-            padding-bottom: 30px;
-        }
-
-            .privacy .privacy-header .header-content h1 {
-                font-size: 2.2rem;
-            }
-
-            .privacy .privacy-header .header-content .intro-text {
-                font-size: 1.1rem;
-            }
-
-        .privacy .privacy-content .content-section {
-            margin-bottom: 40px;
-        }
-
-            .privacy .privacy-content .content-section h2 {
-                font-size: 1.6rem;
-            }
-
-            .privacy .privacy-content .content-section h3 {
-                font-size: 1.3rem;
-            }
-    }
-</style>
-
-
-<div class="page-title dark-background" style="background-image: url(/NesdaTMP/assets/img/NesdaImg/nesdaTitle.jpg);">
-    <div class="container position-relative">
-        <h1>@ViewData["Title"]</h1>
-        <p>@messageslocalizer["NesdaNomination"]</p>
-
-
-        <nav class="breadcrumbs">
-            <ol>
-                <li><a asp-controller="home" asp-action="Index">@messageslocalizer["Principal"]</a></li>
-                <li class="current"> @ViewData["Title"]</li>
-            </ol>
-        </nav>
-    </div>
-</div><!-- End Page Title -->
-
-
-<section class="privacy">
-    <div class="privacy-header">
-        <div class="header-content">
-            <div class="last-updated">@localizer["PolitiqueUpdate"] </div>
-            <h1>@localizer["PolitiqueTitre"]</h1>
-            <div class="intro-text">
-                @localizer["PolitiqueText"]
             </div>
         </div>
-    </div>
-
-    <div class="privacy-content">
-        <div class="content-section">
-            <h2>@localizer["PolitiqueTitre1"]</h2>
-            <p>
-                @localizer["PolitiqueTitre1P1"]
-            </p>
-            <p>
-                @localizer["PolitiqueTitre1P2"]
-            </p>
-        </div>
-
-        <div class="content-section">
-            <h2>@localizer["PolitiqueTitre2"] </h2>
-            <p>@localizer["PolitiqueTitre2P"] </p>
-        </div>
-
-        <div class="content-section">
-            <h2>@localizer["PolitiqueTitre3"]</h2>
-            <p>
-                @localizer["PolitiqueTitre3Text"]
-            </p>
-            <ul>
-                <li>@localizer["PolitiqueTitre3P1"]</li>
-                <li>@localizer["PolitiqueTitre3P2"]</li>
-                <li>@localizer["PolitiqueTitre3P3"]</li>
-                <li>@localizer["PolitiqueTitre3P4"]</li>
-                <li>@localizer["PolitiqueTitre3P5"]</li>
-                <li>@localizer["PolitiqueTitre3P6"]</li>
-                <li>@localizer["PolitiqueTitre3P7"]</li>
-            </ul>
-        </div>
-
-        <div class="content-section">
-            <h2>@localizer["PolitiqueTitre4"]</h2>
-            <p>
-                @localizer["PolitiqueTitre4Text"]
-        </p>
-
-        <h3>@localizer["PolitiqueTitre4P1"]</h3>
-        <p>
-            @localizer["PolitiqueTitre4P1Text"]
-        </p>
-
-        <h3>@localizer["PolitiqueTitre4P2"]</h3>
-        <p>@localizer["PolitiqueTitre4P2Text"]</p>
-
-        <h3>@localizer["PolitiqueTitre4P3"]</h3>
-        <p>@localizer["PolitiqueTitre4P3Text"]</p>
-
-        <h3>@localizer["PolitiqueTitre4P4"]</h3>
-        <p>@localizer["PolitiqueTitre4P4Text"]</p>
-    </div>
-
-    <div class="content-section">
-        <h2>@localizer["PolitiqueTitre5"] </h2>
-        <p>@localizer["PolitiqueTitre5Text"]</p>
-        <ul>
-            <li>@localizer["PolitiqueTitre5P1"]</li>
-            <li>@localizer["PolitiqueTitre5P2"]</li>
-            <li>@localizer["PolitiqueTitre5P3"]</li>
-            <li>@localizer["PolitiqueTitre5P4"]</li>
-            <li>@localizer["PolitiqueTitre5P5"]</li>
-            <li>@localizer["PolitiqueTitre5P6"]</li>
-            <li>@localizer["PolitiqueTitre5P7"]</li>
-            <li>@localizer["PolitiqueTitre5P8"]</li>
-            <li>@localizer["PolitiqueTitre5P9"]</li>
-            <li>@localizer["PolitiqueTitre5P10"]</li>
-            <li>@localizer["PolitiqueTitre5P11"]</li>
-            <li>@localizer["PolitiqueTitre5P12"]</li>
-        </ul>
-    </div>
-
-    <div class="content-section">
-        <h2>@localizer["PolitiqueTitre6"]</h2>
-        <p>@localizer["PolitiqueTitre6Text"]</p>
-        <h3>@localizer["PolitiqueTitre6ST"]</h3>
-        <ul>
-            <li><strong>@localizer["PolitiqueTitre6ST11"]</strong>@localizer["PolitiqueTitre6ST12"] </li>
-            <li><strong>@localizer["PolitiqueTitre6ST21"]</strong>@localizer["PolitiqueTitre6ST22"] </li>
-            <li><strong>@localizer["PolitiqueTitre6ST31"]</strong>@localizer["PolitiqueTitre6ST32"]</li>
-            <li><strong>@localizer["PolitiqueTitre6ST41"]</strong>@localizer["PolitiqueTitre6ST42"] </li>
-        </ul>
-    </div>
-
-    <div class="content-section">
-        <h2>@localizer["PolitiqueTitre7"]</h2>
-        <p>@localizer["PolitiqueTitre7Text"]</p>
-        <ul>
-            <li><strong>@localizer["PolitiqueTitre7TextP11"]</strong>@localizer["PolitiqueTitre7TextP12"] </li>
-            <li><strong>@localizer["PolitiqueTitre7TextP21"]</strong>@localizer["PolitiqueTitre7TextP22"] </li>
-            <li><strong>@localizer["PolitiqueTitre7TextP31"]</strong>@localizer["PolitiqueTitre7TextP32"] </li>
-            <li><strong>@localizer["PolitiqueTitre7TextP41"]</strong>@localizer["PolitiqueTitre7TextP42"] </li>
-            <li><strong>@localizer["PolitiqueTitre7TextP51"]</strong>@localizer["PolitiqueTitre7TextP52"] </li>
-            <li><strong>@localizer["PolitiqueTitre7TextP61"]</strong>@localizer["PolitiqueTitre7TextP62"] </li>
-            <li><strong>@localizer["PolitiqueTitre7TextP71"]</strong>@localizer["PolitiqueTitre7TextP72"] </li>
-        </ul>
-    </div>
-
-    <div class="content-section">
-        <h2>@localizer["PolitiqueTitre8"]</h2>
-        <p>@localizer["PolitiqueTitre8P1"]  </p>
-        <p>@localizer["PolitiqueTitre8P2"]</p>
-    </div>
-
-    <div class="content-section">
-        <h2>@localizer["PolitiqueTitre9"]</h2>
-        <p>@localizer["PolitiqueTitre9Text"]</p>
-    </div>
+    </main>
 </div>
-
-<div class="privacy-contact">
-    <h2>@localizer["PolitiqueTitre10"]</h2>
-    <p>@localizer["PolitiqueTitre10Text"]</p>
-    <div class="contact-details">
-        <p><strong>@localizer["AgenceNesda"]</strong></p>
-        <p><strong>@localizer["Adresse"]</strong> @localizer["AdresseDG"]</p>
-        <p><strong>@localizer["Email"]:</strong> dpo@nesda.dz</p>
-        <p><strong>@localizer["Site"]</strong> www.nesda.dz</p>
-    </div>
-</div>
-</section>

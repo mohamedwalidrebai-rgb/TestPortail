@@ -1,4 +1,4 @@
-﻿@inject SignInManager<User> SignInManager
+@inject SignInManager<User> SignInManager
 @inject IStringLocalizer<Menu> menuLocalizer
 
 
@@ -20,41 +20,44 @@
 
 }
 
-<header id="header" class="header d-flex align-items-center fixed-top">
-    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+<header id="header">
+    <div class="nav-container">
 
-        <!-- Logo -->
-        <a asp-controller="Home" asp-action="Index" class="logo d-flex align-items-center">
-            <img src="~/NesdaTMP/assets/img/NesdaImg/LogoNesda.png" />
+        <!-- LOGO -->
+        <a asp-controller="Home" asp-action="Index" class="logo">
+            <img src="~/NesdaTMP/assets/img/NesdaImg/LogoNesda.png" alt="NESDA Logo">
         </a>
 
-        <!-- Menu intégré dans la structure NiceSchool -->
-        <nav id="navmenu" class="navmenu">
+        <!-- NAVIGATION -->
+        <nav id="navmenu">
             <ul>
+
                 <li class="dropdown">
-                    <a asp-controller="Home" asp-action="Index">
-                        <span>@menuLocalizer["Principal"]</span>
-
+                    <a asp-controller="Home" asp-action="Index" class="wd">
+                        @menuLocalizer["Principal"]
                     </a>
-
                 </li>
+
                 <li class="dropdown">
-                    <a href="#">
-                        <span>@menuLocalizer["Agence"]</span>
-                        <i class="bi bi-chevron-down toggle-dropdown"></i>
+                    <a href="#" class="wd">
+                        @menuLocalizer["Agence"]
+                        <i class="bi bi-chevron-down"></i>
                     </a>
+
                     <ul>
-                        @*<li><a asp-controller="Home" asp-action="Apropos">@menuLocalizer["Apropos"]</a></li>*@
                         <li><a asp-controller="Home" asp-action="MotDG">@menuLocalizer["MotDG"]</a></li>
                         <li><a asp-controller="Home" asp-action="Mission">@menuLocalizer["Missions"]</a></li>
                         <li><a asp-controller="Home" asp-action="Organisation">@menuLocalizer["Organisation"]</a></li>
                         <li><a asp-controller="Home" asp-action="Organigramme">@menuLocalizer["Organigramme"]</a></li>
-                        @*<li><a>@menuLocalizer["Chiffres"]</a></li>*@
                     </ul>
                 </li>
 
                 <li class="dropdown">
-                    <a href="#"><span>@menuLocalizer["Dispositif"]</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                    <a href="#" class="wd">
+                        @menuLocalizer["Dispositif"]
+                        <i class="bi bi-chevron-down"></i>
+                    </a>
+
                     <ul>
                         <li><a asp-controller="Home" asp-action="Formation">@menuLocalizer["Formation"]</a></li>
                         <li><a asp-controller="Home" asp-action="Accompagnement">@menuLocalizer["Accompagnement"]</a></li>
@@ -67,73 +70,94 @@
                 </li>
 
                 <li class="dropdown">
-                    <a href="#"><span>@menuLocalizer["ServicesDigitaux"]</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                    <a href="#" class="wd">
+                        @menuLocalizer["ServicesDigitaux"]
+                        <i class="bi bi-chevron-down"></i>
+                    </a>
+
                     <ul>
                         <li><a asp-controller="Home" asp-action="RegistrationCDE">@menuLocalizer["InscriptionsCDE"]</a></li>
                         <li><a asp-controller="Home" asp-action="InscriptionDispositif">@menuLocalizer["InscriptionDispositif"]</a></li>
-                        @*<li><a asp-controller="Home" asp-action="">@menuLocalizer["Inscriptionsous-traitance"]</a></li>*@
                         <li><a asp-controller="Home" asp-action="InscriptionCNRC">@menuLocalizer["InscriptionCNRC"]</a></li>
                         <li><a asp-controller="Home" asp-action="InscriptionMPDZ">@menuLocalizer["InscriptionportailMP"]</a></li>
                     </ul>
                 </li>
 
                 <li class="dropdown">
-                    <a href="#"><span>@menuLocalizer["Programmes"]</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                    <a href="#" class="wd">
+                        @menuLocalizer["Programmes"]
+                        <i class="bi bi-chevron-down"></i>
+                    </a>
+
                     <ul>
                         <li><a asp-controller="Home" asp-action="NesdaExtension">@menuLocalizer["NesdaExtension"]</a></li>
                         <li><a asp-controller="Home" asp-action="Impact70">Impact 70</a></li>
                         <li><a asp-controller="Home" asp-action="SousTraitance">@menuLocalizer["NesdaSous-Traitance"]</a></li>
                         <li><a asp-controller="Home" asp-action="Partenariat">@menuLocalizer["Partenariats"]</a></li>
                         <li><a asp-controller="Home" asp-action="Cooperation">@menuLocalizer["Coopérations"]</a></li>
-                        <li><a asp-controller="Home" asp-action="DeclarationHonneurMI">@menuLocalizer["DeclarationHonneurMI"]   </a></li>
-
-
-                        @*@{ if(directeur)
-                       {
-                           <li><a asp-controller="DeclarationHonneurMI" asp-action="Index">قائمةالتصريحات</a></li>
-                       }
-                    }*@
+                        <li><a asp-controller="Home" asp-action="DeclarationHonneurMI">@menuLocalizer["DeclarationHonneurMI"]</a></li>
                     </ul>
                 </li>
 
                 <li class="dropdown">
-                    <a asp-controller="Ejournal" asp-action="Index">
-                        <span>@menuLocalizer["EJournal"]</span>
+                    <a asp-controller="Ejournal" asp-action="Index" class="wd">
+                        @menuLocalizer["EJournal"]
+                    </a>
+                </li>
 
+                <li class="dropdown">
+                    <a href="#" class="wd">
+                        @menuLocalizer["Annonces"]
+                        <i class="bi bi-chevron-down"></i>
                     </a>
 
-                </li>
-
-                <li class="dropdown">
-                    <a href="#"><span>@menuLocalizer["Annonces"]</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
                     <ul>
-                        <li><a asp-action="Index" asp-controller="Consultation">@menuLocalizer["Consultations"]</a></li>
-                        <li><a asp-action="Paged" asp-controller="Article">@menuLocalizer["Actualités"]</a></li>
-                        @*<li><a>@menuLocalizer["SuccessStories"]</a></li>
-                    <li><a>@menuLocalizer["Médiathèque"]</a></li>*@
+                        <li><a asp-controller="Consultation" asp-action="Index">@menuLocalizer["Consultations"]</a></li>
+                        <li><a asp-controller="Article" asp-action="Paged">@menuLocalizer["Actualités"]</a></li>
                     </ul>
                 </li>
 
                 <li class="dropdown">
-                    <a href="#"><span>@menuLocalizer["Contact"]</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                    <a href="#" class="wd">
+                        @menuLocalizer["Contact"]
+                        <i class="bi bi-chevron-down"></i>
+                    </a>
+
                     <ul>
-                        <li><a asp-action="Index" asp-controller="Contactus">@menuLocalizer["ContactDGAWAntennes"]</a></li>
-                        @*<li><a>@menuLocalizer["Doléances"]</a></li>
-                    <li><a>@menuLocalizer["QuestionnaireQualité"]</a></li>*@
-                        <li><a asp-action="Privacy" asp-controller="Home">@menuLocalizer["Politique"]</a></li>
+                        <li><a asp-controller="ContactUs" asp-action="Index">@menuLocalizer["ContactDGAWAntennes"]</a></li>
+                        <li><a asp-controller="Home" asp-action="Privacy">@menuLocalizer["Politique"]</a></li>
                     </ul>
                 </li>
-                <li>
-                    @await Html.PartialAsync("_SelectLanguagePartial")
-                </li>
 
-                <li>
-                    @await Html.PartialAsync("_LoginPartial")
-                </li>
             </ul>
-          
-            <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
         </nav>
-    </div>
-</header>
 
+        <!-- RIGHT SIDE -->
+               <!-- RIGHT: LANGUAGE -->
+       <div class="language">
+    <div class="lang-dropdown">
+
+        <!-- Selected -->
+        <div class="lang-selected">
+            En <i class="bi bi-chevron-down"></i>
+        </div>
+
+        <!-- Dropdown -->
+        <ul class="lang-menu">
+            <li data-lang="ar-DZ">Arr</li>
+            <li data-lang="en">En</li>
+        </ul>
+
+        <!-- Hidden form -->
+        <form id="langForm" method="post" action="/Home/SetLanguage?returnUrl=~/">
+            <input type="hidden" name="culture" id="langInput">
+        </form>
+
+    </div>
+</div>
+
+ <div class="menu-toggle">
+    <i class="bi bi-list"></i>
+</div>   
+<div class="hm-progress-bar" id="progressBar"></div>
+</header>

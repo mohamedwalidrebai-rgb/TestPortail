@@ -1,452 +1,222 @@
 ﻿@using System.Globalization
 @{
-    ViewData["Title"] = messageslocalizer["Inscriptionsdispositif"];
+    ViewData["Title"] = messageslocalizer["Inscriptionsdispositif"].Value;
+}
+@section head {
+    <link href="~/NesdaTMP/assets/css/Registration.css"
+          rel="stylesheet"
+          asp-append-version="true" />
 }
 
+<!-- Page Title -->
 
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-<style>
-
-
-    .registration-section {
-        padding-top: 60px;
-        padding-bottom: 60px;
-    }
-
-    .intro-card {
-        background-color: var(--surface-color);
-        border-radius: 15px;
-        padding: 2.5rem;
-        margin-bottom: 3rem;
-        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-        border-bottom: 3px solid var(--accent-color);
-        position: relative;
-        overflow: hidden;
-        z-index: 1;
-    }
-
-        .intro-card:before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: color-mix(in srgb, var(--accent-color), transparent 95%);
-            z-index: -1;
-        }
-
-    .section-text2 {
-        color: color-mix(in srgb, var(--default-color), transparent 20%);
-        font-size: 1.125rem;
-        text-align: justify;
-        line-height: 1.7;
-        margin: 0;
-    }
-
-    .cards-container {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-        gap: 2rem;
-        margin-bottom: 3rem;
-    }
-
-    .registration-card {
-        background-color: var(--surface-color);
-        border-radius: 15px;
-        padding: 2rem;
-        transition: all 0.3s ease;
-        position: relative;
-        overflow: hidden;
-        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-        z-index: 1;
-        border-bottom: 3px solid var(--accent-color);
-        display: flex;
-        flex-direction: column;
-        height: 100%;
-    }
-
-        .registration-card:before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 0;
-            background-color: color-mix(in srgb, var(--accent-color), transparent 95%);
-            transition: height 0.5s ease;
-            z-index: -1;
-        }
-
-        .registration-card:hover {
-            transform: translateY(-5px);
-        }
-
-            .registration-card:hover:before {
-                height: 100%;
-            }
-
-    .card-title {
-        color: var(--heading-color);
-        font-weight: 700;
-        margin-bottom: 1.5rem;
-        font-size: 1.5rem;
-    }
-
-    .card-description {
-        color: color-mix(in srgb, var(--default-color), transparent 20%);
-        text-align: justify;
-        line-height: 1.6;
-        margin-bottom: 2rem;
-        flex-grow: 1;
-    }
-
-    .thm-btnrg {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background-color: var(--accent-color);
-        color: var(--contrast-color);
-        padding: 0.75rem 1.5rem;
-        border-radius: 25px;
-        text-decoration: none;
-        font-weight: 600;
-        transition: all 0.3s ease;
-        text-align: center;
-        margin-top: auto;
-    }
-
-        .thm-btnrg:hover {
-            color: var(--contrast-color);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(65, 193, 186, 0.3);
-        }
-
-    .additional-benefits {
-        background-color: var(--surface-color);
-        border-radius: 15px;
-        padding: 2rem;
-        margin-bottom: 1.5rem;
-        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-        border-bottom: 3px solid var(--accent-color);
-        position: relative;
-        overflow: hidden;
-        z-index: 1;
-    }
-
-        .additional-benefits:before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: color-mix(in srgb, var(--accent-color), transparent 95%);
-            z-index: -1;
-        }
-
-    .benefits-list {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-    }
-
-        .benefits-list li {
-            padding: 0.5rem 0;
-            color: color-mix(in srgb, var(--default-color), transparent 20%);
-            position: relative;
-            padding-right: 1.5rem;
-        }
-
-            .benefits-list li:before {
-                content: "✓";
-                /*position: absolute;*/
-                margin-inline:8px;
-                right: 0;
-                color: var(--accent-color);
-                font-weight: bold;
-            }
-
-    .additional-info {
-        background-color: var(--surface-color);
-        border-radius: 15px;
-        padding: 2.5rem;
-        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-        border-bottom: 3px solid var(--accent-color);
-        position: relative;
-        overflow: hidden;
-        z-index: 1;
-    }
-
-        .additional-info:before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: color-mix(in srgb, var(--accent-color), transparent 95%);
-            z-index: -1;
-        }
-
-    .info-title {
-        color: var(--heading-color);
-        font-weight: 700;
-        margin-bottom: 1.5rem;
-        font-size: 1.5rem;
-    }
-
-    .info-text {
-        color: color-mix(in srgb, var(--default-color), transparent 20%);
-        text-align: justify;
-        line-height: 1.6;
-        margin: 0;
-    }
-
-    .highlight-text {
-        color: var(--accent-color);
-        font-weight: 600;
-    }
-
-    .section-number {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 40px;
-        height: 40px;
-        background-color: var(--accent-color);
-        color: var(--contrast-color);
-        border-radius: 50%;
-        font-weight: 700;
-        font-size: 1.2rem;
-        margin-left: 1rem;
-    }
-
-    .display-6 {
-        line-height: 1.2;
-    }
-
-        .display-6 span {
-            position: relative;
-            color: var(--accent-color);
-        }
-
-            .display-6 span:after {
-                content: "";
-                position: absolute;
-                width: 100%;
-                height: 10px;
-                background-color: color-mix(in srgb, var(--accent-color), transparent 85%);
-                left: 0;
-                bottom: 5px;
-                z-index: -1;
-            }
-
-    @@media (max-width: 768px) {
-        .cards-container {
-            grid-template-columns: 1fr;
-            gap: 1.5rem;
-        }
-
-        .registration-card, .intro-card, .additional-benefits, .additional-info {
-            padding: 1.5rem;
-        }
-
-        .card-title, .info-title {
-            font-size: 1.3rem;
-        }
-    }
-
-    @@media (max-width: 576px) {
-        .cards-container {
-            grid-template-columns: 1fr;
-        }
-    }
-</style>
-<div class="page-title dark-background" style="background-image: url(/NesdaTMP/assets/img/NesdaImg/accpg.jpg); ">
-    <div class="container position-relative">
-        <h1>@ViewData["Title"]</h1>
-        <p>@messageslocalizer["NesdaNomination"]</p>
-
-
-        <nav class="breadcrumbs">
-            <ol>
-                <li><a asp-controller="home" asp-action="Index">@messageslocalizer["Principal"]</a></li>
-                <li class="current"> @ViewData["Title"]</li>
-            </ol>
-        </nav>
-    </div>
-</div><!-- End Page Title -->
-<section id="campus-facilities" class="campus-facilities section">
-
-    <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <!-- Introduction -->
-        <div class="intro-row">
-            <div class="row align-items-center">
-                <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
-                    <div class="intro-content">
-                        <h2 class="fw-bold">
-                            @localizer["Inscription_NESDA_Titre"]
-                        </h2>
-                        <p class="lead">
-                            @messageslocalizer["Inscription_NESDA_Text"]
-                        </p>
-
-                    </div>
-                </div>
-                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
-                    <div class="intro-image-container">
-                        <div class="intro-image main-image">
-                            <img src="~/NesdaTMP/assets/img/NesdaImg/Inscription cnrc.png" alt="call center" class="img-fluid rounded">
-                        </div>
+@await Html.PartialAsync("Components/PartialHero/_PageTitle",
+    new PageTitleViewModel
+    {
+        Title = @ViewData["Title"]?.ToString() ?? "",
+        BackgroundImage = "/NesdaTMP/assets/img/NesdaImg/dgpg.png"
+    })
 
 
 
-                    </div>
-                </div>
+
+<section class="reg-section">
+
+    <div class="reg-bg-grid" aria-hidden="true"></div>
+    <div class="reg-bg-glow-a" aria-hidden="true"></div>
+    <div class="reg-bg-glow-b" aria-hidden="true"></div>
+
+    <div class="reg-container">
+
+        <header class="reg-header">
+            <div class="reg-eyebrow">
+                <span class="reg-dot" aria-hidden="true"></span>
+                <span>@messageslocalizer["Reg_Eyebrow"]?.Value</span>
+                <span class="reg-eyebrow-line" aria-hidden="true"></span>
             </div>
-        </div>
-
-
-
-    </div>
-
-</section>
-
-
-<section class="registration-section">
-    <div class="container">
-
-
-
-        <div class="cards-container">
-            <!-- Carte Création -->
-            <div class="registration-card">
-                <h2 class="card-title">
-                    @localizer["Creation_Micro_Enterprise_Titre"]
-                </h2>
-                <p class="card-description">
-                    @messageslocalizer["Creation_Micro_Enterprise_Text"]
-                </p>
-                <a href="https://myproject.nesda.dz/Inscription/CreateInscription/1" class="thm-btnrg" target="_blank">
-                    @localizer["Creation_Micro_Enterprise_Lien"]
-                </a>
-            </div>
-
-            <!-- Carte Extension -->
-            <div class="registration-card">
-                <h2 class="card-title">
-                    @localizer["Extension_Micro_Enterprise_Titre"]
-                </h2>
-                <p class="card-description">
-                    @messageslocalizer["Extension_Micro_Enterprise_Text"]
-                </p>
-                <a href="https://myproject.nesda.dz/Inscription/CreateInscription/2" class="thm-btnrg" target="_blank">
-                    @localizer["Extension_Micro_Enterprise_Lien"]
-                </a>
-            </div>
-        </div>
-
-        <div class="row">
-            <div class="col-md-6">
-                <div class="additional-benefits">
-                    <h4 style="color: var(--meciy-base); font-weight: 600; margin-bottom: 1rem;">
-                        @localizer["Beneficiaires_Titre"]
-                    </h4>
-                    <ul class="benefits-list">
-                        <li>
-                            @localizer["Beneficiaire_01"]
-                        </li>
-                        <li>
-                            @localizer["Beneficiaire_02"]
-                        </li>
-                        <li>
-                            @localizer["Beneficiaire_03"]
-                        </li>
-                        <li>
-                            @localizer["Beneficiaire_04"]
-                        </li>
-                    </ul>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="additional-benefits">
-                    <h4 style="color: var(--meciy-base); font-weight: 600; margin-bottom: 1rem;">
-                        @localizer["Beneficiaires_Titre"]
-                    </h4>
-                    <ul class="benefits-list">
-                        <li>
-                            @localizer["Beneficiaire_05"]
-                        </li>
-                        <li>
-                            @localizer["Beneficiaire_06"]
-                        </li>
-                        <li>
-                            @localizer["Beneficiaire_07"]
-                        </li>
-                        <li>
-                            @localizer["Beneficiaire_08"]
-                        </li>
-                        <li>
-                            @localizer["Beneficiaire_09"]
-                        </li>
-                        <li>
-                            @localizer["Beneficiaire_10"]
-                        </li>
-                        <li>
-                            @localizer["Beneficiaire_11"]
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-
-        <div class="additional-info">
-            <h3 class="info-title">
-                @localizer["Avantages_Plateforme_Numerique_Titre"]
-            </h3>
-            <p class="info-text">
-                @messageslocalizer["Avantages_Plateforme_Numerique_01"]
-                <span class="highlight-text">
-                    @localizer["Avantages_Plateforme_Numerique_02"]
-                </span>
-                @messageslocalizer["Avantages_Plateforme_Numerique_03"]
-                <span class="highlight-text">
-                    @localizer["Avantages_Plateforme_Numerique_04"]
-                </span>
-                @messageslocalizer["Avantages_Plateforme_Numerique_05"]
+            <h1 class="reg-title">
+                @Html.Raw(messageslocalizer["Reg_Title"]?.Value)
+                <span class="reg-title-line" aria-hidden="true"></span>
+            </h1>
+            <p class="reg-subtitle">
+                @messageslocalizer["Reg_Subtitle"]?.Value
             </p>
+        </header>
+
+
+        <div class="reg-divider">
+            <div class="reg-divider-line l"></div>
+            <span class="reg-divider-label">@messageslocalizer["Reg_DividerTypes"]?.Value</span>
+            <div class="reg-divider-line r"></div>
         </div>
-    </div>
-</section>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
-<script>
-    // Add hover effects for buttons
-    document.addEventListener('DOMContentLoaded', function () {
-        const buttons = document.querySelectorAll('.thm-btnrg');
-        buttons.forEach(button => {
-            button.addEventListener('mouseenter', function () {
-                this.style.transform = 'translateY(-2px)';
-                this.style.boxShadow = '0 8px 25px rgba(65, 193, 186, 0.3)';
-            });
 
-            button.addEventListener('mouseleave', function () {
-                this.style.transform = 'translateY(0)';
-                this.style.boxShadow = 'none';
-            });
-        });
+        <div class="reg-cards">
 
-        // Add hover effects for cards
-        const cards = document.querySelectorAll('.registration-card, .additional-benefits, .intro-card, .additional-info');
-        cards.forEach(card => {
-            card.addEventListener('mouseenter', function () {
-                this.style.transform = 'translateY(-5px)';
-            });
+            <div class="reg-card create">
+                <div class="reg-card-header">
+                    <div class="reg-card-icon">
+                        <i class="bi bi-building-plus" aria-hidden="true"></i>
+                    </div>
+                    <span class="reg-card-label">@messageslocalizer["Reg_Card01_Label"]?.Value</span>
+                </div>
+                <h2 class="reg-card-title">@messageslocalizer["Reg_Card01_Title"]?.Value</h2>
+                <p class="reg-card-desc">
+                    @messageslocalizer["Reg_Card01_Desc"]?.Value
+                </p>
+                <a
+                    href="https://myproject.nesda.dz/Inscription/CreateInscription/1"
+                    class="reg-card-btn"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                    @messageslocalizer["Reg_Card01_BtnText"]?.Value
+                </a>
+                <div class="reg-card-wm" aria-hidden="true">01</div>
+            </div>
 
-            card.addEventListener('mouseleave', function () {
-                this.style.transform = 'translateY(0)';
-            });
-        });
-    });</script>
+            <div class="reg-card expansion">
+                <div class="reg-card-header">
+                    <div class="reg-card-icon">
+                        <i class="bi bi-arrow-down-up" aria-hidden="true"></i>
+                    </div>
+                    <span class="reg-card-label">@messageslocalizer["Reg_Card02_Label"]?.Value</span>
+                </div>
+                <h2 class="reg-card-title">@messageslocalizer["Reg_Card02_Title"]?.Value</h2>
+                <p class="reg-card-desc">
+                    @messageslocalizer["Reg_Card02_Desc"]?.Value
+                </p>
+                <a
+                    href="https://myproject.nesda.dz/Inscription/CreateInscription/2"
+                    class="reg-card-btn"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                    @messageslocalizer["Reg_Card02_BtnText"]?.Value
+                </a>
+                <div class="reg-card-wm" aria-hidden="true">02</div>
+            </div>
+
+        </div><div class="reg-divider">
+            <div class="reg-divider-line l"></div>
+            <span class="reg-divider-label">@messageslocalizer["Reg_DividerBen"]?.Value</span>
+            <div class="reg-divider-line r"></div>
+        </div>
+
+
+        <div class="reg-beneficiaries">
+
+            <div class="reg-ben-panel">
+                <div class="reg-ben-header">
+                    <div class="reg-ben-icon">
+                        <i class="bi bi-building-plus" aria-hidden="true"></i>
+                    </div>
+                    <span class="reg-ben-title">@messageslocalizer["Reg_Card01_Title"]?.Value</span>
+                    <span class="reg-ben-tag">@messageslocalizer["Reg_Card01_Label"]?.Value</span>
+                </div>
+                <ul class="reg-ben-list">
+                    <li>
+                        <span class="reg-ben-dot" aria-hidden="true"></span>
+                        @messageslocalizer["Reg_Ben01_Item1"]?.Value
+                    </li>
+                    <li>
+                        <span class="reg-ben-dot" aria-hidden="true"></span>
+                        @messageslocalizer["Reg_Ben01_Item2"]?.Value
+                    </li>
+                    <li>
+                        <span class="reg-ben-dot" aria-hidden="true"></span>
+                        @messageslocalizer["Reg_Ben01_Item3"]?.Value
+                    </li>
+                    <li>
+                        <span class="reg-ben-dot" aria-hidden="true"></span>
+                        @messageslocalizer["Reg_Ben01_Item4"]?.Value
+                    </li>
+                </ul>
+            </div>
+
+            <div class="reg-ben-panel">
+                <div class="reg-ben-header">
+                    <div class="reg-ben-icon">
+                        <i class="bi bi-arrow-down-up" aria-hidden="true"></i>
+                    </div>
+                    <span class="reg-ben-title">@messageslocalizer["Reg_Card02_Title"]?.Value</span>
+                    <span class="reg-ben-tag">@messageslocalizer["Reg_Card02_Label"]?.Value</span>
+                </div>
+                <ul class="reg-ben-list">
+                    <li>
+                        <span class="reg-ben-dot" aria-hidden="true"></span>
+                        @messageslocalizer["Reg_Ben02_Item1"]?.Value
+                    </li>
+                    <li>
+                        <span class="reg-ben-dot" aria-hidden="true"></span>
+                        @messageslocalizer["Reg_Ben02_Item2"]?.Value
+                    </li>
+                    <li>
+                        <span class="reg-ben-dot" aria-hidden="true"></span>
+                        @messageslocalizer["Reg_Ben02_Item3"]?.Value
+                    </li>
+                    <li>
+                        <span class="reg-ben-dot" aria-hidden="true"></span>
+                        @messageslocalizer["Reg_Ben02_Item4"]?.Value
+                    </li>
+                    <li>
+                        <span class="reg-ben-dot" aria-hidden="true"></span>
+                        @messageslocalizer["Reg_Ben02_Item5"]?.Value
+                    </li>
+                    <li>
+                        <span class="reg-ben-dot" aria-hidden="true"></span>
+                        @messageslocalizer["Reg_Ben02_Item6"]?.Value
+                    </li>
+                    <li>
+                        <span class="reg-ben-dot" aria-hidden="true"></span>
+                        @messageslocalizer["Reg_Ben02_Item7"]?.Value
+                    </li>
+                </ul>
+            </div>
+
+        </div><div class="reg-divider">
+            <div class="reg-divider-line l"></div>
+            <span class="reg-divider-label">@messageslocalizer["Reg_DividerPlatform"]?.Value</span>
+            <div class="reg-divider-line r"></div>
+        </div>
+
+
+        <div class="reg-platform">
+            <div class="reg-platform-glow" aria-hidden="true"></div>
+
+            <div class="reg-platform-header">
+                <div class="reg-platform-icon">
+                    <i class="bi bi-laptop" aria-hidden="true"></i>
+                </div>
+                <h2 class="reg-platform-title">@messageslocalizer["Reg_Platform_Title"]?.Value</h2>
+            </div>
+
+            <p class="reg-platform-body">
+                @Html.Raw(messageslocalizer["Reg_Platform_BodyText"]?.Value)
+            </p>
+
+            <div class="reg-platform-pills">
+                <span class="reg-pill">
+                    <i class="bi bi-clock" aria-hidden="true"></i>
+                    @messageslocalizer["Reg_Pill_Time"]?.Value
+                </span>
+                <span class="reg-pill">
+                    <i class="bi bi-shield-check" aria-hidden="true"></i>
+                    @messageslocalizer["Reg_Pill_Secure"]?.Value
+                </span>
+                <span class="reg-pill">
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                    @messageslocalizer["Reg_Pill_Transparency"]?.Value
+                </span>
+                <span class="reg-pill">
+                    <i class="bi bi-phone" aria-hidden="true"></i>
+                    @messageslocalizer["Reg_Pill_Accessible"]?.Value
+                </span>
+                <span class="reg-pill">
+                    <i class="bi bi-file-earmark-check" aria-hidden="true"></i>
+                    @messageslocalizer["Reg_Pill_Digital"]?.Value
+                </span>
+            </div>
+        </div></div></section>

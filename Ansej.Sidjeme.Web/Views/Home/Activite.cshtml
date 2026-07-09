@@ -1,585 +1,421 @@
 ﻿@using System.Globalization
 @{
-    ViewData["Title"] = messageslocalizer["Activite"];
+    ViewData["Title"] = messageslocalizer["Activite"].Value;
 }
 
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+@section head {
+    <link href="~/NesdaTMP/assets/css/activities.css"
+          rel="stylesheet"
+          asp-append-version="true" />
 
-<style>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+}
 
+<!-- Page Title -->
 
-    .about {
-        padding-top: 60px;
-        padding-bottom: 60px;
-    }
+@await Html.PartialAsync("Components/PartialHero/_PageTitle",
+    new PageTitleViewModel
+    {
+        Title = ViewData["Title"]?.ToString() ?? "",
+        BackgroundImage = "/NesdaTMP/assets/img/NesdaImg/dgpg.png"
+    })
 
-        .about .display-6 {
-            line-height: 1.2;
-        }
+<section class="at-section">
 
-            .about .display-6 span {
-                position: relative;
-                color: var(--accent-color);
-            }
+   <!-- ══════════════════════════════════════════
+     STAT ROW — 3 numbers
+══════════════════════════════════════════ -->
+<div class="at-sectors-grid" style="margin-bottom: 5rem;">
 
-                .about .display-6 span:after {
-                    content: "";
-                    position: absolute;
-                    width: 100%;
-                    height: 10px;
-                    background-color: color-mix(in srgb, var(--accent-color), transparent 85%);
-                    left: 0;
-                    bottom: 5px;
-                    z-index: -1;
-                }
+    <div class="at-sector-card">
+        <div class="at-sector-num">01</div>
+        <div class="at-sector-title" data-no-counter style="font-size:24px; letter-spacing:-0.5px; white-space:nowrap;">18 – 55</div>
+        <div class="at-sector-body">Age of creation (years)</div>
+    </div>
 
-        .about .lead {
-            color: color-mix(in srgb, var(--default-color), transparent 20%);
-            font-size: 1.125rem;
-            text-align: justify;
-        }
+    <div class="at-sector-card">
+        <div class="at-sector-num">02</div>
+        <div class="at-sector-title" style="font-size:28px; letter-spacing:-0.5px;">20 – 58</div>
+        <div class="at-sector-body">Age of expansion (years)</div>
+    </div>
 
-        .about .stat-box {
-            display: flex;
-            flex-direction: column;
-            background-color: var(--surface-color);
-            padding: 1rem 1.5rem;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            min-width: 110px;
-            border-bottom: 3px solid var(--accent-color);
-            transition: transform 0.3s ease;
-        }
+    <div class="at-sector-card">
+        <div class="at-sector-num">03</div>
+        <div class="at-sector-title">50%</div>
+        <div class="at-sector-body">Required evaluation rate</div>
+    </div>
 
-            .about .stat-box:hover {
-                transform: translateY(-5px);
-            }
+</div>
 
-            .about .stat-box .stat-number {
-                font-size: 2rem;
-                font-weight: 700;
-                line-height: 1;
-                color: var(--heading-color);
-            }
+<!-- ══════════════════════════════════════════
+     PHASE CARDS — Creation & Expansion
+══════════════════════════════════════════ -->
+<div class="at-phases-grid" style="margin-bottom: 5rem;">
 
-            .about .stat-box .stat-label {
-                font-size: 0.875rem;
-                color: color-mix(in srgb, var(--default-color), transparent 30%);
-                text-transform: uppercase;
-                letter-spacing: 1px;
-                margin-top: 5px;
-            }
+    <!-- Creation -->
+    <div class="at-phase-card">
+        <div class="at-phase-icon">
+            <i class="bi bi-rocket-takeoff"></i>
+        </div>
+        <div class="at-phase-lbl">Main activity</div>
+        <div class="at-phase-title">Creation of a micro-enterprise</div>
+        <div class="at-phase-body">
+            Support for the creation of micro-enterprises for young entrepreneurs includes financing,
+            administrative and technical assistance, providing the necessary training and ensuring
+            project follow-up from the beginning until the start of activity.
+        </div>
+        <div class="at-pill-list">
+            <span class="at-pill">Financing</span>
+            <span class="at-pill">Training</span>
+            <span class="at-pill">Follow-up</span>
+        </div>
+    </div>
 
-        .about .image-stack {
-            position: relative;
-            height: 500px;
-        }
+    <!-- Expansion -->
+    <div class="at-phase-card">
+        <div class="at-phase-icon">
+            <i class="bi bi-graph-up-arrow"></i>
+        </div>
+        <div class="at-phase-lbl">Main activity</div>
+        <div class="at-phase-title">Expansion of the enterprise activity</div>
+        <div class="at-phase-body">
+            Aims to develop the current activity of micro-enterprises by adding new production lines,
+            diversifying products, or launching complementary or independent new activities to expand
+            the scope of work and increase revenues.
+        </div>
+        <div class="at-pill-list">
+            <span class="at-pill">New lines</span>
+            <span class="at-pill">Diversification</span>
+            <span class="at-pill">Growth</span>
+        </div>
+    </div>
 
-    @@media (max-width: 992px) {
-        .about .image-stack {
-            height: 400px;
-            margin-top: 3rem;
-        }
-    }
+</div>
 
-    @@media (max-width: 576px) {
-        .about .image-stack {
-            height: 350px;
-        }
-    }
+<!-- ══════════════════════════════════════════
+     DIVIDER
+══════════════════════════════════════════ -->
+<div class="at-divider" style="margin-bottom: 3rem;">
+    <div class="at-divider-line l"></div>
+    <span class="at-divider-label">Creating a micro-enterprise</span>
+    <div class="at-divider-line r"></div>
+</div>
 
-    .about .image-stack .image-stack-item {
-        position: absolute;
-        width: 80%;
-        height: auto;
-        transition: transform 0.5s ease;
-    }
+<!-- ══════════════════════════════════════════
+     ELIGIBILITY CONDITIONS
+══════════════════════════════════════════ -->
+<div class="at-phases-grid" style="margin-bottom: 3rem;">
 
-        .about .image-stack .image-stack-item:hover {
-            transform: translateY(-10px);
-        }
+    <div class="at-phase-card">
+        <div class="at-phase-icon">
+            <i class="bi bi-shield-check"></i>
+        </div>
+        <div class="at-phase-lbl">Requirements</div>
+        <div class="at-phase-title">Eligibility conditions</div>
+        <div class="at-phase-body">
+            <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px;">
+                <li style="display:flex; gap:10px; align-items:flex-start;">
+                    <span style="width:5px;height:5px;border-radius:50%;background:var(--t);box-shadow:0 0 5px var(--t50);flex-shrink:0;margin-top:7px;"></span>
+                    Age : <strong style="color:var(--t); margin-left:4px;">18 – 55 years</strong>
+                </li>
+                <li style="display:flex; gap:10px; align-items:flex-start;">
+                    <span style="width:5px;height:5px;border-radius:50%;background:var(--t);box-shadow:0 0 5px var(--t50);flex-shrink:0;margin-top:7px;"></span>
+                    Not having previously benefited from any support mechanism to create a micro-enterprise.
+                </li>
+                <li style="display:flex; gap:10px; align-items:flex-start;">
+                    <span style="width:5px;height:5px;border-radius:50%;background:var(--t);box-shadow:0 0 5px var(--t50);flex-shrink:0;margin-top:7px;"></span>
+                    Having a certificate or professional qualification and/or recognized knowledge and skills.
+                </li>
+                <li style="display:flex; gap:10px; align-items:flex-start;">
+                    <span style="width:5px;height:5px;border-radius:50%;background:var(--t);box-shadow:0 0 5px var(--t50);flex-shrink:0;margin-top:7px;"></span>
+                    Providing a personal financial contribution according to the selected financing.
+                </li>
+            </ul>
+        </div>
+    </div>
 
-        .about .image-stack .image-stack-item img {
-            object-fit: cover;
-            width: 100%;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-        }
+    <!-- Steps: Creation -->
+    <div class="at-phase-card">
+        <div class="at-phase-icon">
+            <i class="bi bi-list-ol"></i>
+        </div>
+        <div class="at-phase-lbl">Process</div>
+        <div class="at-phase-title">Phases of creation</div>
+        <div class="at-phase-body">
+            <ol style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0;">
 
-    .about .image-stack .image-stack-item-top {
-        z-index: 1;
-        top: 0;
-        left: 0;
-    }
+                <li style="display:flex; gap:12px; padding:10px 0; border-bottom:1px solid var(--t08); align-items:flex-start;">
+                    <span style="font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--t);background:var(--t12);border:1px solid var(--t30);border-radius:6px;padding:3px 8px;flex-shrink:0;margin-top:1px;">01</span>
+                    <span style="font-size:13px;color:var(--txdim);line-height:1.6;">
+                        <strong style="color:var(--txhi);display:block;margin-bottom:2px;">Online registration and training</strong>
+                        Registration via the digital platform after training at one of the Entrepreneurship Development Centers.
+                    </span>
+                </li>
 
-    .about .image-stack .image-stack-item-bottom {
-        z-index: 2;
-        bottom: 0;
-        right: 0;
-    }
+                <li style="display:flex; gap:12px; padding:10px 0; border-bottom:1px solid var(--t08); align-items:flex-start;">
+                    <span style="font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--t);background:var(--t12);border:1px solid var(--t30);border-radius:6px;padding:3px 8px;flex-shrink:0;margin-top:1px;">02</span>
+                    <span style="font-size:13px;color:var(--txdim);line-height:1.6;">
+                        <strong style="color:var(--txhi);display:block;margin-bottom:2px;">Project evaluation</strong>
+                        Risk assessment based on feasibility, efficiency, and financing criteria. Submitted to Wilaya Committee if score exceeds 50%.
+                    </span>
+                </li>
 
-    .about .mission-vision-row {
-        margin-top: 2rem;
-    }
+                <li style="display:flex; gap:12px; padding:10px 0; border-bottom:1px solid var(--t08); align-items:flex-start;">
+                    <span style="font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--t);background:var(--t12);border:1px solid var(--t30);border-radius:6px;padding:3px 8px;flex-shrink:0;margin-top:1px;">03</span>
+                    <span style="font-size:13px;color:var(--txdim);line-height:1.6;">
+                        <strong style="color:var(--txhi);display:block;margin-bottom:2px;">Project presentation to the committee</strong>
+                        Presented to the CSVF committee at the Wilaya for selection, approval, and financing.
+                    </span>
+                </li>
 
-        .about .mission-vision-row .value-card {
-            background-color: var(--surface-color);
-            border-radius: 15px;
-            padding: 2rem;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-            z-index: 1;
-            height: 100%;
-        }
+                <li style="display:flex; gap:12px; padding:10px 0; border-bottom:1px solid var(--t08); align-items:flex-start;">
+                    <span style="font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--t);background:var(--t12);border:1px solid var(--t30);border-radius:6px;padding:3px 8px;flex-shrink:0;margin-top:1px;">04</span>
+                    <span style="font-size:13px;color:var(--txdim);line-height:1.6;">
+                        <strong style="color:var(--txhi);display:block;margin-bottom:2px;">Eligibility and financing certificate</strong>
+                        Issued by the Agency upon committee approval. Administrative procedures initiated.
+                    </span>
+                </li>
 
-            .about .mission-vision-row .value-card:before {
-                content: "";
-                position: absolute;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 0;
-                background-color: color-mix(in srgb, var(--accent-color), transparent 95%);
-                transition: height 0.5s ease;
-                z-index: -1;
-            }
+                <li style="display:flex; gap:12px; padding:10px 0; align-items:flex-start;">
+                    <span style="font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--t);background:var(--t12);border:1px solid var(--t30);border-radius:6px;padding:3px 8px;flex-shrink:0;margin-top:1px;">05</span>
+                    <span style="font-size:13px;color:var(--txdim);line-height:1.6;">
+                        <strong style="color:var(--txhi);display:block;margin-bottom:2px;">Start of activity</strong>
+                        Project begins after completing all procedures with the Agency.
+                    </span>
+                </li>
 
-            .about .mission-vision-row .value-card:hover {
-                transform: translateY(-10px);
-            }
-
-                .about .mission-vision-row .value-card:hover:before {
-                    height: 100%;
-                }
-
-                .about .mission-vision-row .value-card:hover .card-icon {
-                    background-color: var(--accent-color);
-                }
-
-                    .about .mission-vision-row .value-card:hover .card-icon i {
-                        color: var(--contrast-color);
-                    }
-
-            .about .mission-vision-row .value-card .card-icon {
-                width: 60px;
-                height: 60px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                background-color: color-mix(in srgb, var(--accent-color), transparent 90%);
-                border-radius: 50%;
-                margin-bottom: 1.5rem;
-                transition: all 0.3s ease;
-            }
-
-                .about .mission-vision-row .value-card .card-icon i {
-                    font-size: 1.75rem;
-                    color: var(--accent-color);
-                    transition: color 0.3s ease;
-                }
-
-            .about .mission-vision-row .value-card h3 {
-                margin-bottom: 1rem;
-                font-size: 1.5rem;
-                font-weight: 700;
-                color: var(--heading-color);
-            }
-
-            .about .mission-vision-row .value-card p {
-                margin-bottom: 0;
-                color: color-mix(in srgb, var(--default-color), transparent 20%);
-                text-align: justify;
-            }
-
-    .organization-content {
-        background-color: var(--surface-color);
-        border-radius: 15px;
-        padding: 2.5rem;
-        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-        margin-bottom: 2rem;
-    }
-
-    .section-title {
-        color: var(--accent-color);
-        font-weight: 700;
-        margin-bottom: 1.5rem;
-        border-bottom: 2px solid var(--accent-color);
-        padding-bottom: 0.5rem;
-        display: inline-block;
-    }
-
-    .list-item {
-        margin-bottom: 0.75rem;
-        padding-right: 1rem;
-        position: relative;
-        line-height: 1.6;
-    }
-
-        .list-item:before {
-            content: "•";
-            color: var(--accent-color);
-            font-weight: bold;
-            position: absolute;
-            right: 0;
-        }
-
-    .conditions-list {
-        background-color: color-mix(in srgb, var(--accent-color), transparent 95%);
-        border-radius: 10px;
-        padding: 1.5rem;
-        margin: 1rem 0;
-    }
-
-    .process-step {
-        background-color: var(--surface-color);
-        border: 1px solid color-mix(in srgb, var(--accent-color), transparent 80%);
-        border-radius: 10px;
-        padding: 1.5rem;
-        margin-bottom: 1rem;
-        position: relative;
-        transition: all 0.3s ease;
-    }
-
-        .process-step:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-        }
-
-        .process-step .step-number {
-            position: absolute;
-            top: -10px;
-            right: 15px;
-            background-color: var(--accent-color);
-            color: var(--contrast-color);
-            width: 25px;
-            height: 25px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.875rem;
-            font-weight: 700;
-        }
-
-    .sectors-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 1rem;
-        margin-top: 1rem;
-    }
-
-    .sector-item {
-        background-color: var(--surface-color);
-        border: 1px solid color-mix(in srgb, var(--accent-color), transparent 80%);
-        border-radius: 10px;
-        padding: 1rem;
-        text-align: center;
-        transition: all 0.3s ease;
-    }
-
-        .sector-item:hover {
-            background-color: var(--accent-color);
-            color: var(--contrast-color);
-            transform: translateY(-3px);
-        }
-
-    .registration-link {
-        background: linear-gradient(135deg, var(--accent-color), #2d465e);
-        color: var(--contrast-color);
-        text-decoration: none;
-        padding: 12px 25px;
-        border-radius: 25px;
-        display: inline-block;
-        margin: 10px 0;
-        transition: all 0.3s ease;
-        font-weight: 600;
-    }
-
-        .registration-link:hover {
-            color: var(--contrast-color);
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-        }
-
-    .age-range {
-        background-color: color-mix(in srgb, var(--accent-color), transparent 90%);
-        border-radius: 20px;
-        padding: 8px 15px;
-        display: inline-block;
-        font-weight: 600;
-        color: var(--heading-color);
-        margin: 5px;
-    }
-</style>
-
-
-<div class="page-title dark-background" style="background-image: url(/NesdaTMP/assets/img/NesdaImg/accpg.jpg); ">
-    <div class="container position-relative">
-        <h1>@ViewData["Title"]</h1>
-        <p>@messageslocalizer["NesdaNomination"]</p>
-
-
-        <nav class="breadcrumbs">
-            <ol>
-                <li><a asp-controller="home" asp-action="Index">@messageslocalizer["Principal"]</a></li>
-                <li class="current"> @ViewData["Title"]</li>
             </ol>
-        </nav>
-    </div>
-</div><!-- End Page Title -->
-
-
-<section id="campus-facilities" class="campus-facilities section">
-
-    <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <!-- Introduction -->
-        <div class="intro-row">
-            <div class="row align-items-center">
-                <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
-                    <div class="intro-content">
-                        <h2 class="fw-bold">
-                            @localizer["ActiviteNesda"]
-
-                        </h2>
-                        <p class="lead">
-                            @localizer["ActiviteNesdaText"]
-                        </p>
-
-                    </div>
-                </div>
-                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
-                    <div class="intro-image-container">
-                        <div class="intro-image main-image">
-                            <img src="~/NesdaTMP/assets/img/NesdaImg/Activités.png" alt="call center" class="img-fluid rounded">
-                        </div>
-
-
-
-                    </div>
-                </div>
-            </div>
         </div>
-
-
-
     </div>
 
-</section>
+</div>
 
+<!-- Registration link -->
+<div style="margin-bottom:4rem; display:flex; justify-content:center;">
+    <a href="https://myproject.nesda.dz/Inscription/CreateInscription/1"
+       target="_blank" rel="noopener noreferrer"
+       style="display:inline-flex;align-items:center;gap:10px;padding:.85rem 1.6rem;
+              background:var(--t12);border:1px solid var(--t30);border-radius:50px;
+              font-size:12px;letter-spacing:2px;text-transform:uppercase;
+              color:var(--t);font-weight:600;text-decoration:none;
+              transition:background .25s,border-color .25s,transform .2s;">
+        <i class="bi bi-box-arrow-up-right"></i>
+        Digital Registration Platform — Creation
+    </a>
+</div>
 
-<section class="about">
-    <div class="container">
+<!-- ══════════════════════════════════════════
+     DIVIDER
+══════════════════════════════════════════ -->
+<div class="at-divider" style="margin-bottom: 3rem;">
+    <div class="at-divider-line l"></div>
+    <span class="at-divider-label">Expansion of a micro-enterprise</span>
+    <div class="at-divider-line r"></div>
+</div>
 
-        <!-- Statistics -->
-        <div class="row text-center mb-5">
-            <div class="col-md-4 mb-4">
-                <div class="stat-box">
-                    <div class="stat-number">18 - 55 @localizer["annee"]</div>
-                    <div class="stat-label">@localizer["TrancheAgeCreation"]</div>
-                </div>
-            </div>
-            <div class="col-md-4 mb-4">
-                <div class="stat-box">
-                    <div class="stat-number">20 - 58 @localizer["annee"]</div>
-                    <div class="stat-label">@localizer["TrancheAgeExtension"]</div>
-                </div>
-            </div>
-            <div class="col-md-4 mb-4">
-                <div class="stat-box">
-                    <div class="stat-number">50%</div>
-                    <div class="stat-label">@localizer["poucentage"]</div>
-                </div>
-            </div>
+<!-- ══════════════════════════════════════════
+     EXPANSION — Target + Conditions + Steps
+══════════════════════════════════════════ -->
+<div class="at-phases-grid" style="margin-bottom: 3rem;">
 
+    <!-- Target groups + General conditions -->
+    <div class="at-phase-card">
+        <div class="at-phase-icon">
+            <i class="bi bi-people"></i>
         </div>
+        <div class="at-phase-lbl">Eligibility</div>
+        <div class="at-phase-title">Target groups</div>
+        <div class="at-phase-body">
+            <ul style="list-style:none; padding:0; margin:0 0 1.5rem; display:flex; flex-direction:column; gap:9px;">
+                <li style="display:flex; gap:10px; align-items:flex-start; font-size:13px; color:var(--txdim);">
+                    <span style="width:5px;height:5px;border-radius:50%;background:var(--t);box-shadow:0 0 5px var(--t50);flex-shrink:0;margin-top:7px;"></span>
+                    Owners of micro-enterprises previously supported by the agency
+                </li>
+                <li style="display:flex; gap:10px; align-items:flex-start; font-size:13px; color:var(--txdim);">
+                    <span style="width:5px;height:5px;border-radius:50%;background:var(--t);box-shadow:0 0 5px var(--t50);flex-shrink:0;margin-top:7px;"></span>
+                    Beneficiaries of ANGEM (National Agency for Microcredit Management)
+                </li>
+                <li style="display:flex; gap:10px; align-items:flex-start; font-size:13px; color:var(--txdim);">
+                    <span style="width:5px;height:5px;border-radius:50%;background:var(--t);box-shadow:0 0 5px var(--t50);flex-shrink:0;margin-top:7px;"></span>
+                    Beneficiaries of CNAC (National Unemployment Insurance Fund)
+                </li>
+                <li style="display:flex; gap:10px; align-items:flex-start; font-size:13px; color:var(--txdim);">
+                    <span style="width:5px;height:5px;border-radius:50%;background:var(--t);box-shadow:0 0 5px var(--t50);flex-shrink:0;margin-top:7px;"></span>
+                    Farmers, artisans, license holders and those with a commercial registration
+                </li>
+            </ul>
 
-        <!-- Main Activities Cards -->
-        <div class="row mission-vision-row">
-            <div class="col-lg-6 mb-4">
-                <div class="value-card">
-                    <div class="card-icon">
-                        <i class="fas fa-rocket"></i>
-                    </div>
-                    <h3>@localizer["ActiviteP1"]</h3>
-                    <p>@localizer["ActiviteP1Text"]</p>
+            <div style="border-top:1px solid var(--t08); padding-top:1.25rem;">
+                <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--t70);font-weight:600;margin-bottom:.75rem;">
+                    General conditions
                 </div>
-            </div>
-            <div class="col-lg-6 mb-4">
-                <div class="value-card">
-                    <div class="card-icon">
-                        <i class="fas fa-chart-line"></i>
-                    </div>
-                    <h3>@localizer["ActiviteP2"]</h3>
-                    <p>@localizer["ActiviteP2"]
-                </div>
-            </div>
-        </div>
-
-        <!-- إنشاء مؤسسة مصغرة -->
-        <div class="organization-content">
-            <h2 class="section-title">@localizer["ActiviteTitre"]</h2>
-
-            <h3 class="section-title mt-4">@localizer["ActiviteTitre1"]</h3>
-            <div class="conditions-list">
-                <div class="list-item">@localizer["ActiviteTitre1P1"] <span class="age-range">@localizer["ActiviteTitre1P12"]</span></div>
-                <div class="list-item">@localizer["ActiviteTitre1P2"]</div>
-                <div class="list-item">@localizer["ActiviteTitre1P3"]</div>
-                <div class="list-item">@localizer["ActiviteTitre1P4"]</div>
-            </div>
-
-            <h3 class="section-title mt-4">@localizer["ActiviteTitre2"]</h3>
-
-            <div class="process-step">
-                <div class="step-number">1</div>
-                <strong>@localizer["ActiviteTitre2P1Titre"]</strong>
-                <p>@localizer["ActiviteTitre2P1"]</p>
-                <a href="https://myproject.nesda.dz/Inscription/CreateInscription/1" class="registration-link" target="_blank">
-                    <i class="fas fa-external-link-alt"></i> @localizer["BouttonInscription"]
-                </a>
-            </div>
-
-            <div class="process-step">
-                <div class="step-number">2</div>
-                <strong>@localizer["ActiviteTitre2P2Titre"]</strong>
-                <p>@localizer["ActiviteTitre2P2"]</p>
-            </div>
-
-            <div class="process-step">
-                <div class="step-number">3</div>
-                <strong>@localizer["ActiviteTitre2P3Titre"]</strong>
-                <p>@localizer["ActiviteTitre2P3"]</p>
-            </div>
-
-            <div class="process-step">
-                <div class="step-number">4</div>
-                <strong>@localizer["ActiviteTitre2P4Titre"]</strong>
-                <p>@localizer["ActiviteTitre2P4Titre"]</p>
-            </div>
-
-            <div class="process-step">
-                <div class="step-number">5</div>
-                <strong>@localizer["ActiviteTitre2P5Titre"]</strong>
-                <p>@localizer["ActiviteTitre2P5Titre"]</p>
-            </div>
-
-            <div class="alert alert-info mt-3">
-                <i class="fas fa-info-circle"></i>
-                <strong>@localizer["ActiviteTitre2P6Titre"]:</strong> @localizer["ActiviteTitre2P6"]
-            </div>
-        </div>
-
-        <!-- توسعة النشاط -->
-        <div class="organization-content">
-            <h2 class="section-title">@localizer["ActiviteTitre3"]</h2>
-
-            <div class="row">
-                <div class="col-md-6">
-                    <h4>@localizer["ActiviteTitre3-1"]</h4>
-                    <ul class="list-unstyled">
-                        <li class="list-item">@localizer["ActiviteTitre3-1P1"]</li>
-                        <li class="list-item">@localizer["ActiviteTitre3-1P2"]</li>
-                        <li class="list-item">@localizer["ActiviteTitre3-1P3"]</li>
-                        <li class="list-item">@localizer["ActiviteTitre3-1P4"]</li>
-                    </ul>
-                </div>
-                <div class="col-md-6">
-                    <h4>@localizer["ActiviteTitre3-2"]</h4>
-                    <ul class="list-unstyled">
-                        <li class="list-item">@localizer["ActiviteTitre3-2P1"]</li>
-                        <li class="list-item">@localizer["ActiviteTitre3-2P2"]</li>
-                        <li class="list-item">@localizer["ActiviteTitre3-2P3"]</li>
-                    </ul>
-                </div>
-            </div>
-
-            <h3 class="section-title mt-4">@localizer["ActiviteTitre4"]</h3>
-            <div class="conditions-list">
-                <div class="list-item">@localizer["ActiviteTitre4P1"]</div>
-                <div class="list-item">@localizer["ActiviteTitre4P2"]</div>
-                <div class="list-item">@localizer["ActiviteTitre4P3"]</div>
-                <div class="list-item">@localizer["ActiviteTitre4P4"]</div>
-            </div>
-
-            <h3 class="section-title mt-4">@localizer["ActiviteTitre5"]</h3>
-            <div class="conditions-list">
-                <div class="list-item">@localizer["ActiviteTitre1P1"] <span class="age-range">@localizer["ActiviteTitre5P1"]</span></div>
-                <div class="list-item">@localizer["ActiviteTitre5P2"]</div>
-                <div class="list-item">@localizer["ActiviteTitre5P3"]</div>
-            </div>
-
-            <h3 class="section-title mt-4">@localizer["ActiviteTitre6"]</h3>
-
-            <div class="process-step">
-                <div class="step-number">1</div>
-                <strong>@localizer["ActiviteTitre6P1Titre"]</strong>
-                <p>@localizer["ActiviteTitre6P1"]</p>
-                <a href="https://myproject.nesda.dz/Inscription/CreateInscription/2" class="registration-link" target="_blank">
-                    <i class="fas fa-external-link-alt"></i> @localizer["BouttonInscription"]
-                </a>
-            </div>
-
-            <div class="process-step">
-                <div class="step-number">2</div>
-                <strong>@localizer["ActiviteTitre6P2Titre"]</strong>
-                <p>@localizer["ActiviteTitre6P2"]</p>
-            </div>
-
-            <div class="process-step">
-                <div class="step-number">3</div>
-                <strong>@localizer["ActiviteTitre6P3Titre"]</strong>
-                <p>@localizer["ActiviteTitre6P3"]</p>
-            </div>
-
-            <div class="process-step">
-                <div class="step-number">4</div>
-                <strong>@localizer["ActiviteTitre6P4Titre"]</strong>
-                <p>@localizer["ActiviteTitre6P4"]</p>
-            </div>
-
-            <div class="process-step">
-                <div class="step-number">5</div>
-                <strong>@localizer["ActiviteTitre6P5Titre"]</strong>
-                <p>@localizer["ActiviteTitre6P5Titre"]</p>
-            </div>
-        </div>
-
-        <!-- قطاعات النشاط -->
-        <div class="organization-content">
-            <h2 class="section-title">@localizer["ActiviteTitre7"]</h2>
-            <p>@localizer["ActiviteTitre7Text"]</p>
-
-            <div class="sectors-grid">
-                <div class="sector-item">
-                    <h5>@localizer["ActiviteTitre7TextP1"]</h5>
-                </div>
-                <div class="sector-item">
-                    <h5>@localizer["ActiviteTitre7TextP2"]</h5>
-                </div>
-                <div class="sector-item">
-                    <h5>@localizer["ActiviteTitre7TextP3"]</h5>
-                </div>
-                <div class="sector-item">
-                    <h5>@localizer["ActiviteTitre7TextP4"]</h5>
-                </div>
-                <div class="sector-item">
-                    <h5>@localizer["ActiviteTitre7TextP5"]</h5>
-                </div>
-                <div class="sector-item">
-                    <h5>@localizer["ActiviteTitre7TextP6"]</h5>
-                </div>
-                <div class="sector-item">
-                    <h5>@localizer["ActiviteTitre7TextP7"]</h5>
-                </div>
-                <div class="sector-item">
-                    <h5>@localizer["ActiviteTitre7TextP8"]</h5>
-                </div>
-                <div class="sector-item">
-                    <h5>@localizer["ActiviteTitre7TextP9"]</h5>
-                </div>
+                <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:9px;">
+                    <li style="display:flex; gap:10px; align-items:flex-start; font-size:13px; color:var(--txdim);">
+                        <span style="width:5px;height:5px;border-radius:50%;background:var(--t);box-shadow:0 0 5px var(--t50);flex-shrink:0;margin-top:7px;"></span>
+                        Age : <strong style="color:var(--t); margin-left:4px;">20 – 58 years</strong>
+                    </li>
+                    <li style="display:flex; gap:10px; align-items:flex-start; font-size:13px; color:var(--txdim);">
+                        <span style="width:5px;height:5px;border-radius:50%;background:var(--t);box-shadow:0 0 5px var(--t50);flex-shrink:0;margin-top:7px;"></span>
+                        Must have been active during the last two years with proof.
+                    </li>
+                    <li style="display:flex; gap:10px; align-items:flex-start; font-size:13px; color:var(--txdim);">
+                        <span style="width:5px;height:5px;border-radius:50%;background:var(--t);box-shadow:0 0 5px var(--t50);flex-shrink:0;margin-top:7px;"></span>
+                        Submission of accounting results and tax declarations (G12, C20)
+                    </li>
+                </ul>
             </div>
         </div>
     </div>
+
+    <!-- Steps: Expansion -->
+    <div class="at-phase-card">
+        <div class="at-phase-icon">
+            <i class="bi bi-list-ol"></i>
+        </div>
+        <div class="at-phase-lbl">Process</div>
+        <div class="at-phase-title">Expansion phases</div>
+        <div class="at-phase-body">
+            <ol style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0;">
+
+                <li style="display:flex; gap:12px; padding:10px 0; border-bottom:1px solid var(--t08); align-items:flex-start;">
+                    <span style="font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--t);background:var(--t12);border:1px solid var(--t30);border-radius:6px;padding:3px 8px;flex-shrink:0;margin-top:1px;">01</span>
+                    <span style="font-size:13px;color:var(--txdim);line-height:1.6;">
+                        <strong style="color:var(--txhi);display:block;margin-bottom:2px;">Online registration</strong>
+                        Registration via the agency's digital platform.
+                    </span>
+                </li>
+
+                <li style="display:flex; gap:12px; padding:10px 0; border-bottom:1px solid var(--t08); align-items:flex-start;">
+                    <span style="font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--t);background:var(--t12);border:1px solid var(--t30);border-radius:6px;padding:3px 8px;flex-shrink:0;margin-top:1px;">02</span>
+                    <span style="font-size:13px;color:var(--txdim);line-height:1.6;">
+                        <strong style="color:var(--txhi);display:block;margin-bottom:2px;">Expansion project evaluation</strong>
+                        Evaluated via risk assessment system. Directed to training if score exceeds 50%.
+                    </span>
+                </li>
+
+                <li style="display:flex; gap:12px; padding:10px 0; border-bottom:1px solid var(--t08); align-items:flex-start;">
+                    <span style="font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--t);background:var(--t12);border:1px solid var(--t30);border-radius:6px;padding:3px 8px;flex-shrink:0;margin-top:1px;">03</span>
+                    <span style="font-size:13px;color:var(--txdim);line-height:1.6;">
+                        <strong style="color:var(--txhi);display:block;margin-bottom:2px;">Specialized training</strong>
+                        5-day management skills and basics training at the Agency.
+                    </span>
+                </li>
+
+                <li style="display:flex; gap:12px; padding:10px 0; border-bottom:1px solid var(--t08); align-items:flex-start;">
+                    <span style="font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--t);background:var(--t12);border:1px solid var(--t30);border-radius:6px;padding:3px 8px;flex-shrink:0;margin-top:1px;">04</span>
+                    <span style="font-size:13px;color:var(--txdim);line-height:1.6;">
+                        <strong style="color:var(--txhi);display:block;margin-bottom:2px;">Presentation to the committee</strong>
+                        Presented to the Wilaya Investment Project Selection, Approval, and Financing Committee.
+                    </span>
+                </li>
+
+                <li style="display:flex; gap:12px; padding:10px 0; align-items:flex-start;">
+                    <span style="font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--t);background:var(--t12);border:1px solid var(--t30);border-radius:6px;padding:3px 8px;flex-shrink:0;margin-top:1px;">05</span>
+                    <span style="font-size:13px;color:var(--txdim);line-height:1.6;">
+                        <strong style="color:var(--txhi);display:block;margin-bottom:2px;">Certificate and start of activity</strong>
+                        Issuance of eligibility and financing certificate, administrative procedures, and start of new activity.
+                    </span>
+                </li>
+
+            </ol>
+        </div>
+    </div>
+
+</div>
+
+<!-- Registration link -->
+<div style="margin-bottom:4rem; display:flex; justify-content:center;">
+    <a href="https://myproject.nesda.dz/Inscription/CreateInscription/2"
+       target="_blank" rel="noopener noreferrer"
+       style="display:inline-flex;align-items:center;gap:10px;padding:.85rem 1.6rem;
+              background:var(--t12);border:1px solid var(--t30);border-radius:50px;
+              font-size:12px;letter-spacing:2px;text-transform:uppercase;
+              color:var(--t);font-weight:600;text-decoration:none;
+              transition:background .25s,border-color .25s,transform .2s;">
+        <i class="bi bi-box-arrow-up-right"></i>
+        Digital Registration Platform — Expansion
+    </a>
+</div>
+
+<!-- ══════════════════════════════════════════
+     DIVIDER
+══════════════════════════════════════════ -->
+<div class="at-divider" style="margin-bottom: 3rem;">
+    <div class="at-divider-line l"></div>
+    <span class="at-divider-label">Supported activity sectors</span>
+    <div class="at-divider-line r"></div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SECTORS GRID — 9 cards
+══════════════════════════════════════════ -->
+<div class="at-sectors-grid" style="grid-template-columns: repeat(3,1fr);">
+
+    <div class="at-sector-card">
+        
+        <div class="at-sector-icon" style="margin:0 auto .8rem;"><i class="bi bi-tree"></i></div>
+        <div class="at-sector-title" style="font-size:15px;font-weight:700;color:var(--txhi);text-shadow:none;letter-spacing:0;">Agriculture</div>
+        <div class="at-sector-body">Crops, livestock, agri-food</div>
+    </div>
+
+    <div class="at-sector-card">
+        
+        <div class="at-sector-icon" style="margin:0 auto .8rem;"><i class="bi bi-building-gear"></i></div>
+        <div class="at-sector-title" style="font-size:15px;font-weight:700;color:var(--txhi);text-shadow:none;letter-spacing:0;">Construction & Public Works</div>
+        <div class="at-sector-body">BTP, infrastructure</div>
+    </div>
+
+    <div class="at-sector-card">
+        
+        <div class="at-sector-icon" style="margin:0 auto .8rem;"><i class="bi bi-gear-wide-connected"></i></div>
+        <div class="at-sector-title" style="font-size:15px;font-weight:700;color:var(--txhi);text-shadow:none;letter-spacing:0;">Industry</div>
+        <div class="at-sector-body">Manufacturing, production</div>
+    </div>
+
+    <div class="at-sector-card">
+        
+        <div class="at-sector-icon" style="margin:0 auto .8rem;"><i class="bi bi-briefcase"></i></div>
+        <div class="at-sector-title" style="font-size:15px;font-weight:700;color:var(--txhi);text-shadow:none;letter-spacing:0;">Services</div>
+        <div class="at-sector-body">Commerce, consulting</div>
+    </div>
+
+    <div class="at-sector-card">
+        
+        <div class="at-sector-icon" style="margin:0 auto .8rem;"><i class="bi bi-water"></i></div>
+        <div class="at-sector-title" style="font-size:15px;font-weight:700;color:var(--txhi);text-shadow:none;letter-spacing:0;">Fishing</div>
+        <div class="at-sector-body">Maritime, aquaculture</div>
+    </div>
+
+    <div class="at-sector-card">
+        
+        <div class="at-sector-icon" style="margin:0 auto .8rem;"><i class="bi bi-droplet-half"></i></div>
+        <div class="at-sector-title" style="font-size:15px;font-weight:700;color:var(--txhi);text-shadow:none;letter-spacing:0;">Irrigation</div>
+        <div class="at-sector-body">Water management</div>
+    </div>
+
+    <div class="at-sector-card">
+        
+        <div class="at-sector-icon" style="margin:0 auto .8rem;"><i class="bi bi-truck"></i></div>
+        <div class="at-sector-title" style="font-size:15px;font-weight:700;color:var(--txhi);text-shadow:none;letter-spacing:0;">Transport</div>
+        <div class="at-sector-body">Freight, passenger</div>
+    </div>
+
+    <div class="at-sector-card">
+        
+        <div class="at-sector-icon" style="margin:0 auto .8rem;"><i class="bi bi-person-badge"></i></div>
+        <div class="at-sector-title" style="font-size:15px;font-weight:700;color:var(--txhi);text-shadow:none;letter-spacing:0;">Liberal Professions</div>
+        <div class="at-sector-body">Doctors, lawyers, architects</div>
+    </div>
+
+    <div class="at-sector-card">
+        
+        <div class="at-sector-icon" style="margin:0 auto .8rem;"><i class="bi bi-palette"></i></div>
+        <div class="at-sector-title" style="font-size:15px;font-weight:700;color:var(--txhi);text-shadow:none;letter-spacing:0;">Traditional Industry</div>
+        <div class="at-sector-body">Crafts, artisanal work</div>
+    </div>
+
+</div>
+
+
 </section>

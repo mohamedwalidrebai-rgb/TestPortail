@@ -28,26 +28,52 @@ namespace Ansej.Sidjeme.Web.Controllers
 
         public IActionResult Index()
         {
-            return View();
+            // Get the latest non-archived journal (single item) using the paged API
+            var result = _journalBusinessService.GetAllFilteredPaged(
+                x => !x.IsArchived,
+                "Id DESC",
+                0,
+                1,
+                _journalBusinessService.GetDefaultLoadProperties());
+
+            var journal = result?.Items?.FirstOrDefault();
+            if (journal == null)
+                return NotFound();
+
+            if (!string.IsNullOrEmpty(journal.PdfUrl))
+            {
+                var filePath = Path.Combine(_env.WebRootPath, journal.PdfUrl.TrimStart('/'));
+                ViewBag.FileExists = System.IO.File.Exists(filePath);
+                ViewBag.FullPath = $"/{journal.PdfUrl.TrimStart('/')}";
+            }
+            else
+            {
+                ViewBag.FileExists = false;
+                ViewBag.FullPath = "";
+            }
+
+            return View(journal);
         }
+
         [Authorize(Roles = "Admin,Article")]
         [HttpGet]
-        public IActionResult Add()
-        {
-            return View();
-        }
+        public IActionResult Add() => View();
+
         [Authorize(Roles = "Admin,Article")]
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Add(JournalViewModel model)
         {
             if (!ModelState.IsValid)
-            {
                 return View(model);
-            }
 
-            string relativePath = $"documents/journals/{CleanFileName(model.TitleFr)}";
+            // Step 1: Save with a temporary folder layout or direct safe file layout
+            // To completely prevent title rename issues, let's group by a sanitized string safely
+            string folderSlug = CleanFileName(model.TitleFr);
+            string relativePath = $"documents/journals/{folderSlug}";
+
             string filePath = await SaveUploadedFileAsync(model.PdfFile, relativePath, "Journal");
-            string filePathCoverImage = await SaveUploadedFileAsync(model.CoverPicture, relativePath,"CoverPic");
+            string filePathCoverImage = await SaveUploadedFileAsync(model.CoverPicture, relativePath, "CoverPic");
 
             var journal = new Journal
             {
@@ -57,21 +83,21 @@ namespace Ansej.Sidjeme.Web.Controllers
                 Description = model.Description,
                 PublishDate = model.PublishDate,
                 PdfUrl = filePath,
-                CoverPicture= filePathCoverImage,
+                CoverPicture = filePathCoverImage,
                 Author = model.Author,
                 CreatedAt = DateTime.Now,
                 IsArchived = false
             };
 
             var businessResult = _journalBusinessService.Add(journal);
-
-            return businessResult.Succeeded ? RedirectToAction("Paged") : View(model);
+            return businessResult.Succeeded ? RedirectToAction(nameof(Paged)) : View(model);
         }
+
         [Authorize(Roles = "Admin,Article")]
         [HttpGet("{id}")]
-        public  IActionResult Edit(int id)
+        public IActionResult Edit(int id)
         {
-            var journal =  _journalBusinessService.GetById(id);
+            var journal = _journalBusinessService.GetById(id);
             if (journal == null)
                 return NotFound();
 
@@ -85,73 +111,50 @@ namespace Ansej.Sidjeme.Web.Controllers
                 Author = journal.Author
             };
 
-
             var baseUrl = $"{Request.Scheme}://{Request.Host}/";
-            ViewBag.ExistingPdf = !string.IsNullOrEmpty(journal.PdfUrl)
-                ? baseUrl + journal.PdfUrl
-                : null;
-            ViewBag.ExistingCover = !string.IsNullOrEmpty(journal.CoverPicture)
-                ? baseUrl + journal.CoverPicture
-                : null;
-
-            //ViewBag.ExistingPdf = journal.PdfUrl;
-            //ViewBag.ExistingCover = journal.CoverPicture;
+            ViewBag.ExistingPdf = !string.IsNullOrEmpty(journal.PdfUrl) ? baseUrl + journal.PdfUrl.TrimStart('/') : null;
+            ViewBag.ExistingCover = !string.IsNullOrEmpty(journal.CoverPicture) ? baseUrl + journal.CoverPicture.TrimStart('/') : null;
 
             return View(model);
         }
 
         [Authorize(Roles = "Admin,Article")]
         [HttpPost("{id}")]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, JournalViewModel model)
         {
             if (!ModelState.IsValid)
-            {
                 return View(model);
-            }
 
             var journal = _journalBusinessService.GetById(id);
             if (journal == null)
                 return NotFound();
 
-            string relativePath = $"documents/journals/{CleanFileName(model.TitleFr)}";
+            // Retain the old folder paths pattern based on the journal record's original creation parameters 
+            // to prevent broken structural file maps if the user changes model.TitleFr
+            string originalFolder = !string.IsNullOrEmpty(journal.PdfUrl)
+                ? Path.GetDirectoryName(journal.PdfUrl).Replace("\\", "/").TrimStart('/')
+                : $"documents/journals/{CleanFileName(journal.TitleFr)}";
 
-            
             if (model.PdfFile != null && model.PdfFile.Length > 0)
             {
-
-                /*
-                // Delete old file if exists
-                if (!string.IsNullOrEmpty(journal.PdfUrl))
-                {
-                    string oldPath = Path.Combine(_env.WebRootPath, journal.PdfUrl);
-                    if (System.IO.File.Exists(oldPath))
-                        System.IO.File.Delete(oldPath);
-                }
-                */
-
-                
-                string newPdfPath = await SaveUploadedFileAsync(model.PdfFile, relativePath, "Journal");
+                string oldPdfPath = journal.PdfUrl;
+                string newPdfPath = await SaveUploadedFileAsync(model.PdfFile, originalFolder, "Journal");
                 journal.PdfUrl = newPdfPath;
+
+                // Safely clean up file storage asset out-of-band after tracking success
+                DeletePhysicalFile(oldPdfPath);
             }
 
-            // Handle Cover Picture re-upload
             if (model.CoverPicture != null && model.CoverPicture.Length > 0)
             {
-
-                /*
-                if (!string.IsNullOrEmpty(journal.CoverPicture))
-                {
-                    string oldCoverPath = Path.Combine(_env.WebRootPath, journal.CoverPicture);
-                    if (System.IO.File.Exists(oldCoverPath))
-                        System.IO.File.Delete(oldCoverPath);
-                }
-                */
-
-                string newCoverPath = await SaveUploadedFileAsync(model.CoverPicture, relativePath, "CoverPic");
+                string oldCoverPath = journal.CoverPicture;
+                string newCoverPath = await SaveUploadedFileAsync(model.CoverPicture, originalFolder, "CoverPic");
                 journal.CoverPicture = newCoverPath;
+
+                DeletePhysicalFile(oldCoverPath);
             }
 
-            // Update other fields
             journal.TitleAr = model.TitleAr;
             journal.TitleFr = model.TitleFr;
             journal.TitleEn = model.TitleEn;
@@ -160,72 +163,50 @@ namespace Ansej.Sidjeme.Web.Controllers
             journal.Author = model.Author;
 
             var result = _journalBusinessService.Update(journal);
-
-            if (result.Succeeded)
-                return RedirectToAction("Paged");
-
-            return View(model);
+            return result.Succeeded ? RedirectToAction(nameof(Paged)) : View(model);
         }
+
         [Authorize(Roles = "Admin,Article")]
         [HttpGet]
-        public IActionResult All() {
-
-            return View();
-        }
+        public IActionResult All() => View();
 
         public virtual IActionResult Paged(string search = "", int page = 1, int pageSize = 6)
         {
-            if (page < 1)
-                page = 1;
-
-            if (pageSize < 1)
-                pageSize = 6;
+            page = page < 1 ? 1 : page;
+            pageSize = pageSize < 1 ? 6 : pageSize;
 
             PagedResult<Journal> model;
+            int skip = (page - 1) * pageSize;
 
             if (!string.IsNullOrWhiteSpace(search))
             {
                 model = _journalBusinessService.GetAllFilteredPaged(
-                    x => (x.TitleAr.Contains(search) || x.Description.Contains(search)) && x.IsArchived == false,
-                    "Id DESC",
-                    (page - 1) * pageSize,
-                    pageSize,
-                    _journalBusinessService.GetDefaultLoadProperties());
+                    x => (x.TitleAr.Contains(search) || x.Description.Contains(search)) && !x.IsArchived,
+                    "Id DESC", skip, pageSize, _journalBusinessService.GetDefaultLoadProperties());
             }
             else
             {
-                model = _journalBusinessService.GetAllFilteredPaged(x => x.IsArchived == false,
-                    "Id DESC",
-                    (page - 1) * pageSize,
-                    pageSize,
-                    _journalBusinessService.GetDefaultLoadProperties());
+                model = _journalBusinessService.GetAllFilteredPaged(
+                    x => !x.IsArchived,
+                    "Id DESC", skip, pageSize, _journalBusinessService.GetDefaultLoadProperties());
             }
 
             ViewBag.search = search;
-
             return View(model);
         }
 
-    
-        [Route("{id}")]
+        [HttpGet("{id}")]
         public IActionResult View(int id)
         {
             var journal = _journalBusinessService.GetById(id);
-
             if (journal == null || journal.IsArchived)
-            {
                 return NotFound();
-            }
 
-            // Vérification du fichier
             if (!string.IsNullOrEmpty(journal.PdfUrl))
             {
-                // Extraire seulement le nom du fichier
-                string fileName = journal.PdfUrl.TrimStart('/').Replace("documents/journals/", "");
-
-                var filePath = Path.Combine(_env.WebRootPath, "documents", "journals", fileName);
+                var filePath = Path.Combine(_env.WebRootPath, journal.PdfUrl.TrimStart('/'));
                 ViewBag.FileExists = System.IO.File.Exists(filePath);
-                ViewBag.FullPath = $"/documents/journals/{fileName}";
+                ViewBag.FullPath = $"/{journal.PdfUrl.TrimStart('/')}";
             }
             else
             {
@@ -236,52 +217,48 @@ namespace Ansej.Sidjeme.Web.Controllers
             return View(journal);
         }
 
-        
-        public IActionResult DownloadPdf(string fileName)
+        [HttpGet]
+        public IActionResult DownloadPdf(string fileUrl)
         {
-            if (string.IsNullOrEmpty(fileName))
-                return BadRequest("Le nom du fichier est requis.");
+            if (string.IsNullOrEmpty(fileUrl))
+                return BadRequest("Le chemin du fichier est requis.");
 
-            // Nettoyer le nom du fichier pour éviter les attaques de traversée de répertoire
-            fileName = Path.GetFileName(fileName);
+            // Basic directory traversal sanity check
+            if (fileUrl.Contains("..") || !fileUrl.StartsWith("/documents/journals/"))
+                return BadRequest("Accès non autorisé.");
 
-            var filePath = Path.Combine(_env.WebRootPath, "documents", "journals", fileName);
+            var filePath = Path.Combine(_env.WebRootPath, fileUrl.TrimStart('/'));
 
             if (!System.IO.File.Exists(filePath))
                 return NotFound("Le fichier PDF est introuvable.");
 
             var fileBytes = System.IO.File.ReadAllBytes(filePath);
-            var contentType = "application/pdf";
-
-            return File(fileBytes, contentType, fileName);
+            return File(fileBytes, "application/pdf", Path.GetFileName(filePath));
         }
 
         [Authorize(Roles = "Admin,Article")]
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public IActionResult GetAllJournalsDataTable(DataTableAjaxModel model)
         {
             GetDataTableParameters(model, out string search, out string orderBy, out int startRowIndex, out int maxRows);
 
-            if (!string.IsNullOrEmpty(search))
+            var result = !string.IsNullOrEmpty(search)
+                ? _journalBusinessService.GetAllFilteredPaged(x => x.TitleAr.Contains(search), orderBy, startRowIndex, maxRows, _journalBusinessService.GetDefaultLoadProperties())
+                : _journalBusinessService.GetAllPaged(orderBy, startRowIndex, maxRows, _journalBusinessService.GetDefaultLoadProperties());
+
+            return Json(new JQueryDataTableRetunedData<Journal>
             {
-                var result = _journalBusinessService.GetAllFilteredPaged(x => x.TitleAr.Contains(search),
-                   orderBy, startRowIndex, maxRows, _journalBusinessService.GetDefaultLoadProperties());
-
-
-                return Json(new JQueryDataTableRetunedData<Journal> { draw = model.draw, recordsFiltered = result.TotalCount, recordsTotal = result.TotalCount, data = result.Items });
-            }
-            else
-            {
-                var result = _journalBusinessService.GetAllPaged(orderBy, startRowIndex, maxRows, _journalBusinessService.GetDefaultLoadProperties());
-
-
-                return Json(new JQueryDataTableRetunedData<Journal> { draw = model.draw, recordsFiltered = result.TotalCount, recordsTotal = result.TotalCount, data = result.Items });
-            }
+                draw = model.draw,
+                recordsFiltered = result.TotalCount,
+                recordsTotal = result.TotalCount,
+                data = result.Items
+            });
         }
 
         [Authorize(Roles = "Admin,Article")]
-        [Route("{id}")]
-        [HttpPost]
+        [HttpPost("{id}")]
+        [ValidateAntiForgeryToken]
         public IActionResult ToggleArchive(int id)
         {
             var journal = _journalBusinessService.GetById(id);
@@ -289,35 +266,26 @@ namespace Ansej.Sidjeme.Web.Controllers
                 return NotFound();
 
             journal.IsArchived = !journal.IsArchived;
-
             var result = _journalBusinessService.Update(journal);
             return result.Succeeded ? Ok() : StatusCode(500);
         }
 
-
-        #region Helper Methods
+        #region Helpers
 
         private async Task<string> SaveUploadedFileAsync(IFormFile file, string relativeFolderPath, string fileBaseName)
         {
             if (file == null || file.Length == 0)
                 throw new ArgumentException("Le fichier est vide.");
 
-            string wwwrootPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
-
-            if (relativeFolderPath.StartsWith("/"))
-                relativeFolderPath = relativeFolderPath.TrimStart('/');
-
-            string absoluteFolderPath = Path.Combine(wwwrootPath, relativeFolderPath);
+            relativeFolderPath = relativeFolderPath.Replace("\\", "/").TrimStart('/');
+            string absoluteFolderPath = Path.Combine(_env.WebRootPath, relativeFolderPath);
 
             if (!Directory.Exists(absoluteFolderPath))
                 Directory.CreateDirectory(absoluteFolderPath);
 
             string extension = Path.GetExtension(file.FileName);
-            string timestamp = DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss");
-
-
-            string cleanedBaseName = CleanFileName(fileBaseName);
-            string safeFileName = $"{cleanedBaseName}_{timestamp}{extension}";
+            string timestamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
+            string safeFileName = $"{CleanFileName(fileBaseName)}_{timestamp}{extension}";
 
             string fullPath = Path.Combine(absoluteFolderPath, safeFileName);
 
@@ -325,43 +293,44 @@ namespace Ansej.Sidjeme.Web.Controllers
             {
                 await file.CopyToAsync(stream);
             }
-                return $"/{relativeFolderPath}/{safeFileName}";
+
+            return $"/{relativeFolderPath}/{safeFileName}";
         }
 
-        string CleanFileName(string input)
+        private void DeletePhysicalFile(string relativePath)
         {
+            if (string.IsNullOrEmpty(relativePath)) return;
+            try
+            {
+                string absolutePath = Path.Combine(_env.WebRootPath, relativePath.TrimStart('/'));
+                if (System.IO.File.Exists(absolutePath))
+                    System.IO.File.Delete(absolutePath);
+            }
+            catch (IOException) { /* Log warning if locked */ }
+        }
+
+        private string CleanFileName(string input)
+        {
+            if (string.IsNullOrEmpty(input)) return "journal_file";
             var invalidChars = Path.GetInvalidFileNameChars();
             var cleaned = new string(input.Where(ch => !invalidChars.Contains(ch)).ToArray());
             return cleaned.Replace(" ", "_");
         }
 
-
         protected static void GetDataTableParameters(DataTableAjaxModel model, out string search, out string orderBy, out int startRowIndex, out int maxRows)
         {
             maxRows = model.length;
             startRowIndex = model.start;
-            string sortBy = "", sortDir = "";
+            orderBy = "";
 
-            if (model.order != null)
+            if (model.order != null && model.order.Count > 0 && model.columns != null)
             {
-                // in this example we just default sort on the 1st column
-                sortBy = model.columns[model.order[0].column].data;
-                sortDir = model.order[0].dir.ToLower();
-                orderBy = sortBy + " " + sortDir;
-            }
-            else
-            {
-                orderBy = "";
+                string sortBy = model.columns[model.order[0].column].data;
+                string sortDir = model.order[0].dir.ToLower();
+                orderBy = $"{sortBy} {sortDir}";
             }
 
-            if (model.search.value != null)
-            {
-                search = model.search.value;
-            }
-            else
-            {
-                search = "";
-            }
+            search = model.search?.value ?? "";
         }
         #endregion
     }

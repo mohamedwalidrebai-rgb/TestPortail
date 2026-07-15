@@ -2974,4 +2974,94 @@ The programme is a contribution to strengthening the role of local communities a
   <data name="MessageDG" xml:space="preserve">
     <value>CEO's message</value>
   </data>
+<data name="LectureMag" xml:space="preserve">
+  <value>Magazine</value>
+</data>
+<data name="MagBadge" xml:space="preserve">
+  <value>NESDA Mag</value>
+</data>
+<data name="MagEyebrow" xml:space="preserve">
+  <value>Our Publication</value>
+</data>
+<data name="MagSubtitle" xml:space="preserve">
+  <value>Discover</value>
+</data>
+<data name="MagTitle" xml:space="preserve">
+  <value>NESDA Magazine</value>
+</data>
+<data name="MagIntro" xml:space="preserve">
+  <value>NESDA Mag is the flagship publication of the National Entrepreneurship Support and Development Agency — Algeria's first magazine entirely dedicated to entrepreneurship. Born from NESDA's mission to grow a culture of enterprise nationwide, it serves as both a knowledge base and an interactive platform bringing together founders, mentors, investors, and institutions across the entrepreneurship ecosystem.</value>
+</data>
+<data name="MagHighlight1" xml:space="preserve">
+  <value>Field insights</value>
+</data>
+<data name="MagHighlight2" xml:space="preserve">
+  <value>Founder stories</value>
+</data>
+<data name="MagHighlight3" xml:space="preserve">
+  <value>Ecosystem trends</value>
+</data>
+
+<data name="Magazine_Vision_Eyebrow" xml:space="preserve">
+  <value>Our Vision</value>
+</data>
+<data name="Magazine_Vision_Title" xml:space="preserve">
+  <value>A Reference for Algeria's Entrepreneurship Ecosystem</value>
+</data>
+<data name="Magazine_Vision_Text" xml:space="preserve">
+  <value>NESDA Mag is designed to become the go-to reference for anyone building, mentoring, or investing in Algerian ventures — combining field research, founder stories, and policy insight into a single trusted publication.</value>
+</data>
+
+<data name="Magazine_Issues_Subtitle" xml:space="preserve">
+  <value>Archive</value>
+</data>
+<data name="Magazine_Issues_Title" xml:space="preserve">
+  <value>Latest Magazines</value>
+</data>
+<data name="Magazine_JournalLabel" xml:space="preserve">
+  <value>Magazine</value>
+</data>
+<data name="Magazine_ReadNow" xml:space="preserve">
+  <value>Read Now</value>
+</data>
+<data name="Magazine_NoIssues" xml:space="preserve">
+  <value>No magazines have been published yet</value>
+</data>
+<data name="Magazine_NoIssuesSub" xml:space="preserve">
+  <value>New magazine editions are currently being compiled. Check back soon.</value>
+</data>
+<data name="VoirTout" xml:space="preserve">
+  <value>View All</value>
+</data>
+
+<data name="Magazine_Offerings_Subtitle" xml:space="preserve">
+  <value>What You'll Find Inside</value>
+</data>
+<data name="Magazine_Offerings_Title" xml:space="preserve">
+  <value>Built Around the Ecosystem</value>
+</data>
+<data name="Magazine_Offer1_Title" xml:space="preserve">
+  <value>Field Insights</value>
+</data>
+<data name="Magazine_Offer1_Text" xml:space="preserve">
+  <value>Practical knowledge drawn directly from Algeria's entrepreneurship landscape.</value>
+</data>
+<data name="Magazine_Offer2_Title" xml:space="preserve">
+  <value>Founder Stories</value>
+</data>
+<data name="Magazine_Offer2_Text" xml:space="preserve">
+  <value>Interviews and case studies from entrepreneurs across every sector.</value>
+</data>
+<data name="Magazine_Offer3_Title" xml:space="preserve">
+  <value>Data &amp; Trends</value>
+</data>
+<data name="Magazine_Offer3_Text" xml:space="preserve">
+  <value>Market indicators and ecosystem analysis to guide decisions.</value>
+</data>
+<data name="Magazine_Offer4_Title" xml:space="preserve">
+  <value>Ecosystem Network</value>
+</data>
+<data name="Magazine_Offer4_Text" xml:space="preserve">
+  <value>A shared platform connecting founders, mentors, and institutions.</value>
+</data>
 </root>

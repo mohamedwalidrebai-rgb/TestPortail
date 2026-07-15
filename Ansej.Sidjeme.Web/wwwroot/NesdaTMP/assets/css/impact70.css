@@ -78,7 +78,7 @@
 .imp-dot {
     width: 6px; height: 6px; border-radius: 50%;
     background: var(--teal); box-shadow: 0 0 8px rgba(65,193,186,0.9);
-    flex-shrink: 0; animation: imp-pulse 2s ease-in-out infinite;
+    flex-shrink: 0; animation: imp-pulse 1s ease-in-out infinite;
 }
 @keyframes imp-pulse {
     0%, 100% { opacity: 1; transform: scale(1); }

@@ -6,7 +6,7 @@
 }
 
 @section head {
-    <link href="~/NesdaTMP/assets/css/magazine.css" rel="stylesheet" asp-append-version="true" />
+    <link href="~/NesdaTMP/assets/css/impact70.css" rel="stylesheet" asp-append-version="true" />
     <link href="~/NesdaTMP/assets/css/hero-section2.css" rel="stylesheet" asp-append-version="true" />
 }
 
@@ -20,105 +20,7 @@
     }
 )
 
-<div class="magazine-page">
-    <section class="magazine-section">
-        <div class="ct-container">
-            
-            @* 2. BLOC INTRODUCTION (FLEXBOX ENGINE) *@
-            <div class="intro-row">
-                <div class="ct-intro-flex">
-                    
-                    <!-- Panneau de Texte de Présentation -->
-                    <div class="ct-intro-text-pane">
-                        <div class="intro-content">
-                            <h2>
-                                @messagesLocalizer["Mag"] <span>@messagesLocalizer["MagNesda"]</span>
-                            </h2>
-                            <p class="lead">
-                                @messagesLocalizer["MagText"]
-                            </p>
-                        </div>
-                    </div>
-                    
-                    <!-- Panneau Illustration (Cadre Tech de l'E-Journal) -->
-                    <div class="ct-intro-img-pane">
-                        <div class="intro-image">
-                            <img src="~/NesdaTMP/assets/img/NesdaImg/Ejournal.png" alt="E-Journal Overview" asp-append-version="true" />
-                        </div>
-                    </div>
 
-                </div>
-            </div>
-
-            @* 3. GRILLE ARCHITECTURALE DES MAGAZINES / PUBLICATIONS *@
-            <div class="ct-mag-grid">
-                
-                <!-- Édition Récente 01 -->
-                <div class="info-item">
-                    <div class="info-header">
-                        <h5>@messagesLocalizer["Mag_EditionLatest_Title"]</h5>
-                        <div class="info-icon">
-                            <i class="bi bi-journal-text"></i>
-                        </div>
-                    </div>
-                    <div class="info-content">
-                        <p>@messagesLocalizer["Mag_EditionLatest_Desc"]</p>
-                        <ul>
-                            <li>@messagesLocalizer["Mag_EditionLatest_Feature1"]</li>
-                            <li>@messagesLocalizer["Mag_EditionLatest_Feature2"]</li>
-                            <li>@messagesLocalizer["Mag_EditionLatest_Feature3"]</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Édition Spéciale 02 -->
-                <div class="info-item">
-                    <div class="info-header">
-                        <h5>@messagesLocalizer["Mag_EditionSpecial_Title"]</h5>
-                        <div class="info-icon">
-                            <i class="bi bi-bookmark-star"></i>
-                        </div>
-                    </div>
-                    <div class="info-content">
-                        <p>@messagesLocalizer["Mag_EditionSpecial_Desc"]</p>
-                        <ul>
-                            <li>@messagesLocalizer["Mag_EditionSpecial_Feature1"]</li>
-                            <li>@messagesLocalizer["Mag_EditionSpecial_Feature2"]</li>
-                        </ul>
-                    </div>
-                </div>
-
-            </div>
-
-            @* 4. BLOC DE CITATION ÉDITORIALE (QUOTE CARD) *@
-            <div class="quote-card">
-                <div class="quote-icon">
-                    <i class="bi bi-quote"></i>
-                </div>
-                <blockquote>
-                    @messagesLocalizer["Mag_Quote_Text"]
-                </blockquote>
-                <div class="author">@messagesLocalizer["Mag_Quote_Author"]</div>
-                <div class="author-title">@messagesLocalizer["Mag_Quote_AuthorTitle"]</div>
-            </div>
-
-            @* 5. ENCART D'ACTION DE FIN DE PAGE (CALL TO ACTION) *@
-            <div class="cta-card">
-                <div class="card-icon">
-                    <i class="bi bi-cloud-arrow-down"></i>
-                </div>
-                <h3>@messagesLocalizer["Mag_Cta_Title"]</h3>
-                <p>@messagesLocalizer["Mag_Cta_Desc"]</p>
-                
-                <a href="#" class="ct-custom-btn">
-                    <span>@messagesLocalizer["Mag_Cta_ButtonText"]</span>
-                    <i class="bi bi-arrow-right"></i>
-                </a>
-            </div>
-
-        </div>
-    </section>
-</div>
 <section class="imp-section">
 
     <div class="imp-bg-grid" aria-hidden="true"></div>

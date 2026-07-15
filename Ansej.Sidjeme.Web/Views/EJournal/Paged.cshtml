@@ -4,23 +4,37 @@
 @{
     ViewData["Title"] = messageslocalizer["LectureMag"].Value;
 
-    // Récupère le nom de la culture (ex: "ar", "ar-SA", "en", "en-US")
     var currentLanguage = CultureInfo.CurrentCulture.Name;
-
-    // Vérifie si c'est de l'arabe
     bool isArabic = currentLanguage.StartsWith("ar");
+
+    var featured = Model.Items;
+
+    var heroViewModel = new PageTitleViewModel2
+    {
+        ImageSrc = Url.Content("~/NesdaTMP/assets/img/NesdaImg/Ejournal.png"),
+        BadgeText = messageslocalizer["MagBadge"]?.Value,
+        EyebrowText = messageslocalizer["MagEyebrow"]?.Value,
+        Subtitle = messageslocalizer["MagSubtitle"]?.Value,
+        Title = messageslocalizer["MagTitle"]?.Value,
+        LeadText = messageslocalizer["MagIntro"]?.Value,
+        Pills = new List<PillItem>
+        {
+            new PillItem { Icon = "bi bi-journal-richtext", Label = messageslocalizer["MagHighlight1"]?.Value },
+            new PillItem { Icon = "bi bi-people", Label = messageslocalizer["MagHighlight2"]?.Value },
+            new PillItem { Icon = "bi bi-graph-up-arrow", Label = messageslocalizer["MagHighlight3"]?.Value }
+        }
+    };
 }
 
-@section head{
-    
+@section head {
     <link href="~/NesdaTMP/assets/css/init.css" asp-append-version="true" rel="stylesheet">
     <link href="~/NesdaTMP/assets/css/variables.css" asp-append-version="true" rel="stylesheet">
     <link href="~/NesdaTMP/assets/css/hero-section2.css" rel="stylesheet" asp-append-version="true" />
-    <link href="~/NesdaTMP/assets/css/journal.css" asp-append-version="true" rel="stylesheet">
+    <link href="~/NesdaTMP/assets/css/magazine.css" asp-append-version="true" rel="stylesheet">
 }
 
 <div class="pv-page">
-    
+
     @await Html.PartialAsync(
         "Components/PartialHero/_PageTitle",
         new PageTitleViewModel
@@ -30,58 +44,82 @@
         }
     )
 
-    <section class="journals-section">
-        <div class="container">
-            
-            <div class="section-header">
-                <h2>@messageslocalizer["LeMag"] <span>@messageslocalizer["Electronique"]</span></h2>
-                <p>@messageslocalizer["DernierNews"]</p>
+    @await Html.PartialAsync("Components/PartialHero/_PageAbout2", heroViewModel)
+
+    <div class="mag-wrap">
+
+        <div class="mag-glow-a"></div>
+        <div class="mag-glow-b"></div>
+        <div class="mag-lines"></div>
+
+        <!-- ============ VISION ============ -->
+        <div class="mag-vision">
+            <div class="mag-panel">
+                <div class="mag-corner tl"></div>
+                <div class="mag-corner tr"></div>
+                <div class="mag-corner bl"></div>
+                <div class="mag-corner br"></div>
+
+                <div class="mag-panel-inner">
+                    <div class="mag-panel-sweep"></div>
+                    <div class="mag-eyebrow">
+                        <span class="mag-dot"></span>
+                        <span class="mag-eyebrow-text">@messageslocalizer["Magazine_Vision_Eyebrow"]</span>
+                        <span class="mag-eyebrow-line"></span>
+                    </div>
+                    <h3 class="mag-panel-title">@messageslocalizer["Magazine_Vision_Title"]</h3>
+                    <p class="mag-panel-text">@messageslocalizer["Magazine_Vision_Text"]</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ JOURNAL GRID ============ -->
+        <div class="mag-issues">
+            <div class="mag-section-head">
+                <span class="mag-subtitle">@messageslocalizer["Magazine_Issues_Subtitle"]</span>
+                <h3 class="mag-section-title">@messageslocalizer["Magazine_Issues_Title"]</h3>
             </div>
 
-            @if (Model != null && Model.Items.Any())
-{
-    var itemCount = Model.Items.Count();
-    
-    <div class="magazine-page">
-        <section class="magazine-section">
-            <div class="ct-container">
-                
-                <div class="ct-mag-grid journals-grid" data-count="@itemCount">
-                    @foreach (var post in Model.Items)
+            @if (featured != null && featured.Any())
+            {
+                <div class="mag-card-grid">
+                    @foreach (var post in featured)
                     {
-                        <article class="info-item journal-card">
-                            <a asp-controller="Ejournal" asp-action="View" asp-route-id="@post.Id" style="text-decoration: none; display: block;">
+                        <article class="mag-card">
+                            <div class="mag-corner tl"></div>
+                            <div class="mag-corner tr"></div>
+                            <div class="mag-corner bl"></div>
+                            <div class="mag-corner br"></div>
 
-                                <div class="info-header">
-                                    <h5>Magazine No. @post.Id</h5>
-                                    <div class="info-icon">
-                                        <i class="bi bi-journal-text"></i>
-                                    </div>
-                                </div>
-                                
-                                <div class="info-content journal-content">
-                                    <span class="post-category" style="color: var(--teal); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 0.5rem;">
-                                        Communication
-                                    </span>
-                                    
-                                    <h2 class="journal-title" style="font-family: var(--font-serif); font-size: 20px; color: var(--text-hi); margin: 0 0 1rem 0;">
-                                        Magazine No. @post.Id
-                                    </h2>
-                                    
-                                    <div class="intro-image journal-cover" style="margin-bottom: 1.5rem;">
-                                        <img src="@post.CoverPicture" alt="No. @post.Id" />
-                                    </div>
-                                                
-                                    <div class="post-meta" style="margin-bottom: 1.5rem;">
-                                        <time datetime="@post.CreatedAt.ToString("yyyy-MM-dd")" style="font-size: 13px; color: var(--text-dim); display: inline-flex; align-items: center; gap: 8px;">
-                                            <i class="bi bi-calendar3" style="color: var(--teal);"></i>
-                                            @post.CreatedAt.ToString("dd MMMM yyyy")
-                                        </time>
+                            <a asp-controller="Ejournal" asp-action="View" asp-route-id="@post.Id" class="mag-card-link">
+
+                                <div class="mag-card-inner">
+                                    <div class="mag-card-sweep"></div>
+
+                                    <div class="mag-card-cover">
+                                        <img src="@post.CoverPicture" alt="Magazine No. @post.Id" class="mag-card-img" />
+
+                                        <div class="mag-card-zoom-overlay">
+                                            <div class="mag-zoom-icon">
+                                                <i class="bi bi-zoom-in"></i>
+                                            </div>
+                                        </div>
+
+                                        <span class="mag-card-badge">
+                                            <span class="mag-badge-dot"></span>
+                                            @messageslocalizer["Magazine_JournalLabel"] @post.Id
+                                        </span>
                                     </div>
 
-                                    <div style="text-align: right;">
-                                        <span class="ct-custom-btn">
-                                            Read Issue <i class="bi bi-arrow-right"></i>
+                                    <div class="mag-card-body">
+                                        <span class="mag-card-date">
+                                            <i class="bi bi-calendar3"></i>
+                                            @post.CreatedAt.ToString("dd MMMM yyyy", CultureInfo.CurrentCulture)
+                                        </span>
+                                        <h4 class="mag-card-title">@messageslocalizer["Magazine_JournalLabel"] No. @post.Id</h4>
+                                        <span class="mag-card-cta">
+                                            @messageslocalizer["Magazine_ReadNow"]
+                                            <i class="bi bi-arrow-right"></i>
                                         </span>
                                     </div>
                                 </div>
@@ -91,95 +129,91 @@
                     }
                 </div>
 
-            </div>
-        </section>
-    </div>
-}
-else
-{
-    <div class="magazine-page">
-        <section class="magazine-section">
-            <div class="ct-container">
-                <div class="cta-card no-articles">
-                    <div class="card-icon">
+                @if (Model.TotalCount > featured.Count)
+                {
+                    <div class="mag-view-all">
+                        <a class="ct-custom-btn" asp-controller="Ejournal" asp-action="Paged">
+                            @messageslocalizer["VoirTout"] <i class="bi bi-arrow-left"></i>
+                        </a>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="mag-empty">
+                    <div class="mag-empty-icon">
                         <i class="bi bi-newspaper"></i>
                     </div>
-                    <h3 class="empty-state-title">No magazines available</h3>
-                    <p>New high-tech editions are currently being compiled. Check back soon.</p>
+                    <h3>@messageslocalizer["Magazine_NoIssues"]</h3>
+                    <p>@messageslocalizer["Magazine_NoIssuesSub"]</p>
                 </div>
-            </div>
-        </section>
-    </div>
-}
+            }
         </div>
-    </section>
 
-    @if (Model != null && Model.Items.Any())
-    {
-        <section id="pagination-2" class="pagination-2 section">
-            <div class="container">
-                @{
-                    int totalPages = (int)Math.Ceiling((double)Model.TotalCount / Model.PageSize);
-                    bool previousEnabled = Model.Page > 1;
-                    bool nextEnabled = Model.Page < totalPages;
-                }
-
-                <nav class="d-flex justify-content-center" aria-label="Page navigation">
-                    <ul class="pagination-list">
-                        @* Previous Link *@
-                        <li class="@(previousEnabled ? "" : "disabled")">
-                            <a asp-action="Paged"
-                               asp-route-page="@(Model.Page - 1)"
-                               asp-route-search="@ViewBag.search"
-                               aria-label="Previous page">
-                                <i class="bi bi-arrow-right"></i>
-                                <span class="d-none d-sm-inline"> @messageslocalizer["precedent"]</span>
-                            </a>
-                        </li>
-
-                        @* Page Numbers *@
-                        @for (int i = 1; i <= totalPages; i++)
-                        {
-                            bool isActive = i == Model.Page;
-                            <li>
-                                <a class="@(isActive ? "active" : "")"
-                                   asp-action="Paged"
-                                   asp-route-page="@i"
-                                   asp-route-search="@ViewBag.search">@i</a>
-                            </li>
-                        }
-
-                        @* Next Link *@
-                        <li class="@(nextEnabled ? "" : "disabled")">
-                            <a asp-action="Paged"
-                               asp-route-page="@(Model.Page + 1)"
-                               asp-route-search="@ViewBag.search"
-                               aria-label="Next page">
-                                <span class="d-none d-sm-inline"> @messageslocalizer["suivant"]  </span>
-                                <i class="bi bi-arrow-left"></i>
-                            </a>
-                        </li>
-                    </ul>
-                </nav>
+        <!-- ============ OFFERINGS ============ -->
+        <div class="mag-offerings">
+            <div class="mag-section-head">
+                <span class="mag-subtitle">@messageslocalizer["Magazine_Offerings_Subtitle"]</span>
+                <h3 class="mag-section-title">@messageslocalizer["Magazine_Offerings_Title"]</h3>
             </div>
-        </section>
-    }
-</div>
 
-@section Scripts {
-    <script>
-        // Smooth scroll for pagination
-        document.addEventListener('DOMContentLoaded', function () {
-            document.querySelectorAll('.pagination-list a').forEach(link => {
-                link.addEventListener('click', function (e) {
-                    if (!this.parentElement.classList.contains('disabled')) {
-                        window.scrollTo({
-                            top: 0,
-                            behavior: 'smooth'
-                        });
-                    }
-                });
-            });
-        });
-    </script>
-}
+            <div class="mag-offer-grid">
+
+                <div class="mag-offer">
+                    <div class="mag-corner tl"></div>
+                    <div class="mag-corner tr"></div>
+                    <div class="mag-corner bl"></div>
+                    <div class="mag-corner br"></div>
+                    <div class="mag-offer-inner">
+                        <div class="mag-offer-sweep"></div>
+                        <i class="bi bi-lightbulb mag-offer-icon"></i>
+                        <h4>@messageslocalizer["Magazine_Offer1_Title"]</h4>
+                        <p>@messageslocalizer["Magazine_Offer1_Text"]</p>
+                    </div>
+                </div>
+
+                <div class="mag-offer">
+                    <div class="mag-corner tl"></div>
+                    <div class="mag-corner tr"></div>
+                    <div class="mag-corner bl"></div>
+                    <div class="mag-corner br"></div>
+                    <div class="mag-offer-inner">
+                        <div class="mag-offer-sweep"></div>
+                        <i class="bi bi-people mag-offer-icon"></i>
+                        <h4>@messageslocalizer["Magazine_Offer2_Title"]</h4>
+                        <p>@messageslocalizer["Magazine_Offer2_Text"]</p>
+                    </div>
+                </div>
+
+                <div class="mag-offer">
+                    <div class="mag-corner tl"></div>
+                    <div class="mag-corner tr"></div>
+                    <div class="mag-corner bl"></div>
+                    <div class="mag-corner br"></div>
+                    <div class="mag-offer-inner">
+                        <div class="mag-offer-sweep"></div>
+                        <i class="bi bi-bar-chart-line mag-offer-icon"></i>
+                        <h4>@messageslocalizer["Magazine_Offer3_Title"]</h4>
+                        <p>@messageslocalizer["Magazine_Offer3_Text"]</p>
+                    </div>
+                </div>
+
+                <div class="mag-offer">
+                    <div class="mag-corner tl"></div>
+                    <div class="mag-corner tr"></div>
+                    <div class="mag-corner bl"></div>
+                    <div class="mag-corner br"></div>
+                    <div class="mag-offer-inner">
+                        <div class="mag-offer-sweep"></div>
+                        <i class="bi bi-globe2 mag-offer-icon"></i>
+                        <h4>@messageslocalizer["Magazine_Offer4_Title"]</h4>
+                        <p>@messageslocalizer["Magazine_Offer4_Text"]</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>

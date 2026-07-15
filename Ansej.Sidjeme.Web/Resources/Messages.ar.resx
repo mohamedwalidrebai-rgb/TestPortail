@@ -2851,4 +2851,94 @@
   <data name="InscriptionsCNRCTitle" type="System.Resources.ResXNullRef, System.Windows.Forms">
     <value />
   </data>
+<data name="LectureMag" xml:space="preserve">
+  <value>مجلة</value>
+</data>
+<data name="MagBadge" xml:space="preserve">
+  <value>NESDA Mag</value>
+</data>
+<data name="MagEyebrow" xml:space="preserve">
+  <value>إصدارنا</value>
+</data>
+<data name="MagSubtitle" xml:space="preserve">
+  <value>اكتشف</value>
+</data>
+<data name="MagTitle" xml:space="preserve">
+  <value>مجلة NESDA</value>
+</data>
+<data name="MagIntro" xml:space="preserve">
+  <value>مجلة NESDA Mag هي الإصدار الرائد للوكالة الوطنية لدعم وتطوير المقاولاتية، وهي أول مجلة جزائرية مخصصة بالكامل لمجال ريادة الأعمال. انطلقت من التزام الوكالة بترسيخ ثقافة المقاولاتية على المستوى الوطني، لتكون قاعدة معرفية ومنصة تفاعلية تجمع بين رواد الأعمال والمرشدين والمستثمرين ومختلف الفاعلين في المنظومة المقاولاتية.</value>
+</data>
+<data name="MagHighlight1" xml:space="preserve">
+  <value>رؤى ميدانية</value>
+</data>
+<data name="MagHighlight2" xml:space="preserve">
+  <value>قصص رواد الأعمال</value>
+</data>
+<data name="MagHighlight3" xml:space="preserve">
+  <value>اتجاهات المنظومة</value>
+</data>
+
+<data name="Magazine_Vision_Eyebrow" xml:space="preserve">
+  <value>رؤيتنا</value>
+</data>
+<data name="Magazine_Vision_Title" xml:space="preserve">
+  <value>مرجع لمنظومة ريادة الأعمال في الجزائر</value>
+</data>
+<data name="Magazine_Vision_Text" xml:space="preserve">
+  <value>صُممت مجلة NESDA Mag لتصبح المرجع الأساسي لكل من يبني أو يرافق أو يستثمر في المشاريع الجزائرية، من خلال الجمع بين البحث الميداني وقصص رواد الأعمال والرؤى المتعلقة بالسياسات في إصدار واحد موثوق.</value>
+</data>
+
+<data name="Magazine_Issues_Subtitle" xml:space="preserve">
+  <value>الأرشيف</value>
+</data>
+<data name="Magazine_Issues_Title" xml:space="preserve">
+  <value>آخر أعداد المجلة</value>
+</data>
+<data name="Magazine_JournalLabel" xml:space="preserve">
+  <value>مجلة</value>
+</data>
+<data name="Magazine_ReadNow" xml:space="preserve">
+  <value>اقرأ الآن</value>
+</data>
+<data name="Magazine_NoIssues" xml:space="preserve">
+  <value>لم يتم نشر أي مجلة بعد</value>
+</data>
+<data name="Magazine_NoIssuesSub" xml:space="preserve">
+  <value>يتم حالياً إعداد أعداد جديدة من المجلة. تابعونا قريباً.</value>
+</data>
+<data name="VoirTout" xml:space="preserve">
+  <value>عرض الكل</value>
+</data>
+
+<data name="Magazine_Offerings_Subtitle" xml:space="preserve">
+  <value>ماذا ستجد بالداخل</value>
+</data>
+<data name="Magazine_Offerings_Title" xml:space="preserve">
+  <value>مصممة حول المنظومة</value>
+</data>
+<data name="Magazine_Offer1_Title" xml:space="preserve">
+  <value>رؤى ميدانية</value>
+</data>
+<data name="Magazine_Offer1_Text" xml:space="preserve">
+  <value>معارف عملية مستمدة مباشرة من واقع ريادة الأعمال في الجزائر.</value>
+</data>
+<data name="Magazine_Offer2_Title" xml:space="preserve">
+  <value>قصص رواد الأعمال</value>
+</data>
+<data name="Magazine_Offer2_Text" xml:space="preserve">
+  <value>مقابلات ودراسات حالة لرواد أعمال من مختلف القطاعات.</value>
+</data>
+<data name="Magazine_Offer3_Title" xml:space="preserve">
+  <value>البيانات والاتجاهات</value>
+</data>
+<data name="Magazine_Offer3_Text" xml:space="preserve">
+  <value>مؤشرات السوق وتحليل المنظومة لدعم اتخاذ القرار.</value>
+</data>
+<data name="Magazine_Offer4_Title" xml:space="preserve">
+  <value>شبكة المنظومة</value>
+</data>
+<data name="Magazine_Offer4_Text" xml:space="preserve">
+  <value>منصة مشتركة تربط بين رواد الأعمال والمرشدين والمؤسسات.</value>
+</data>
 </root>

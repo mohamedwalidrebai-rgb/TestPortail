@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════
    NESDA Flipbook — flipbook.js
    Requires: GSAP + PDF.js loaded before this script
-   Globals:  PDF_URL, JOURNAL_ID, JOURNAL_TITLE (set inline in Razor view)
+   Globals:  PDF_URL, JOURNAL_ID, JOURNAL_TITLE
    ═══════════════════════════════════════════════════════ */
 
 pdfjsLib.GlobalWorkerOptions.workerSrc =
@@ -15,7 +15,7 @@ let totalPages = 0;
 let spreadIndex = 0;
 let animating = false;
 
-const isMobile = () => window.innerWidth <= 600;
+const isMobile = () => window.innerWidth <= 768;
 
 /* ═══════════════════════════════════════════════════════
    DOM REFERENCES
@@ -56,6 +56,8 @@ async function renderPage(pageNum, canvas, scale) {
     const viewport = page.getViewport({ scale });
     canvas.width = viewport.width;
     canvas.height = viewport.height;
+    canvas.style.width = '100%';
+    canvas.style.height = '100%';
     const ctx = canvas.getContext('2d');
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     await page.render({ canvasContext: ctx, viewport }).promise;
@@ -74,55 +76,40 @@ function setFace(phEl, canvasEl, badgeEl, pageNum) {
     renderPage(pageNum, canvasEl);
 }
 
+function clearCanvas(canvas, placeholder) {
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    canvas.width = 1;
+    canvas.height = 1;
+    canvas.style.display = 'none';
+    if (placeholder) placeholder.style.display = 'flex';
+}
+
 /* ═══════════════════════════════════════════════════════
    SPREAD HELPERS
+   Spread 0 → cover alone on right
+   Spread 1 → pages 2,3  |  Spread 2 → pages 4,5 …
    ═══════════════════════════════════════════════════════ */
 function totalSpreads() {
-    return isMobile() ? totalPages : Math.ceil(totalPages / 2);
+    if (isMobile()) return totalPages;
+    return 1 + Math.ceil((totalPages - 1) / 2);
 }
 
 function spreadPages(si) {
     if (isMobile()) return { left: null, right: si + 1 };
-    const l = si * 2 + 1;
-    const r = si * 2 + 2;
+    if (si === 0) return { left: null, right: 1 };
+    const l = si * 2;
+    const r = si * 2 + 1;
     return {
         left: l <= totalPages ? l : null,
         right: r <= totalPages ? r : null,
     };
 }
 
-/* ═══════════════════════════════════════════════════════
-   LAYOUT-MODE TRACKING (mobile ↔ desktop remap)
-   Prevents canvases from showing the wrong page when the
-   Fullscreen API resizes the viewport across the isMobile()
-   breakpoint (600px) on enter/exit fullscreen.
-   ═══════════════════════════════════════════════════════ */
-let lastIsMobile = isMobile();
-
-function anchorPageNumber() {
-    // page number currently visible, used to re-anchor spreadIndex
-    // when switching between mobile (1 pg/spread) and desktop (2 pg/spread)
-    const { left, right } = spreadPages(spreadIndex);
-    return right || left || 1;
-}
-
-function spreadIndexForPage(pageNum, mobile) {
-    return mobile
-        ? Math.max(0, pageNum - 1)
-        : Math.max(0, Math.floor((pageNum - 1) / 2));
-}
-
-function refreshLayout() {
-    const nowMobile = isMobile();
-    if (nowMobile !== lastIsMobile) {
-        const anchor = anchorPageNumber();
-        spreadIndex = spreadIndexForPage(anchor, nowMobile);
-        lastIsMobile = nowMobile;
-        buildThumbs(); // thumb dataset.si mapping depends on mode too
-    }
-    buildDots();
-    renderSpread();
-    updateUI();
+function spreadIndexForPage(pageNum) {
+    if (isMobile()) return Math.max(0, pageNum - 1);
+    if (pageNum === 1) return 0;
+    return 1 + Math.floor((pageNum - 2) / 2);
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -149,7 +136,7 @@ async function buildThumbs() {
         canvas.height = viewport.height;
         await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
 
-        const si = isMobile() ? i - 1 : Math.floor((i - 1) / 2);
+        const si = spreadIndexForPage(i);
         const thumb = document.createElement('div');
         thumb.className = 'fb-thumb' + (si === spreadIndex ? ' active' : '');
         thumb.dataset.si = si;
@@ -170,7 +157,7 @@ function updateUI() {
     const { left, right } = spreadPages(spreadIndex);
     fbCounter.textContent = isMobile()
         ? `${spreadIndex + 1} / ${t}`
-        : `${left || ''}–${right || ''} / ${totalPages}`;
+        : `${left || 1}–${right || ''} / ${totalPages}`;
 
     btnPrev.disabled = spreadIndex === 0;
     btnNext.disabled = spreadIndex >= t - 1;
@@ -192,11 +179,24 @@ function renderSpread() {
 
     if (isMobile()) {
         pageLeft.style.display = 'none';
+        pageFlip.style.width = '100%';
+        pageFlip.style.left = '0';
+        pageFlip.style.right = 'auto';
         setFace(frontPh, frontCanvas, frontBadge, right);
     } else {
-        pageLeft.style.display = '';
-        setFace(leftPh, leftCanvas, leftBadge, left);
-        setFace(frontPh, frontCanvas, frontBadge, right);
+        pageFlip.style.width = '50%';
+        pageFlip.style.left = 'auto';
+        pageFlip.style.right = '0';
+
+        if (spreadIndex === 0) {
+            /* Cover alone on right side */
+            pageLeft.style.display = 'none';
+            setFace(frontPh, frontCanvas, frontBadge, 1);
+        } else {
+            pageLeft.style.display = '';
+            setFace(leftPh, leftCanvas, leftBadge, left);
+            setFace(frontPh, frontCanvas, frontBadge, right);
+        }
     }
 }
 
@@ -208,39 +208,34 @@ function goNext() {
     animating = true;
 
     const nextSi = spreadIndex + 1;
-    const { left: nl } = spreadPages(nextSi);
+    const { left: nl, right: nr } = spreadPages(nextSi);
 
     if (isMobile()) {
-        setFace(backPh, backCanvas, backBadge, nl || spreadPages(nextSi).right);
+        setFace(backPh, backCanvas, backBadge, nr);
         gsap.set(pageFlip, { rotationY: 0, transformOrigin: 'right center' });
         gsap.to(pageFlip, {
-            rotationY: 180,
-            duration: 0.7,
-            ease: 'power2.inOut',
+            rotationY: 180, duration: 0.7, ease: 'power2.inOut',
             onComplete() {
                 spreadIndex = nextSi;
                 gsap.set(pageFlip, { rotationY: 0 });
-                renderSpread();
-                updateUI();
-                animating = false;
+                renderSpread(); updateUI(); animating = false;
             },
         });
     } else {
         setFace(backPh, backCanvas, backBadge, nl);
         gsap.set(pageFlip, { rotationY: 0, transformOrigin: 'left center' });
         gsap.to(pageFlip, {
-            rotationY: -180,
-            duration: 0.75,
-            ease: 'power2.inOut',
+            rotationY: -180, duration: 0.75, ease: 'power2.inOut',
             onComplete() {
                 spreadIndex = nextSi;
                 gsap.set(pageFlip, { rotationY: 0 });
-                renderSpread();
-                updateUI();
-                animating = false;
+                renderSpread(); updateUI(); animating = false;
             },
         });
-        gsap.delayedCall(0.375, () => setFace(leftPh, leftCanvas, leftBadge, nl));
+        gsap.delayedCall(0.375, () => {
+            if (nl) { pageLeft.style.display = ''; setFace(leftPh, leftCanvas, leftBadge, nl); }
+            else pageLeft.style.display = 'none';
+        });
     }
 }
 
@@ -256,40 +251,40 @@ function goPrev() {
         setFace(backPh, backCanvas, backBadge, pr);
         gsap.set(pageFlip, { rotationY: 180, transformOrigin: 'right center' });
         gsap.to(pageFlip, {
-            rotationY: 0,
-            duration: 0.7,
-            ease: 'power2.inOut',
+            rotationY: 0, duration: 0.7, ease: 'power2.inOut',
             onComplete() {
                 spreadIndex = prevSi;
                 gsap.set(pageFlip, { rotationY: 0 });
-                renderSpread();
-                updateUI();
-                animating = false;
+                renderSpread(); updateUI(); animating = false;
             },
         });
     } else {
         setFace(frontPh, frontCanvas, frontBadge, pr);
         setFace(backPh, backCanvas, backBadge, cl);
-        setFace(leftPh, leftCanvas, leftBadge, pl);
+        if (pl) { pageLeft.style.display = ''; setFace(leftPh, leftCanvas, leftBadge, pl); }
+        else pageLeft.style.display = 'none';
+
         gsap.set(pageFlip, { rotationY: -180, transformOrigin: 'left center' });
         gsap.to(pageFlip, {
-            rotationY: 0,
-            duration: 0.75,
-            ease: 'power2.inOut',
+            rotationY: 0, duration: 0.75, ease: 'power2.inOut',
             onComplete() {
                 spreadIndex = prevSi;
                 gsap.set(pageFlip, { rotationY: 0 });
-                renderSpread();
-                updateUI();
-                animating = false;
+                renderSpread(); updateUI(); animating = false;
             },
         });
     }
 }
 
 function jumpTo(si) {
-    if (animating || si === spreadIndex) return;
-    si > spreadIndex ? goNext() : goPrev();
+    if (si === spreadIndex) return;
+    animating = false;
+    spreadIndex = si;
+    clearCanvas(leftCanvas, leftPh);
+    clearCanvas(frontCanvas, frontPh);
+    clearCanvas(backCanvas, backPh);
+    gsap.set(pageFlip, { rotationY: 0 });
+    setTimeout(() => { renderSpread(); updateUI(); }, 50);
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -299,6 +294,7 @@ btnPrev.addEventListener('click', goPrev);
 btnNext.addEventListener('click', goNext);
 
 document.getElementById('book').addEventListener('click', e => {
+    if (!isMobile() && spreadIndex === 0) { goNext(); return; }
     const rect = e.currentTarget.getBoundingClientRect();
     (e.clientX - rect.left > rect.width / 2) ? goNext() : goPrev();
 });
@@ -307,7 +303,6 @@ document.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight') goNext();
     if (e.key === 'ArrowLeft') goPrev();
     if (e.key === 'f' || e.key === 'F') toggleFullscreen();
-    // Escape is handled automatically via the fullscreenchange listener below
 });
 
 let touchStartX = 0;
@@ -319,7 +314,13 @@ document.getElementById('book').addEventListener('touchend', e => {
     if (Math.abs(dx) > 40) dx < 0 ? goNext() : goPrev();
 }, { passive: true });
 
-window.addEventListener('resize', refreshLayout);
+window.addEventListener('resize', () => {
+    buildDots();
+    clearCanvas(leftCanvas, leftPh);
+    clearCanvas(frontCanvas, frontPh);
+    clearCanvas(backCanvas, backPh);
+    setTimeout(() => { renderSpread(); updateUI(); }, 50);
+});
 
 if (btnDownload) {
     btnDownload.addEventListener('click', () => {
@@ -334,8 +335,7 @@ if (btnShare) {
     btnShare.addEventListener('click', () => {
         if (navigator.share) {
             navigator.share({ title: JOURNAL_TITLE, url: location.href });
-        }
-        else {
+        } else {
             navigator.clipboard.writeText(location.href)
                 .then(() => alert('Link copied to clipboard'));
         }
@@ -343,30 +343,28 @@ if (btnShare) {
 }
 
 /* ═══════════════════════════════════════════════════════
-   FULLSCREEN — Native Fullscreen API (with graceful fallback)
-   Only expands the flipbook shell (#shell), not the whole
-   monitor content otherwise. Falls back to a CSS overlay
-   (.is-fullscreen from flipbook.css) if the browser doesn't
-   support the Fullscreen API on this element.
+   FULLSCREEN — targets #shell only
    ═══════════════════════════════════════════════════════ */
 function isFullscreen() {
-    return !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+    return !!(
+        document.fullscreenElement ||
+        document.webkitFullscreenElement ||
+        document.mozFullScreenElement
+    );
 }
 
 function enterFullscreen() {
     const req = shell.requestFullscreen
-        || shell.webkitRequestFullscreen   // Safari
-        || shell.msRequestFullscreen;      // old Edge/IE
-
+        || shell.webkitRequestFullscreen
+        || shell.msRequestFullscreen;
     if (req) {
         req.call(shell).catch(err => {
-            console.warn('Fullscreen request failed, falling back to CSS overlay:', err);
+            console.warn('Fullscreen API failed, CSS fallback:', err);
             shell.classList.add('is-fullscreen');
             document.body.style.overflow = 'hidden';
             syncFsIcon();
         });
     } else {
-        // No Fullscreen API support at all — fallback to CSS overlay
         shell.classList.add('is-fullscreen');
         document.body.style.overflow = 'hidden';
         syncFsIcon();
@@ -374,16 +372,19 @@ function enterFullscreen() {
 }
 
 function exitFullscreen() {
-    if (document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement) {
-        const exit = document.exitFullscreen
-            || document.webkitExitFullscreen
-            || document.msExitFullscreen;
-        if (exit) exit.call(document);
-    }
-    // Always clean up the CSS-fallback state too
+    const exit = document.exitFullscreen
+        || document.webkitExitFullscreen
+        || document.mozCancelFullScreen;
+    if (exit && isFullscreen()) exit.call(document);
     shell.classList.remove('is-fullscreen');
     document.body.style.overflow = '';
-    syncFsIcon();
+    /* Re-render cleanly without reloading the page */
+    setTimeout(() => {
+        clearCanvas(leftCanvas, leftPh);
+        clearCanvas(frontCanvas, frontPh);
+        clearCanvas(backCanvas, backPh);
+        setTimeout(() => { renderSpread(); updateUI(); buildDots(); }, 50);
+    }, 150);
 }
 
 function toggleFullscreen() {
@@ -396,17 +397,21 @@ function syncFsIcon() {
     const full = isFullscreen() || shell.classList.contains('is-fullscreen');
     if (fsIcon) fsIcon.className = full ? 'bi bi-fullscreen-exit' : 'bi bi-fullscreen';
     if (btnFs) btnFs.title = full ? 'Exit fullscreen' : 'Fullscreen';
-    setTimeout(refreshLayout, 100);
 }
 
 if (btnFs) btnFs.addEventListener('click', toggleFullscreen);
 
-/* Sync icon/state on native fullscreen change (covers Esc key, F11, etc.) */
-['fullscreenchange', 'webkitfullscreenchange', 'msfullscreenchange'].forEach(evt => {
+['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange'].forEach(evt => {
     document.addEventListener(evt, () => {
         if (!isFullscreen()) {
             shell.classList.remove('is-fullscreen');
             document.body.style.overflow = '';
+            setTimeout(() => {
+                clearCanvas(leftCanvas, leftPh);
+                clearCanvas(frontCanvas, frontPh);
+                clearCanvas(backCanvas, backPh);
+                setTimeout(() => { renderSpread(); updateUI(); buildDots(); }, 50);
+            }, 150);
         }
         syncFsIcon();
     });
@@ -426,13 +431,11 @@ if (btnFs) btnFs.addEventListener('click', toggleFullscreen);
         renderSpread();
         updateUI();
 
-        /* Entrance animations */
         gsap.from('.book', { opacity: 0, y: 28, duration: 0.8, ease: 'power3.out' });
         gsap.from('.fb-header', { opacity: 0, y: -18, duration: 0.6, ease: 'power2.out' });
         gsap.from('.fb-controls', { opacity: 0, y: 18, duration: 0.6, delay: 0.25, ease: 'power2.out' });
         gsap.from('.fb-thumbs', { opacity: 0, y: 12, duration: 0.5, delay: 0.40, ease: 'power2.out' });
 
-        /* Build thumbnails in background */
         buildThumbs();
 
     } catch (err) {
